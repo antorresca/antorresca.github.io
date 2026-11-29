@@ -1,0 +1,361 @@
+/**
+ * Datos del CV que no son proyectos ni publicaciones.
+ * Fuente: CV_Bucket.pdf. El francés es literal del CV; el inglés es traducción.
+ * Privacidad: el número de teléfono NO se publica a propósito.
+ */
+import type { Lang } from '../i18n/ui';
+
+export const person = {
+  name: 'Andres Torres-Cajamarca',
+  email: 'andres.torres-cajamarca@imt-atlantique.net',
+  linkedin: 'https://www.linkedin.com/in/antorresca/',
+  linkedinLabel: 'linkedin.com/in/antorresca',
+  github: 'https://github.com/antorresca',
+  githubLabel: 'github.com/antorresca',
+  cv: '/cv.pdf',
+  location: 'Nantes, France',
+  /** Imagen Open Graph en /public (1200×630). TODO: añadirla y poner aquí la ruta, p. ej. '/og.png'. */
+  ogImage: undefined as string | undefined,
+};
+
+interface Experience {
+  role: string;
+  org: string;
+  period: string;
+  roles?: string;
+  context: string;
+  action: string;
+  result: string;
+}
+
+interface Education {
+  school: string;
+  degree: string;
+  period: string;
+}
+
+interface Certification {
+  title: string;
+  translation?: string;
+  issuer: string;
+  date: string;
+  skills: string;
+}
+
+interface SkillGroup {
+  domain: string;
+  skills: string[];
+  usedIn?: string;
+}
+
+interface CvContent {
+  headline: string;
+  subtitle: string;
+  seeking: string;
+  profile: string;
+  experience: Experience[];
+  education: Education[];
+  certifications: Certification[];
+  skills: SkillGroup[];
+  languages: string[];
+  interests: string;
+}
+
+export const cv: Record<Lang, CvContent> = {
+  fr: {
+    headline: 'Élève-ingénieur · Robotique & automatisation',
+    subtitle: 'Ingénieur Mécatronique — Élève-ingénieur à IMT Atlantique',
+    seeking:
+      'Je recherche un stage de 4 mois en robotique et automatisation industrielle en France, à partir d’avril 2027.',
+    profile:
+      'Étudiant en 2e année du diplôme d’ingénieur à IMT Atlantique et membre du groupe de recherche UN-Robot. Passionné par la robotique autonome, l’intelligence artificielle et l’automatisation, avec une solide expérience en développement matériel et logiciel (Python, C++, ROS 2, CoppeliaSim). Compétences avérées en leadership étudiant (IEEE), modélisation cinématique, apprentissage par renforcement et navigation autonome. À la recherche d’un stage de 4 mois axé sur le pilotage robotique et les applications avancées de l’IA.',
+    experience: [
+      {
+        role: 'Analyste Data & Développement',
+        org: 'Equation Coffee – The Coffee Hub, Bogotá',
+        period: 'nov. 2025 – sept. 2026',
+        context:
+          'Gestion des données d’entreprise et besoin d’optimisation des flux d’information internes.',
+        action:
+          'Administration du système ERP (Odoo 18) et pilotage de projets de développement sur mesure centrés sur la structuration et l’analyse de données.',
+        result:
+          'Centralisation efficace des données opérationnelles et amélioration de la traçabilité des processus décisionnels.',
+      },
+      {
+        role: 'Assistant étudiant — LabFabEx',
+        org: 'Experimental Factory Lab (LabFabEx UN), Universidad Nacional de Colombia, Bogotá',
+        period: 'mai – déc. 2024 ; juil. – sept. 2025',
+        context:
+          'Projets de robotique collaborative du laboratoire, dont le projet 58848 (robotique collaborative, laboratoires à distance et appui inter-sites) et le projet R&D PRIA-UN.',
+        action:
+          'Conception de prototypes robotiques, rédaction de guides pour la recherche en laboratoire (salle « Sala CAM »), documentation technique, appui inter-sites aux laboratoires à distance et gestion de la plateforme web du projet PRIA-UN.',
+        result:
+          'Accélération des cycles de développement matériel et augmentation de la visibilité des projets auprès de la communauté universitaire.',
+      },
+      {
+        role: 'Co-président, coordinateur de projets et animateur d’ateliers',
+        org: 'CEIMTUN-RAS (Chapitre IEEE Robotics and Automation Society), Universidad Nacional de Colombia',
+        period: 'févr. 2021 – oct. 2025',
+        roles:
+          'Co-président (janv. – août 2023) ; coordinateur de projets (janv. 2022 – janv. 2023, août 2023 – janv. 2024) ; animateur d’ateliers Arduino (août – déc. 2022, janv. – juil. 2023) ; membre des projets de robotique (2021 – 2025).',
+        context:
+          'Promotion de la robotique et vulgarisation scientifique auprès des étudiants de l’université.',
+        action:
+          'Direction exécutive du chapitre, planification stratégique, coordination des projets de robotique, animation d’ateliers Arduino et organisation de séminaires et compétitions.',
+        result:
+          'Renforcement de la communauté d’ingénierie, augmentation du taux de participation et formation technique accrue des membres.',
+      },
+    ],
+    education: [
+      {
+        school: 'IMT Atlantique',
+        degree: 'Diplôme d’ingénieur (grade de Master)',
+        period: 'août 2026 – août 2028 (prévu)',
+      },
+      {
+        school: 'Universidad Nacional de Colombia',
+        degree: 'Master (M.Sc.) en Automatisation Industrielle — Spécialisation',
+        period: 'mars 2025 – nov. 2026 (prévu)',
+      },
+      {
+        school: 'Universidad Nacional de Colombia',
+        degree: 'Licence (B.Sc.) en Ingénierie Mécatronique',
+        period: 'mars 2020 – nov. 2025',
+      },
+    ],
+    certifications: [
+      {
+        title: 'DELF B1 (Diplôme d’études en langue française)',
+        issuer: 'France Éducation international',
+        date: 'mars 2026',
+        skills: 'Français',
+      },
+      {
+        title: 'Automotive Mechatronics',
+        issuer: 'Universidad Nacional de Colombia',
+        date: 'févr. 2024',
+        skills: 'Mécatronique, systèmes embarqués',
+      },
+      {
+        title: 'Introducción al análisis de sistemas de control con MATLAB',
+        translation: 'Introduction à l’analyse des systèmes de commande avec MATLAB',
+        issuer: 'Universidad de los Andes (Colombie)',
+        date: 'juil. 2023',
+        skills: 'Automatique, MATLAB',
+      },
+      {
+        title: 'Transpórtate a futuro con robótica disruptiva',
+        translation: 'Robotique disruptive',
+        issuer: 'CEIMTUN-RAS (Universidad Nacional de Colombia)',
+        date: 'avr. 2023',
+        skills: 'Robotique',
+      },
+      {
+        title: 'Additive Manufacturing',
+        issuer: 'University of Michigan',
+        date: 'août 2022',
+        skills: 'Fabrication additive, prototypage',
+      },
+    ],
+    skills: [
+      {
+        domain: 'Programmation',
+        skills: ['Python (avancé)', 'MATLAB (avancé)', 'C++ (intermédiaire)'],
+        usedIn: 'Hexapodes, mémoire, Equation Coffee',
+      },
+      {
+        domain: 'Robotique',
+        skills: ['ROS 2', 'CoppeliaSim', 'Navigation autonome', 'Détection d’objets'],
+        usedIn: 'Hexapodes, UN-Robot',
+      },
+      {
+        domain: 'IA',
+        skills: ['Machine Learning (intermédiaire)', 'Deep RL', 'NLP (Transformers)'],
+        usedIn: 'Mémoire de Master',
+      },
+      {
+        domain: 'Matériel et commande',
+        skills: [
+          'Arduino (intermédiaire)',
+          'Automatique (systèmes de commande)',
+          'Intégration de capteurs',
+        ],
+        usedIn: 'Hexapode 18 DDL, LabFabEx',
+      },
+      {
+        domain: 'Data et outils métier',
+        skills: ['ERP Odoo 18', 'Gestion et organisation des données'],
+        usedIn: 'Equation Coffee',
+      },
+      {
+        domain: 'Transversal',
+        skills: [
+          'Gestion de projet',
+          'Esprit critique',
+          'Travail en équipe',
+          'Communication',
+          'Leadership',
+          'Documentation technique',
+          'Animation d’ateliers',
+        ],
+        usedIn: 'CEIMTUN-RAS, LabFabEx',
+      },
+    ],
+    languages: [
+      'Espagnol (langue maternelle)',
+      'Anglais (B2, EF SET)',
+      'Français (B1, DELF)',
+      'Allemand (A1)',
+    ],
+    interests:
+      'Robotique, intelligence artificielle, mathématiques, physique, programmation, vulgarisation scientifique et partage de connaissances.',
+  },
+
+  en: {
+    headline: 'Engineering student · Robotics & automation',
+    subtitle: 'Mechatronics Engineer — Engineering student at IMT Atlantique',
+    seeking:
+      'I am looking for a 4-month internship in robotics and industrial automation in France, starting April 2027.',
+    profile:
+      'Second-year student in the engineering degree programme at IMT Atlantique and member of the UN-Robot research group. Passionate about autonomous robotics, artificial intelligence and automation, with solid experience in hardware and software development (Python, C++, ROS 2, CoppeliaSim). Proven skills in student leadership (IEEE), kinematic modelling, reinforcement learning and autonomous navigation. Looking for a 4-month internship focused on robot control and advanced AI applications.',
+    experience: [
+      {
+        role: 'Data Analyst & Developer',
+        org: 'Equation Coffee – The Coffee Hub, Bogotá',
+        period: 'Nov 2025 – Sep 2026',
+        context:
+          'Managing company data, with a need to streamline internal information flows.',
+        action:
+          'Administered the ERP system (Odoo 18) and led custom development projects focused on structuring and analysing data.',
+        result:
+          'Effective centralisation of operational data and improved traceability of decision-making processes.',
+      },
+      {
+        role: 'Student Assistant — LabFabEx',
+        org: 'Experimental Factory Lab (LabFabEx UN), Universidad Nacional de Colombia, Bogotá',
+        period: 'May – Dec 2024; Jul – Sep 2025',
+        context:
+          'The lab’s collaborative robotics projects, including project 58848 (collaborative robotics, remote laboratories and inter-campus support) and the PRIA-UN R&D project.',
+        action:
+          'Designed robotic prototypes, wrote research guides for the lab (“Sala CAM” room), produced technical documentation, provided inter-campus support to remote labs and managed the PRIA-UN project website.',
+        result:
+          'Faster hardware development cycles and greater visibility of the projects within the university community.',
+      },
+      {
+        role: 'Co-chair, Project Coordinator and Workshop Leader',
+        org: 'CEIMTUN-RAS (IEEE Robotics and Automation Society Student Chapter), Universidad Nacional de Colombia',
+        period: 'Feb 2021 – Oct 2025',
+        roles:
+          'Co-chair (Jan – Aug 2023); project coordinator (Jan 2022 – Jan 2023, Aug 2023 – Jan 2024); Arduino workshop leader (Aug – Dec 2022, Jan – Jul 2023); robotics project member (2021 – 2025).',
+        context: 'Promoting robotics and science outreach among university students.',
+        action:
+          'Executive leadership of the chapter, strategic planning, coordination of robotics projects, Arduino workshops and organisation of seminars and competitions.',
+        result:
+          'A stronger engineering community, higher participation and improved technical training for members.',
+      },
+    ],
+    education: [
+      {
+        school: 'IMT Atlantique',
+        degree: 'Diplôme d’ingénieur — Engineering degree (Master’s level)',
+        period: 'Aug 2026 – Aug 2028 (expected)',
+      },
+      {
+        school: 'Universidad Nacional de Colombia',
+        degree: 'Master’s (M.Sc.) in Industrial Automation — Specialisation',
+        period: 'Mar 2025 – Nov 2026 (expected)',
+      },
+      {
+        school: 'Universidad Nacional de Colombia',
+        degree: 'Bachelor’s (B.Sc.) in Mechatronics Engineering',
+        period: 'Mar 2020 – Nov 2025',
+      },
+    ],
+    certifications: [
+      {
+        title: 'DELF B1 (Diplôme d’études en langue française)',
+        issuer: 'France Éducation international',
+        date: 'Mar 2026',
+        skills: 'French',
+      },
+      {
+        title: 'Automotive Mechatronics',
+        issuer: 'Universidad Nacional de Colombia',
+        date: 'Feb 2024',
+        skills: 'Mechatronics, embedded systems',
+      },
+      {
+        title: 'Introducción al análisis de sistemas de control con MATLAB',
+        translation: 'Introduction to control systems analysis with MATLAB',
+        issuer: 'Universidad de los Andes (Colombia)',
+        date: 'Jul 2023',
+        skills: 'Control engineering, MATLAB',
+      },
+      {
+        title: 'Transpórtate a futuro con robótica disruptiva',
+        translation: 'Disruptive robotics',
+        issuer: 'CEIMTUN-RAS (Universidad Nacional de Colombia)',
+        date: 'Apr 2023',
+        skills: 'Robotics',
+      },
+      {
+        title: 'Additive Manufacturing',
+        issuer: 'University of Michigan',
+        date: 'Aug 2022',
+        skills: 'Additive manufacturing, prototyping',
+      },
+    ],
+    skills: [
+      {
+        domain: 'Programming',
+        skills: ['Python (advanced)', 'MATLAB (advanced)', 'C++ (intermediate)'],
+        usedIn: 'Hexapods, Master’s thesis, Equation Coffee',
+      },
+      {
+        domain: 'Robotics',
+        skills: ['ROS 2', 'CoppeliaSim', 'Autonomous navigation', 'Object detection'],
+        usedIn: 'Hexapods, UN-Robot',
+      },
+      {
+        domain: 'AI',
+        skills: ['Machine Learning (intermediate)', 'Deep RL', 'NLP (Transformers)'],
+        usedIn: 'Master’s thesis',
+      },
+      {
+        domain: 'Hardware & control',
+        skills: [
+          'Arduino (intermediate)',
+          'Control engineering (control systems)',
+          'Sensor integration',
+        ],
+        usedIn: '18-DoF hexapod, LabFabEx',
+      },
+      {
+        domain: 'Data & business tools',
+        skills: ['Odoo 18 ERP', 'Data management and organisation'],
+        usedIn: 'Equation Coffee',
+      },
+      {
+        domain: 'Transferable skills',
+        skills: [
+          'Project management',
+          'Critical thinking',
+          'Teamwork',
+          'Communication',
+          'Leadership',
+          'Technical documentation',
+          'Workshop facilitation',
+        ],
+        usedIn: 'CEIMTUN-RAS, LabFabEx',
+      },
+    ],
+    languages: [
+      'Spanish (native)',
+      'English (B2, EF SET)',
+      'French (B1, DELF)',
+      'German (A1)',
+    ],
+    interests:
+      'Robotics, artificial intelligence, mathematics, physics, programming, science outreach and knowledge sharing.',
+  },
+};
