@@ -163,4 +163,7 @@ export const projectPath = (lang: Lang, slug: string) =>
 /** `fr/hexapod-ros2` → `hexapod-ros2` */
 export const slugOf = (id: string) => id.split('/').slice(1).join('/');
 
-export const otherLang = (lang: Lang): Lang => (lang === 'fr' ? 'en' : 'fr');
+/** Dos puntos con la tipografía de cada idioma ("Outils :" / "Tools:"). */
+export const colon = (lang: Lang) => (lang === 'fr' ? ' :' : ':');
+
+export const otherLang =(lang: Lang): Lang => (lang === 'fr' ? 'en' : 'fr');
