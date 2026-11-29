@@ -63,6 +63,8 @@ const projects = defineCollection({
           alt: z.string(),
           caption: z.string().optional(),
           poster: z.string().optional(),
+          /** Ocupa todo el ancho de la galería (imágenes panorámicas o secuencias). */
+          wide: z.boolean().default(false),
         }),
       )
       .default([]),

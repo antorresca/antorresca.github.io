@@ -1106,3 +1106,9 @@ main:focus {
   object-fit: contain;
   padding: var(--space-4);
 }
+.gallery__item--wide {
+  grid-column: 1 / -1;
+}
+.gallery__item--wide img {
+  aspect-ratio: auto;
+}

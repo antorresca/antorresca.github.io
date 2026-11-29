@@ -110,7 +110,7 @@ const description = d.problem ?? `${d.title} — ${d.context ?? person.name}`;
             <h2 id="gallery-title">{t('project.gallery')}</h2>
             <div class="gallery">
               {d.gallery.map((g) => (
-                <figure class="gallery__item">
+                <figure class:list={['gallery__item', { 'gallery__item--wide': g.wide }]}>
                   {g.src ? (
                     g.type === 'video' ? (
                       <video src={g.src} poster={g.poster} controls muted playsinline preload="metadata" aria-label={g.alt} />
