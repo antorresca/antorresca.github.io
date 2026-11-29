@@ -5,6 +5,7 @@ import Media from './Media.astro';
 import ProjectFacts from './ProjectFacts.astro';
 import ProjectLinks from './ProjectLinks.astro';
 import PublicationItem from './PublicationItem.astro';
+import Sequence from './Sequence.astro';
 import Todo from './Todo.astro';
 import DemoSlot from './demos/DemoSlot.astro';
 import { person } from '../data/cv';
@@ -67,6 +68,8 @@ const description = d.problem ?? `${d.title} — ${d.context ?? person.name}`;
       </header>
 
       <Media media={d.media} todo={d.mediaTodo} eager embed />
+
+      {d.sequence && <Sequence caption={d.sequence.caption} steps={d.sequence.steps} />}
 
       <ProjectFacts lang={lang} problem={d.problem} approach={d.approach} tools={d.tools} result={d.result} />
 

@@ -1,0 +1,25 @@
+---
+/** Pasos de un proceso (fotogramas) con etiqueta y flecha entre ellos. */
+interface Props {
+  caption?: string;
+  steps: { src: string; alt: string; label: string }[];
+}
+const { caption, steps } = Astro.props;
+---
+
+<figure class="sequence">
+  <ol class="sequence__steps" role="list">
+    {
+      steps.map((s, i) => (
+        <li class="sequence__step">
+          <img src={s.src} alt={s.alt} loading="lazy" decoding="async" />
+          <span class="sequence__label">
+            <span class="sequence__num mono" aria-hidden="true">{i + 1}</span>
+            {s.label}
+          </span>
+        </li>
+      ))
+    }
+  </ol>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

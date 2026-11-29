@@ -1112,3 +1112,78 @@ main:focus {
 .gallery__item--wide img {
   aspect-ratio: auto;
 }
+
+/* ---------- Secuencia de pasos ---------- */
+
+.sequence {
+  margin: 0 0 var(--space-8);
+}
+.sequence__steps {
+  display: grid;
+  gap: var(--space-8);
+}
+.sequence__step {
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+}
+.sequence__step img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+/* Flecha hacia el siguiente paso: abajo en móvil, a la derecha en escritorio. */
+.sequence__step:not(:last-child)::after {
+  content: '↓';
+  position: absolute;
+  left: 50%;
+  bottom: calc(-1 * var(--space-8));
+  translate: -50% 0;
+  line-height: var(--space-8);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.sequence__label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 600;
+}
+.sequence__num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-size: 0.8rem;
+}
+.sequence figcaption {
+  margin-top: var(--space-3);
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+@media (min-width: 40rem) {
+  .sequence__steps {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+  .sequence__step:not(:last-child)::after {
+    content: '→';
+    left: auto;
+    right: calc(-1 * var(--space-8));
+    top: 0;
+    bottom: auto;
+    translate: 0 0;
+    width: var(--space-8);
+    text-align: center;
+    line-height: 1;
+    /* centrado vertical respecto a la imagen (16:10) */
+    margin-top: calc((100% * 10 / 16) / 2 - 0.75rem);
+  }
+}

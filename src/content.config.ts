@@ -52,6 +52,15 @@ const projects = defineCollection({
     /** Texto del TODO que se muestra mientras no haya `media`. */
     mediaTodo: z.string().optional(),
     /**
+     * Secuencia de pasos (fotogramas con etiqueta y flechas) en la página del proyecto.
+     */
+    sequence: z
+      .object({
+        caption: z.string().optional(),
+        steps: z.array(z.object({ src: z.string(), alt: z.string(), label: z.string() })).min(2),
+      })
+      .optional(),
+    /**
      * Galería de la página del proyecto (esquemas, resultados, fotos…).
      * Sin `src` se muestra un hueco TODO con el `caption`.
      */
