@@ -16,11 +16,11 @@ const t = useTranslations(lang);
 const d = entry.data;
 const href = projectPath(lang, slugOf(entry.id));
 const headingId = `p-${slugOf(entry.id)}`;
-const cardMedia = d.cover ? { type: 'image' as const, ...d.cover } : d.media;
+const cardMedia = d.cover ? { type: 'image' as const, src: d.cover.src, alt: d.cover.alt } : d.media;
 ---
 
 <article class:list={['card', 'project-card', { 'project-card--featured': featured }]} aria-labelledby={headingId}>
-  <div class:list={['project-card__media', { 'project-card__media--cover': d.cover }]}>
+  <div class:list={['project-card__media', { 'project-card__media--contain': d.cover?.fit === 'contain' }]}>
     <Media media={cardMedia} todo={d.mediaTodo} watchLabel={t('media.watch')} />
   </div>
   <div class="project-card__body">

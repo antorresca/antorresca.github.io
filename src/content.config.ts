@@ -48,7 +48,14 @@ const projects = defineCollection({
       })
       .optional(),
     /** Imagen de la tarjeta en la portada (si no, se usa `media`). */
-    cover: z.object({ src: z.string(), alt: z.string() }).optional(),
+    cover: z
+      .object({
+        src: z.string(),
+        alt: z.string(),
+        /** contain: foto recortada sobre blanco, se muestra entera. */
+        fit: z.enum(['cover', 'contain']).default('cover'),
+      })
+      .optional(),
     /** Texto del TODO que se muestra mientras no haya `media`. */
     mediaTodo: z.string().optional(),
     /**

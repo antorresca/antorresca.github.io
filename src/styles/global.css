@@ -1099,10 +1099,10 @@ main:focus {
 
 /* Fotos de producto recortadas sobre blanco: se muestran enteras. */
 .gallery__item img,
-.project-card__media--cover .media img {
+.project-card__media--contain .media img {
   background: #fff;
 }
-.project-card__media--cover .media img {
+.project-card__media--contain .media img {
   object-fit: contain;
   padding: var(--space-4);
 }

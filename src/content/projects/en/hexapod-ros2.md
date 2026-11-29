@@ -18,6 +18,7 @@ result: Validated in simulation and on the real robot — the hexapod consistent
 cover:
   src: https://github.com/user-attachments/assets/54f73173-ddf9-4020-8434-8e5a4d574110
   alt: Front view of the hexapod robot with its soft gripper
+  fit: contain
 media:
   type: youtube
   src: jONKMQObHlg

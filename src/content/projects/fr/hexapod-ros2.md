@@ -18,6 +18,7 @@ result: Validé en simulation et sur le robot réel — l'hexapode atteint de fa
 cover:
   src: https://github.com/user-attachments/assets/54f73173-ddf9-4020-8434-8e5a4d574110
   alt: Vue de face du robot hexapode avec sa pince souple
+  fit: contain
 media:
   type: youtube
   src: jONKMQObHlg
