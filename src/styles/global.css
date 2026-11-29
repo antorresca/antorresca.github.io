@@ -1012,3 +1012,50 @@ main:focus {
 .theme-toggle[data-current='dark'] .icon-sun {
   display: block;
 }
+
+/* ---------- Galería de proyecto ---------- */
+
+.gallery {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+@media (min-width: 40rem) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.gallery__item {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg-alt);
+}
+.gallery__item img,
+.gallery__item video {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: var(--bg-alt);
+}
+.gallery__item .media__placeholder {
+  aspect-ratio: 4 / 3;
+}
+.gallery__item figcaption {
+  padding: var(--space-2) var(--space-3);
+  font-size: 0.875rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+
+.prose h2 {
+  font-size: 1.1rem;
+  margin-top: var(--space-6);
+}
+.prose ul {
+  padding-left: 1.25rem;
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}

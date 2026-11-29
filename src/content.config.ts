@@ -46,6 +46,21 @@ const projects = defineCollection({
       .optional(),
     /** Texto del TODO que se muestra mientras no haya `media`. */
     mediaTodo: z.string().optional(),
+    /**
+     * Galería de la página del proyecto (esquemas, resultados, fotos…).
+     * Sin `src` se muestra un hueco TODO con el `caption`.
+     */
+    gallery: z
+      .array(
+        z.object({
+          type: z.enum(['image', 'gif', 'video']).default('image'),
+          src: z.string().optional(),
+          alt: z.string(),
+          caption: z.string().optional(),
+          poster: z.string().optional(),
+        }),
+      )
+      .default([]),
     links: z.array(link).default([]),
     /** Notas pendientes visibles en la tarjeta y en la página del proyecto. */
     todos: z.array(z.string()).default([]),
