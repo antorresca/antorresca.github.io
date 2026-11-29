@@ -1,5 +1,5 @@
 ---
-title: "Mémoire de Master : manipulation mobile guidée par le langage"
+title: "Mémoire de Master : manipulation mobile guidée par le langage"
 period: 2025 – 2026 (en cours)
 context: Universidad Nacional de Colombia — M.Sc. en Automatisation Industrielle
 status: ongoing
