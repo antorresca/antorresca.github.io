@@ -1,0 +1,78 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+/**
+ * Cada entrada vive en `fr/<slug>.md` y `en/<slug>.md` (mismo nombre de archivo
+ * en los dos idiomas). El id resultante es `fr/<slug>` / `en/<slug>`.
+ *
+ * Regla de placeholders: si un campo opcional falta, la web muestra un
+ * recuadro visible "TODO: …" en su lugar. Nunca rellenes con datos inventados.
+ */
+
+const link = z.object({
+  kind: z.enum(['code', 'paper', 'video', 'demo', 'other']),
+  /** Texto del enlace. Si se omite se usa la etiqueta por defecto del tipo. */
+  label: z.string().optional(),
+  /** URL. Si falta, se muestra un TODO visible con la etiqueta. */
+  href: z.string().optional(),
+});
+
+const projects = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
+  schema: z.object({
+    title: z.string(),
+    /** Fecha o periodo tal como aparece en el CV ("2025", "2025 – 2026"). */
+    period: z.string().optional(),
+    /** Marco: congreso, curso, laboratorio… */
+    context: z.string().optional(),
+    status: z.enum(['done', 'ongoing']).default('done'),
+    /** Los proyectos destacados salen primero y en tarjeta grande. */
+    featured: z.boolean().default(false),
+    /** Orden de aparición (menor = antes). */
+    order: z.number().default(100),
+    problem: z.string().optional(),
+    approach: z.string().optional(),
+    tools: z.array(z.string()).default([]),
+    result: z.string().optional(),
+    /** Archivo en /public (p. ej. /projects/hexapod.mp4). */
+    media: z
+      .object({
+        type: z.enum(['image', 'gif', 'video']),
+        src: z.string(),
+        alt: z.string(),
+        poster: z.string().optional(),
+      })
+      .optional(),
+    /** Texto del TODO que se muestra mientras no haya `media`. */
+    mediaTodo: z.string().optional(),
+    links: z.array(link).default([]),
+    /** Notas pendientes visibles en la tarjeta y en la página del proyecto. */
+    todos: z.array(z.string()).default([]),
+    /** Id de una demo interactiva (hueco reservado en la página del proyecto). */
+    demo: z.string().optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+const publications = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/publications' }),
+  schema: z.object({
+    title: z.string(),
+    /** Lista de autores. Si falta, se muestra un TODO. */
+    authors: z.array(z.string()).optional(),
+    venue: z.string(),
+    year: z.string().optional(),
+    /** Solo el identificador, sin https://doi.org/ */
+    doi: z.string().optional(),
+    url: z.string().optional(),
+    status: z.enum(['published', 'review', 'preparation']),
+    role: z.enum(['author', 'coauthor']).default('coauthor'),
+    /** Slug del proyecto relacionado (nombre del archivo, sin .md). */
+    project: z.string().optional(),
+    order: z.number().default(100),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { projects, publications };
