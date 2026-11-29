@@ -87,7 +87,7 @@ const publications = defineCollection({
     doi: z.string().optional(),
     url: z.string().optional(),
     status: z.enum(['published', 'review', 'preparation']),
-    role: z.enum(['author', 'coauthor']).default('coauthor'),
+    role: z.enum(['first', 'author', 'coauthor']).default('coauthor'),
     /** Slug del proyecto relacionado (nombre del archivo, sin .md). */
     project: z.string().optional(),
     order: z.number().default(100),

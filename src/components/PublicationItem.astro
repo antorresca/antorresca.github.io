@@ -25,7 +25,18 @@ const mainUrl = doiUrl ?? d.url;
     {mainUrl ? <a href={mainUrl} rel="noopener" target="_blank">{d.title}</a> : d.title}
   </h3>
   <p class="pub__authors">
-    {d.authors ? d.authors.join(', ') : <Todo text={t('pub.authors')} />}
+    {
+      d.authors ? (
+        d.authors.map((a, i) => (
+          <>
+            {a.includes('Torres-Cajamarca') ? <strong>{a}</strong> : a}
+            {i < d.authors!.length - 1 && ', '}
+          </>
+        ))
+      ) : (
+        <Todo text={t('pub.authors')} />
+      )
+    }
   </p>
   <p class="pub__venue"><em>{d.venue}</em></p>
   {
