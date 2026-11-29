@@ -492,6 +492,7 @@ main:focus {
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   line-height: 1.5;
+  max-width: 100%;
 }
 .todo--block {
   display: block;
@@ -573,6 +574,15 @@ main:focus {
   }
   .project-card--featured .media {
     height: 100%;
+    border-bottom: 0;
+  }
+  .project-card--featured .media img,
+  .project-card--featured .media video {
+    height: 100%;
+  }
+  .project-card--featured .media__placeholder {
+    aspect-ratio: auto;
+    min-height: 16rem;
   }
 }
 
@@ -603,6 +613,7 @@ main:focus {
 .media__placeholder {
   display: grid;
   place-items: center;
+  width: 100%;
   aspect-ratio: 16 / 9;
   height: 100%;
   padding: var(--space-4);
