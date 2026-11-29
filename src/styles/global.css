@@ -4,25 +4,30 @@
    para texto normal sobre --bg y --bg-alt en ambos modos.
    ========================================================================== */
 
+/* Tema: por defecto sigue al sistema (prefers-color-scheme). El botón del
+   header fija data-theme="light" | "dark" en <html> y lo guarda en localStorage.
+   Cada color se define una sola vez con light-dark(claro, oscuro). */
 :root {
-  --bg: #ffffff;
-  --bg-alt: #f4f6f8;
-  --surface: #ffffff;
-  --fg: #141a21;
-  --muted: #4a5562;
-  --border: #d6dce3;
-  --accent: #0a58a8;
-  --accent-fg: #ffffff;
-  --accent-soft: #e6f0fa;
-  --todo-fg: #6e4300;
-  --todo-bg: #fff5dc;
-  --todo-border: #c98a00;
-  --ok-fg: #13612e;
-  --ok-bg: #e5f5ea;
-  --warn-fg: #7a4a00;
-  --warn-bg: #fdf1d8;
-  --info-fg: #3d4a5a;
-  --info-bg: #e9edf2;
+  color-scheme: light dark;
+
+  --bg: light-dark(#ffffff, #0e1217);
+  --bg-alt: light-dark(#f4f6f8, #131920);
+  --surface: light-dark(#ffffff, #161d25);
+  --fg: light-dark(#141a21, #e6eaef);
+  --muted: light-dark(#4a5562, #a5afbb);
+  --border: light-dark(#d6dce3, #2b3540);
+  --accent: light-dark(#0a58a8, #6cb6ff);
+  --accent-fg: light-dark(#ffffff, #0b1118);
+  --accent-soft: light-dark(#e6f0fa, #15283d);
+  --todo-fg: light-dark(#6e4300, #ffd27a);
+  --todo-bg: light-dark(#fff5dc, #2a2110);
+  --todo-border: light-dark(#c98a00, #a87a1f);
+  --ok-fg: light-dark(#13612e, #8fe0a8);
+  --ok-bg: light-dark(#e5f5ea, #12291b);
+  --warn-fg: light-dark(#7a4a00, #ffd27a);
+  --warn-bg: light-dark(#fdf1d8, #2a2110);
+  --info-fg: light-dark(#3d4a5a, #c3ccd6);
+  --info-bg: light-dark(#e9edf2, #1f2833);
 
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'Segoe UI Mono', Menlo, Consolas,
@@ -40,31 +45,13 @@
   --container: 72rem;
   --container-narrow: 48rem;
   --header-h: 3.5rem;
-
-  color-scheme: light dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0e1217;
-    --bg-alt: #131920;
-    --surface: #161d25;
-    --fg: #e6eaef;
-    --muted: #a5afbb;
-    --border: #2b3540;
-    --accent: #6cb6ff;
-    --accent-fg: #0b1118;
-    --accent-soft: #15283d;
-    --todo-fg: #ffd27a;
-    --todo-bg: #2a2110;
-    --todo-border: #a87a1f;
-    --ok-fg: #8fe0a8;
-    --ok-bg: #12291b;
-    --warn-fg: #ffd27a;
-    --warn-bg: #2a2110;
-    --info-fg: #c3ccd6;
-    --info-bg: #1f2833;
-  }
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
 }
 
 /* ---------- Base ---------- */
@@ -223,7 +210,7 @@ main:focus {
   display: grid;
   grid-template-columns: 1fr auto;
   grid-template-areas:
-    'brand lang'
+    'brand tools'
     'nav nav';
   align-items: center;
   column-gap: var(--space-4);
@@ -238,6 +225,12 @@ main:focus {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+@media (max-width: 26rem) {
+  .brand {
+    font-size: 0.9375rem;
+  }
 }
 
 .main-nav {
@@ -269,7 +262,7 @@ main:focus {
 }
 
 .lang-nav {
-  grid-area: lang;
+  display: block;
 }
 .lang-nav ul {
   display: flex;
@@ -300,7 +293,7 @@ main:focus {
 @media (min-width: 64rem) {
   .site-header__inner {
     grid-template-columns: auto 1fr auto;
-    grid-template-areas: 'brand nav lang';
+    grid-template-areas: 'brand nav tools';
     min-height: var(--header-h);
   }
   .main-nav {
@@ -945,4 +938,42 @@ main:focus {
 }
 .site-footer p {
   margin: 0;
+}
+
+/* ---------- Botón de tema ---------- */
+
+.header-tools {
+  grid-area: tools;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.theme-toggle:hover {
+  color: var(--fg);
+  border-color: var(--accent);
+}
+.theme-toggle svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+/* Muestra el icono del modo al que se cambiará. */
+.theme-toggle .icon-sun,
+.theme-toggle[data-current='dark'] .icon-moon {
+  display: none;
+}
+.theme-toggle[data-current='dark'] .icon-sun {
+  display: block;
 }
