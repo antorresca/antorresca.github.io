@@ -22,6 +22,18 @@ media:
   type: youtube
   src: jONKMQObHlg
   alt: Vidéo de démonstration de l'hexapode présentée au congrès LACAR
+sequence:
+  caption: Un cycle complet sur le robot réel (images extraites de la vidéo de démonstration)
+  steps:
+    - src: /projects/hexapod-ros2/step-approach.webp
+      alt: L’hexapode avance vers un cylindre vert posé sur la zone de travail
+      label: Approche
+    - src: /projects/hexapod-ros2/step-pick.webp
+      alt: La pince souple de l’hexapode saisit le cylindre vert
+      label: Saisie
+    - src: /projects/hexapod-ros2/step-place.webp
+      alt: L’hexapode dépose le cylindre vert dans la zone de dépôt verte
+      label: Dépôt
 gallery:
   - type: image
     src: https://github.com/user-attachments/assets/aeed0a47-6ca1-4d43-a6ca-496d6a386036

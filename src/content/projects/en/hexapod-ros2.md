@@ -22,6 +22,18 @@ media:
   type: youtube
   src: jONKMQObHlg
   alt: Demo video of the hexapod presented at the LACAR congress
+sequence:
+  caption: A full cycle on the real robot (frames taken from the demo video)
+  steps:
+    - src: /projects/hexapod-ros2/step-approach.webp
+      alt: The hexapod walks towards a green cylinder in the workspace
+      label: Approaching
+    - src: /projects/hexapod-ros2/step-pick.webp
+      alt: The hexapod soft gripper grasps the green cylinder
+      label: Picking
+    - src: /projects/hexapod-ros2/step-place.webp
+      alt: The hexapod drops the green cylinder in the green drop-off zone
+      label: Placing
 gallery:
   - type: image
     src: https://github.com/user-attachments/assets/aeed0a47-6ca1-4d43-a6ca-496d6a386036
