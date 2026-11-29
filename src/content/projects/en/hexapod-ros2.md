@@ -37,6 +37,11 @@ sequence:
       label: Placing
 gallery:
   - type: image
+    src: /projects/hexapod-ros2/ros2-nodes.webp
+    alt: "ROS 2 graph of the system: control_node, gui_client, vision_node, planner_node, transformation_node, cinematica_node, dynamixel_node, gripper_node and sim_ros2_interface nodes, connected by topics, services and actions, showing where each node runs (PC, CoppeliaSim or robot)"
+    caption: ROS 2 architecture — nodes, topics, services and actions, and where each node runs (PC, CoppeliaSim, robot)
+    wide: true
+  - type: image
     src: https://github.com/user-attachments/assets/aeed0a47-6ca1-4d43-a6ca-496d6a386036
     alt: Top view of the 18-DoF hexapod robot, with a pink arrow and a yellow dot stuck on the chassis
     caption: Top view of the robot
@@ -44,9 +49,6 @@ gallery:
     src: https://github.com/user-attachments/assets/54f73173-ddf9-4020-8434-8e5a4d574110
     alt: Front view of the hexapod robot, with the three-finger soft gripper mounted at the front
     caption: Front view and soft gripper
-  - type: image
-    alt: ROS 2 node graph of the system
-    caption: ROS 2 node graph (translated version; the current one is in Spanish)
   - type: image
     alt: PRM trajectories generated towards the objects
     caption: navigation results (PRM)

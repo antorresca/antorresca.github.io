@@ -37,6 +37,11 @@ sequence:
       label: Dépôt
 gallery:
   - type: image
+    src: /projects/hexapod-ros2/ros2-nodes.webp
+    alt: "Graphe ROS 2 du système : nœuds control_node, gui_client, vision_node, planner_node, transformation_node, cinematica_node, dynamixel_node, gripper_node et sim_ros2_interface, reliés par des topics, services et actions, avec le lieu d’exécution de chaque nœud (PC, CoppeliaSim ou robot)"
+    caption: Architecture ROS 2 — nœuds, topics, services et actions, et lieu d’exécution de chaque nœud (PC, CoppeliaSim, robot)
+    wide: true
+  - type: image
     src: https://github.com/user-attachments/assets/aeed0a47-6ca1-4d43-a6ca-496d6a386036
     alt: Vue de dessus du robot hexapode à 18 degrés de liberté, avec une flèche rose et un disque jaune collés sur le châssis
     caption: Vue de dessus du robot
@@ -44,9 +49,6 @@ gallery:
     src: https://github.com/user-attachments/assets/54f73173-ddf9-4020-8434-8e5a4d574110
     alt: Vue de face du robot hexapode, avec la pince souple à trois doigts montée à l'avant
     caption: Vue de face et pince souple
-  - type: image
-    alt: Graphe des nœuds ROS 2 du système
-    caption: graphe des nœuds ROS 2 (version traduite ; l'actuelle est en espagnol)
   - type: image
     alt: Trajectoires PRM générées vers les objets
     caption: résultats de navigation (PRM)
