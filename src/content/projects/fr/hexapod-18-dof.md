@@ -1,5 +1,5 @@
 ---
-title: "Robot hexapode à 18 DDL : simulation et matériel synchronisés sous ROS 2"
+title: "Robot hexapode à 18 DDL : simulation et matériel synchronisés sous ROS 2"
 period: "2025"
 context: XII Congreso Internacional de Ingeniería Mecánica, Mecatrónica y Automatización (CIMM) — article en relecture
 featured: true
@@ -15,16 +15,20 @@ tools:
   - Conception mécanique
 result: Locomotion stable et coordonnée (avance, recul, virages, attente), avec un retard moyen d'environ 1 ms entre la simulation et le robot physique.
 cover:
-  src: /projects/hexapod-18-dof/robot.webp
+  src: /projects/hexapod-18-dof/robot-800.webp
   alt: Le prototype physique de l'hexapode, avec sa Raspberry Pi et ses servomoteurs Dynamixel
-mediaTodo: vidéo de la marche synchronisée simulation ↔ robot
+media:
+  type: video
+  src: /projects/hexapod-18-dof/gait-sync.mp4
+  poster: /projects/hexapod-18-dof/gait-sync-poster.webp
+  alt: Vidéo sans son de la marche synchronisée — le modèle CoppeliaSim (en haut à gauche) et le robot physique (en bas à droite) exécutent les mêmes mouvements en même temps
 sequence:
   caption: Le même hexapode, en simulation puis en matériel, piloté par la même architecture ROS 2
   steps:
     - src: /projects/hexapod-18-dof/coppeliasim.webp
       alt: Modèle 3D gris de l'hexapode dans le simulateur CoppeliaSim
       label: Modèle CoppeliaSim
-    - src: /projects/hexapod-18-dof/robot.webp
+    - src: /projects/hexapod-18-dof/robot-800.webp
       alt: Prototype physique de l'hexapode posé sur un sol carrelé
       label: Prototype physique
 gallery:

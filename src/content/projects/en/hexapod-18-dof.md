@@ -15,16 +15,20 @@ tools:
   - Mechanical design
 result: Stable, coordinated locomotion (forward, backward, turning, standby), with an average delay of about 1 ms between the simulation and the physical robot.
 cover:
-  src: /projects/hexapod-18-dof/robot.webp
+  src: /projects/hexapod-18-dof/robot-800.webp
   alt: The physical hexapod prototype, with its Raspberry Pi and Dynamixel servomotors
-mediaTodo: video of the synchronised simulation ↔ robot gait
+media:
+  type: video
+  src: /projects/hexapod-18-dof/gait-sync.mp4
+  poster: /projects/hexapod-18-dof/gait-sync-poster.webp
+  alt: Silent video of the synchronised gait — the CoppeliaSim model (top left) and the physical robot (bottom right) perform the same movements at the same time
 sequence:
   caption: The same hexapod, in simulation and then in hardware, driven by the same ROS 2 architecture
   steps:
     - src: /projects/hexapod-18-dof/coppeliasim.webp
       alt: Grey 3D model of the hexapod in the CoppeliaSim simulator
       label: CoppeliaSim model
-    - src: /projects/hexapod-18-dof/robot.webp
+    - src: /projects/hexapod-18-dof/robot-800.webp
       alt: Physical hexapod prototype standing on a tiled floor
       label: Physical prototype
 gallery:
