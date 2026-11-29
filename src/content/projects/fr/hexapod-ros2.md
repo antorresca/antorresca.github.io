@@ -14,7 +14,7 @@ tools:
   - CoppeliaSim
   - Robotique souple
   - Fabrication additive
-result: Système validé en simulation et en conditions réelles — détection des objets, génération de trajectoires, manipulation et transport jusqu'aux zones de dépôt — et publié chez Springer.
+result: Validé en simulation et sur le robot réel — l'hexapode atteint de façon répétée les zones de dépôt et trie des objets cylindriques par couleur, avec une prise stable grâce à la pince souple. Publié chez Springer (premier auteur).
 cover:
   src: https://github.com/user-attachments/assets/54f73173-ddf9-4020-8434-8e5a4d574110
   alt: Vue de face du robot hexapode avec sa pince souple
@@ -55,13 +55,20 @@ Développement de l'architecture logicielle sous ROS 2, intégration des algorit
 - **Perception** — une caméra zénithale haute résolution observe l'espace de travail ; le traitement d'image identifie en temps réel la position du robot et celle des objets.
 - **Planification** — les trajectoires sont calculées avec l'algorithme *Probabilistic Roadmap* (PRM), développé en Python et intégré à ROS 2 Humble.
 - **Locomotion** — un algorithme de décision, combiné à des routines de marche prédéfinies, conduit le robot vers les points cibles.
-- **Manipulation** — une pince flexible conçue selon les principes de la robotique souple, réalisée en fabrication additive et optimisée pour s'adapter à des objets de géométries variées.
+- **Manipulation** — une pince flexible conçue selon les principes de la robotique souple : structure hybride TPU–PLA réalisée en fabrication additive, avec des inserts en silicone.
 
-## Validation
+## Validation et résultats
 
-Le système a été validé en simulation (CoppeliaSim) et lors d'expériences réelles : détection des objets, génération des trajectoires, manipulation et transport des objets jusqu'aux zones de dépôt désignées.
+Le système a été validé en simulation (CoppeliaSim) puis lors d'expériences réelles. La vision détecte en temps réel la pose du robot et les objets, le planificateur PRM génère la trajectoire, et l'algorithme de décision l'exécute par petits pas successifs — rotation vers la cible, puis avancée — ce qui corrige progressivement l'orientation et la position du robot.
 
-<span class="todo" data-todo="chiffres de validation">**TODO:** chiffres de validation (taux de réussite, temps de cycle, nombre d'essais…)</span>
+Lors des essais, l'hexapode a atteint de façon répétée les zones de dépôt et trié les objets cylindriques par couleur ; la pince souple a assuré une prise et un relâchement stables.
+
+## Limites et pistes d'amélioration
+
+- **Locomotion** — les routines à pas fixes et la vision externe limitent le passage à l'échelle ; le frottement patte–sol et la latence de transmission vidéo ont pesé sur le temps réel. Piste : pas adaptatifs et commande en boucle fermée.
+- **Préhension** — efficace sur les objets cylindriques, moins adaptée aux géométries irrégulières.
+- **Vision** — limitée à un petit nombre de classes de couleur.
+- **Suite** — capteurs embarqués, locomotion adaptative et stratégies de manipulation plus polyvalentes pour gagner en autonomie en environnement dynamique.
 
 ## Contribution
 

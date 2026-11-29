@@ -14,7 +14,7 @@ tools:
   - CoppeliaSim
   - Soft robotics
   - Additive manufacturing
-result: System validated in simulation and in real-world experiments — object detection, trajectory generation, manipulation and transport to drop-off zones — and published by Springer.
+result: Validated in simulation and on the real robot — the hexapod consistently reached the drop-off zones and sorted cylindrical objects by colour, with a stable grasp thanks to the soft gripper. Published by Springer (first author).
 cover:
   src: https://github.com/user-attachments/assets/54f73173-ddf9-4020-8434-8e5a4d574110
   alt: Front view of the hexapod robot with its soft gripper
@@ -55,13 +55,20 @@ Developed the ROS 2 software architecture and integrated the object detection al
 - **Perception** — a high-resolution overhead camera observes the workspace; image processing identifies the robot's position and the location of the objects in real time.
 - **Planning** — trajectories are computed with the *Probabilistic Roadmap* (PRM) algorithm, developed in Python and integrated into ROS 2 Humble.
 - **Locomotion** — a decision-making algorithm, combined with predefined walking routines, drives the robot towards target points.
-- **Manipulation** — a flexible gripper designed following soft-robotics principles, additively manufactured and optimised to adapt to objects of different shapes.
+- **Manipulation** — a flexible gripper designed following soft-robotics principles: a hybrid TPU–PLA structure, additively manufactured, with silicone inserts.
 
-## Validation
+## Validation and results
 
-The system was validated both in simulation (CoppeliaSim) and in real experiments: detecting objects, generating trajectories, manipulating them and transporting them to the designated drop-off zones.
+The system was validated in simulation (CoppeliaSim) and then in real experiments. The vision system detects the robot's pose and the objects in real time, the PRM planner generates the trajectory, and the decision-making algorithm executes it in small successive steps — turning towards the target, then moving forward — which progressively corrects the robot's orientation and position.
 
-<span class="todo" data-todo="validation figures">**TODO:** validation figures (success rate, cycle time, number of trials…)</span>
+In the trials, the hexapod consistently reached the drop-off zones and sorted the cylindrical objects by colour, while the soft gripper ensured a stable grasp and release.
+
+## Limitations and next steps
+
+- **Locomotion** — fixed-step routines and external vision limit scalability; leg–ground friction and video transmission latency affected real-time performance. Next step: adaptive step sizes and closed-loop control.
+- **Grasping** — effective on cylindrical objects, less suited to irregular shapes.
+- **Vision** — limited to a small set of colour classes.
+- **Going further** — onboard sensing, adaptive locomotion and more versatile manipulation strategies to increase autonomy in dynamic environments.
 
 ## Contribution
 
