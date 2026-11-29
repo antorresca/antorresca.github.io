@@ -71,7 +71,7 @@ const description = d.problem ?? `${d.title} — ${d.context ?? person.name}`;
 
       {d.sequence && <Sequence caption={d.sequence.caption} steps={d.sequence.steps} />}
 
-      <ProjectFacts lang={lang} problem={d.problem} approach={d.approach} tools={d.tools} result={d.result} />
+      <ProjectFacts lang={lang} problem={d.problem} approach={d.approach} tools={d.tools} result={d.result} ongoing={d.status === 'ongoing'} />
 
       {
         d.todos.length > 0 && (
