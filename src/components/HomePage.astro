@@ -33,10 +33,10 @@ const publications = await getPublications(lang);
       <img
         class="hero__photo"
         src="/img/portrait-640.webp"
-        srcset="/img/portrait-320.webp 320w, /img/portrait-640.webp 640w"
-        sizes="(min-width: 56rem) 18rem, 7.5rem"
-        width="640"
-        height="640"
+        srcset="/img/portrait-320.webp 320w, /img/portrait-640.webp 640w, /img/portrait-880.webp 880w"
+        sizes="(min-width: 56rem) clamp(16rem, 30vw, 24rem), 10rem"
+        width="880"
+        height="880"
         alt={lang === 'fr' ? `Portrait d’${person.name}` : `Portrait of ${person.name}`}
         fetchpriority="high"
         decoding="async"

@@ -390,8 +390,8 @@ main:focus {
   gap: var(--space-6);
 }
 .hero__photo {
-  width: 7.5rem;
-  height: 7.5rem;
+  width: 10rem;
+  height: 10rem;
   border-radius: 50%;
   object-fit: cover;
   border: 3px solid var(--surface);
@@ -399,14 +399,15 @@ main:focus {
 }
 @media (min-width: 56rem) {
   .hero__grid {
-    grid-template-columns: minmax(0, 1fr) 18rem;
+    grid-template-columns: minmax(0, 1fr) clamp(16rem, 30vw, 24rem);
     align-items: center;
     gap: var(--space-12);
   }
   .hero__photo {
     order: 2;
-    width: 18rem;
-    height: 18rem;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
     border-radius: 12px;
     border: 0;
     box-shadow:
