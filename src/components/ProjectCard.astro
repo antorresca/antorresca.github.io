@@ -32,7 +32,7 @@ const cardMedia = d.cover ? { type: 'image' as const, src: d.cover.src, alt: d.c
       <h3 id={headingId}><a href={href}>{d.title}</a></h3>
       {d.context && <p class="muted context">{d.context}</p>}
     </header>
-    <ProjectFacts lang={lang} problem={d.problem} approach={d.approach} tools={d.tools} result={d.result} />
+    <ProjectFacts lang={lang} problem={d.problem} approach={d.approach} tools={d.tools} result={d.result} ongoing={d.status === 'ongoing'} />
     {
       d.todos.length > 0 && (
         <ul class="todo-list" role="list">
@@ -44,12 +44,19 @@ const cardMedia = d.cover ? { type: 'image' as const, src: d.cover.src, alt: d.c
         </ul>
       )
     }
-    <footer class="project-card__footer">
-      <ProjectLinks links={d.links} lang={lang} />
-      <a class="more-link" href={href}>
-        {t('project.details')}<span class="visually-hidden"> — {d.title}</span>
-        <span aria-hidden="true"> →</span>
-      </a>
-    </footer>
+    {
+      (featured || d.links.length > 0) && (
+        <footer class="project-card__footer">
+          <ProjectLinks links={d.links} lang={lang} />
+          {featured && (
+            <a class="more-link" href={href}>
+              {t('project.details')}
+              <span class="visually-hidden"> — {d.title}</span>
+              <span aria-hidden="true"> →</span>
+            </a>
+          )}
+        </footer>
+      )
+    }
   </div>
 </article>
