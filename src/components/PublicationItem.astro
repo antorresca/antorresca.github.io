@@ -1,0 +1,45 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Todo from './Todo.astro';
+import { colon, projectPath, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  entry: CollectionEntry<'publications'>;
+  lang: Lang;
+  showProject?: boolean;
+}
+const { entry, lang, showProject = true } = Astro.props;
+const t = useTranslations(lang);
+const d = entry.data;
+const doiUrl = d.doi ? `https://doi.org/${d.doi}` : undefined;
+const mainUrl = doiUrl ?? d.url;
+---
+
+<li class="pub">
+  <p class="pub__status">
+    <span class={`status status--${d.status}`}>{t(`pub.status.${d.status}`)}</span>
+    <span class="muted">{t(`pub.role.${d.role}`)}</span>
+    {d.year && <span class="mono muted">{d.year}</span>}
+  </p>
+  <h3 class="pub__title">
+    {mainUrl ? <a href={mainUrl} rel="noopener" target="_blank">{d.title}</a> : d.title}
+  </h3>
+  <p class="pub__authors">
+    {d.authors ? d.authors.join(', ') : <Todo text={t('pub.authors')} />}
+  </p>
+  <p class="pub__venue"><em>{d.venue}</em></p>
+  {
+    d.doi && (
+      <p class="pub__doi mono">
+        DOI{colon(lang)} <a href={doiUrl} rel="noopener" target="_blank">{d.doi}</a>
+      </p>
+    )
+  }
+  {
+    showProject && d.project && (
+      <p class="pub__project">
+        <a href={projectPath(lang, d.project)}>{t('pub.project')} →</a>
+      </p>
+    )
+  }
+</li>

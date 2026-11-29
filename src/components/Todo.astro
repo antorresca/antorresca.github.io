@@ -1,0 +1,16 @@
+---
+/**
+ * Placeholder visible para datos pendientes. Busca `data-todo` en el HTML
+ * generado (o "TODO:" en la página) para listar lo que falta.
+ */
+interface Props {
+  text: string;
+  block?: boolean;
+}
+const { text, block = false } = Astro.props;
+const Tag = block ? 'div' : 'span';
+---
+
+<Tag class:list={['todo', { 'todo--block': block }]} data-todo={text}>
+  <strong>TODO:</strong> {text}
+</Tag>

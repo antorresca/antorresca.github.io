@@ -1,0 +1,54 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Media from './Media.astro';
+import ProjectFacts from './ProjectFacts.astro';
+import ProjectLinks from './ProjectLinks.astro';
+import Todo from './Todo.astro';
+import { projectPath, slugOf, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  entry: CollectionEntry<'projects'>;
+  lang: Lang;
+  featured?: boolean;
+}
+const { entry, lang, featured = false } = Astro.props;
+const t = useTranslations(lang);
+const d = entry.data;
+const href = projectPath(lang, slugOf(entry.id));
+const headingId = `p-${slugOf(entry.id)}`;
+---
+
+<article class:list={['card', 'project-card', { 'project-card--featured': featured }]} aria-labelledby={headingId}>
+  <div class="project-card__media">
+    <Media media={d.media} todo={d.mediaTodo} />
+  </div>
+  <div class="project-card__body">
+    <header class="project-card__header">
+      <p class="meta">
+        {d.period ? <span class="mono">{d.period}</span> : <Todo text={lang === 'fr' ? 'période' : 'period'} />}
+        {d.status === 'ongoing' && <span class="badge">{t('project.ongoing')}</span>}
+      </p>
+      <h3 id={headingId}><a href={href}>{d.title}</a></h3>
+      {d.context && <p class="muted context">{d.context}</p>}
+    </header>
+    <ProjectFacts lang={lang} problem={d.problem} approach={d.approach} tools={d.tools} result={d.result} />
+    {
+      d.todos.length > 0 && (
+        <ul class="todo-list" role="list">
+          {d.todos.map((x) => (
+            <li>
+              <Todo text={x} />
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    <footer class="project-card__footer">
+      <ProjectLinks links={d.links} lang={lang} />
+      <a class="more-link" href={href}>
+        {t('project.details')}<span class="visually-hidden"> — {d.title}</span>
+        <span aria-hidden="true"> →</span>
+      </a>
+    </footer>
+  </div>
+</article>

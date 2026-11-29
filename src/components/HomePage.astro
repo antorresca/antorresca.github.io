@@ -1,0 +1,228 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from './ProjectCard.astro';
+import PublicationItem from './PublicationItem.astro';
+import { cv, person } from '../data/cv';
+import { getProjects, getPublications } from '../lib/content';
+import { colon, sectionIds, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const c = cv[lang];
+const ids = sectionIds[lang];
+
+const projects = await getProjects(lang);
+const featured = projects.filter((p) => p.data.featured);
+const others = projects.filter((p) => !p.data.featured);
+const publications = await getPublications(lang);
+---
+
+<Base
+  lang={lang}
+  title={t('meta.title')}
+  description={t('meta.description')}
+  alternates={{ fr: '/', en: '/en/' }}
+  ogType="profile"
+>
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container">
+      <p class="hero__eyebrow mono">{c.headline}</p>
+      <h1 id="hero-title">{person.name}</h1>
+      <p class="hero__subtitle">{c.subtitle} · {person.location}</p>
+      <p class="hero__seeking">
+        <span class="badge badge--accent">{t('hero.availability')}</span>
+        <span>{c.seeking}</span>
+      </p>
+      <p class="hero__profile">{c.profile}</p>
+      <ul class="hero__actions" role="list">
+        <li>
+          <a class="button button--primary" href={person.cv} download>{t('hero.cv')}</a>
+        </li>
+        <li><a class="button" href={person.linkedin} rel="noopener" target="_blank">LinkedIn</a></li>
+        <li><a class="button" href={person.github} rel="noopener" target="_blank">GitHub</a></li>
+        <li><a class="button" href={`mailto:${person.email}`}>{t('hero.email')}</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Projets -->
+  <section id={ids.projects} class="section" aria-labelledby={`${ids.projects}-title`}>
+    <div class="container">
+      <h2 id={`${ids.projects}-title`} class="section__title">{t('nav.projects')}</h2>
+      <p class="section__intro muted">{t('projects.intro')}</p>
+
+      <h3 class="subsection-title">{t('projects.featured')}</h3>
+      <div class="project-list project-list--featured">
+        {featured.map((p) => <ProjectCard entry={p} lang={lang} featured />)}
+      </div>
+
+      {
+        others.length > 0 && (
+          <>
+            <h3 class="subsection-title">{t('projects.other')}</h3>
+            <div class="project-list project-list--grid">
+              {others.map((p) => (
+                <ProjectCard entry={p} lang={lang} />
+              ))}
+            </div>
+          </>
+        )
+      }
+    </div>
+  </section>
+
+  <!-- Publications -->
+  <section id={ids.publications} class="section section--alt" aria-labelledby={`${ids.publications}-title`}>
+    <div class="container">
+      <h2 id={`${ids.publications}-title`} class="section__title">{t('nav.publications')}</h2>
+      <ol class="pub-list" role="list">
+        {publications.map((p) => <PublicationItem entry={p} lang={lang} />)}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Expérience -->
+  <section id={ids.experience} class="section" aria-labelledby={`${ids.experience}-title`}>
+    <div class="container">
+      <h2 id={`${ids.experience}-title`} class="section__title">{t('nav.experience')}</h2>
+      <ol class="timeline" role="list">
+        {
+          c.experience.map((e) => (
+            <li class="timeline__item">
+              <p class="timeline__period mono">{e.period}</p>
+              <h3 class="timeline__role">{e.role}</h3>
+              <p class="timeline__org muted">{e.org}</p>
+              <p class="timeline__action">{e.action}</p>
+              <details class="timeline__details">
+                <summary>{t('exp.more')}</summary>
+                <dl class="facts facts--compact">
+                  {e.roles && (
+                    <div>
+                      <dt>{t('exp.roles')}</dt>
+                      <dd>{e.roles}</dd>
+                    </div>
+                  )}
+                  <div>
+                    <dt>{t('exp.context')}</dt>
+                    <dd>{e.context}</dd>
+                  </div>
+                  <div>
+                    <dt>{t('exp.result')}</dt>
+                    <dd>{e.result}</dd>
+                  </div>
+                </dl>
+              </details>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Formation -->
+  <section id={ids.education} class="section section--alt" aria-labelledby={`${ids.education}-title`}>
+    <div class="container">
+      <h2 id={`${ids.education}-title`} class="section__title">{t('nav.education')}</h2>
+      <div class="two-col">
+        <div>
+          <h3 class="subsection-title">{t('edu.degrees')}</h3>
+          <ul class="edu-list" role="list">
+            {
+              c.education.map((e) => (
+                <li>
+                  <p class="mono muted">{e.period}</p>
+                  <p class="edu-list__school">{e.school}</p>
+                  <p>{e.degree}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div>
+          <h3 class="subsection-title">{t('edu.certifications')}</h3>
+          <ul class="cert-list" role="list">
+            {
+              c.certifications.map((cert) => (
+                <li>
+                  <p class="cert-list__title">
+                    {cert.title}
+                    {cert.translation && <span class="muted"> ({cert.translation})</span>}
+                  </p>
+                  <p class="muted">
+                    {cert.issuer} · <span class="mono">{cert.date}</span> · {cert.skills}
+                  </p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compétences -->
+  <section id={ids.skills} class="section" aria-labelledby={`${ids.skills}-title`}>
+    <div class="container">
+      <h2 id={`${ids.skills}-title`} class="section__title">{t('nav.skills')}</h2>
+      <div class="skill-grid">
+        {
+          c.skills.map((g) => (
+            <section class="skill-group card">
+              <h3>{g.domain}</h3>
+              <ul class="tags" role="list">
+                {g.skills.map((s) => (
+                  <li>{s}</li>
+                ))}
+              </ul>
+              {g.usedIn && (
+                <p class="skill-group__used muted">
+                  {t('skills.usedIn')}{colon(lang)} {g.usedIn}
+                </p>
+              )}
+            </section>
+          ))
+        }
+        <section class="skill-group card">
+          <h3>{t('skills.languages')}</h3>
+          <ul class="tags" role="list">
+            {c.languages.map((l) => <li>{l}</li>)}
+          </ul>
+        </section>
+        <section class="skill-group card">
+          <h3>{t('skills.interests')}</h3>
+          <p>{c.interests}</p>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id={ids.contact} class="section section--alt" aria-labelledby={`${ids.contact}-title`}>
+    <div class="container contact">
+      <h2 id={`${ids.contact}-title`} class="section__title">{t('nav.contact')}</h2>
+      <p>{t('contact.text')}</p>
+      <ul class="contact-list" role="list">
+        <li>
+          <span class="contact-list__label">{t('hero.email')}</span>
+          <a href={`mailto:${person.email}`}>{person.email}</a>
+        </li>
+        <li>
+          <span class="contact-list__label">LinkedIn</span>
+          <a href={person.linkedin} rel="noopener" target="_blank">{person.linkedinLabel}</a>
+        </li>
+        <li>
+          <span class="contact-list__label">GitHub</span>
+          <a href={person.github} rel="noopener" target="_blank">{person.githubLabel}</a>
+        </li>
+        <li>
+          <span class="contact-list__label">{t('contact.location')}</span>
+          <span>{person.location}</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+</Base>

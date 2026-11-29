@@ -1,0 +1,44 @@
+---
+import Todo from './Todo.astro';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+type Link = {
+  kind: 'code' | 'paper' | 'video' | 'demo' | 'other';
+  label?: string;
+  href?: string;
+};
+interface Props {
+  links: Link[];
+  lang: Lang;
+}
+const { links, lang } = Astro.props;
+const t = useTranslations(lang);
+const isExternal = (href: string) => /^https?:\/\//.test(href);
+---
+
+{
+  links.length > 0 && (
+    <ul class="link-list" role="list">
+      {links.map((l) => {
+        const label = l.label ?? t(`link.${l.kind}`);
+        return (
+          <li>
+            {l.href ? (
+              <a
+                class="pill-link"
+                href={l.href}
+                {...(isExternal(l.href) ? { rel: 'noopener', target: '_blank' } : {})}
+              >
+                <span class="pill-link__kind">{t(`link.${l.kind}`)}</span>
+                {label !== t(`link.${l.kind}`) && <span>{label}</span>}
+                {isExternal(l.href) && <span aria-hidden="true">↗</span>}
+              </a>
+            ) : (
+              <Todo text={label} />
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  )
+}

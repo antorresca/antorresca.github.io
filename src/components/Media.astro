@@ -1,0 +1,41 @@
+---
+import Todo from './Todo.astro';
+
+interface Props {
+  media?: { type: 'image' | 'gif' | 'video'; src: string; alt: string; poster?: string };
+  todo?: string;
+  eager?: boolean;
+}
+const { media, todo, eager = false } = Astro.props;
+---
+
+<figure class="media">
+  {
+    media ? (
+      media.type === 'video' ? (
+        <video
+          src={media.src}
+          poster={media.poster}
+          controls
+          muted
+          playsinline
+          preload="metadata"
+          aria-label={media.alt}
+        >
+          <p>{media.alt}</p>
+        </video>
+      ) : (
+        <img
+          src={media.src}
+          alt={media.alt}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+        />
+      )
+    ) : (
+      <div class="media__placeholder">
+        <Todo text={todo ?? 'image / GIF / vidéo'} />
+      </div>
+    )
+  }
+</figure>

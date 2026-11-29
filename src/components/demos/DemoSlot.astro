@@ -1,0 +1,28 @@
+---
+/**
+ * Hueco reservado para demos interactivas en la página de un proyecto.
+ * Se activa con `demo: <id>` en el frontmatter del proyecto.
+ *
+ * Para implementar la demo de osciladores acoplados más adelante:
+ *   1. Crear `src/components/demos/CoupledOscillators.astro` (canvas + <script>).
+ *   2. Importarlo aquí y renderizarlo cuando `id === 'coupled-oscillators'`
+ *      en lugar del TODO.
+ * Rutas: /projets/coupled-oscillators/ y /en/projects/coupled-oscillators/
+ */
+import Todo from '../Todo.astro';
+import { useTranslations, type Lang } from '../../i18n/ui';
+
+interface Props {
+  id: string;
+  lang: Lang;
+}
+const { id, lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section class="demo-slot" aria-labelledby={`demo-${id}-title`}>
+  <h2 id={`demo-${id}-title`}>{t('demo.title')}</h2>
+  <div class="demo-slot__stage" id={`demo-${id}`} data-demo={id}>
+    <Todo text={t('demo.todo')} />
+  </div>
+</section>

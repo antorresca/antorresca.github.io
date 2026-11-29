@@ -1,0 +1,46 @@
+---
+import Todo from './Todo.astro';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  problem?: string;
+  approach?: string;
+  tools: string[];
+  result?: string;
+}
+const { lang, problem, approach, tools, result } = Astro.props;
+const t = useTranslations(lang);
+const missing = (key: string) => `${key.toLowerCase()}`;
+---
+
+<dl class="facts">
+  <div>
+    <dt>{t('project.problem')}</dt>
+    <dd>{problem ?? <Todo text={missing(t('project.problem'))} />}</dd>
+  </div>
+  <div>
+    <dt>{t('project.approach')}</dt>
+    <dd>{approach ?? <Todo text={missing(t('project.approach'))} />}</dd>
+  </div>
+  <div>
+    <dt>{t('project.tools')}</dt>
+    <dd>
+      {
+        tools.length > 0 ? (
+          <ul class="tags" role="list">
+            {tools.map((tool) => (
+              <li>{tool}</li>
+            ))}
+          </ul>
+        ) : (
+          <Todo text={missing(t('project.tools'))} />
+        )
+      }
+    </dd>
+  </div>
+  <div>
+    <dt>{t('project.result')}</dt>
+    <dd>{result ?? <Todo text={missing(t('project.result'))} />}</dd>
+  </div>
+</dl>

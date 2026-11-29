@@ -1,0 +1,130 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Media from './Media.astro';
+import ProjectFacts from './ProjectFacts.astro';
+import ProjectLinks from './ProjectLinks.astro';
+import PublicationItem from './PublicationItem.astro';
+import Todo from './Todo.astro';
+import DemoSlot from './demos/DemoSlot.astro';
+import { person } from '../data/cv';
+import { getProjects, getPublications } from '../lib/content';
+import {
+  homePath,
+  otherLang,
+  projectPath,
+  sectionIds,
+  slugOf,
+  useTranslations,
+  type Lang,
+} from '../i18n/ui';
+
+interface Props {
+  entry: CollectionEntry<'projects'>;
+  lang: Lang;
+}
+const { entry, lang } = Astro.props;
+const t = useTranslations(lang);
+const d = entry.data;
+const slug = slugOf(entry.id);
+const { Content } = await render(entry);
+const hasBody = Boolean(entry.body?.trim());
+
+// Ruta equivalente en el otro idioma (si no existe la traducción, va a su portada).
+const other = otherLang(lang);
+const otherExists = (await getProjects(other)).some((p) => slugOf(p.id) === slug);
+const alternates = {
+  [lang]: projectPath(lang, slug),
+  [other]: otherExists ? projectPath(other, slug) : homePath(other),
+} as Record<Lang, string>;
+
+const relatedPubs = (await getPublications(lang)).filter((p) => p.data.project === slug);
+const description = d.problem ?? `${d.title} — ${d.context ?? person.name}`;
+---
+
+<Base
+  lang={lang}
+  title={`${d.title} — ${person.name}`}
+  description={description}
+  alternates={alternates}
+  ogType="article"
+>
+  <article class="project-page">
+    <div class="container container--narrow">
+      <p>
+        <a class="back-link" href={`${homePath(lang)}#${sectionIds[lang].projects}`}>
+          <span aria-hidden="true">← </span>{t('project.back')}
+        </a>
+      </p>
+
+      <header class="project-page__header">
+        <p class="meta">
+          {d.period ? <span class="mono">{d.period}</span> : <Todo text={lang === 'fr' ? 'période' : 'period'} />}
+          {d.status === 'ongoing' && <span class="badge">{t('project.ongoing')}</span>}
+        </p>
+        <h1>{d.title}</h1>
+        {d.context && <p class="muted context">{d.context}</p>}
+      </header>
+
+      <Media media={d.media} todo={d.mediaTodo} eager />
+
+      <ProjectFacts lang={lang} problem={d.problem} approach={d.approach} tools={d.tools} result={d.result} />
+
+      {
+        d.todos.length > 0 && (
+          <ul class="todo-list" role="list">
+            {d.todos.map((x) => (
+              <li>
+                <Todo text={x} />
+              </li>
+            ))}
+          </ul>
+        )
+      }
+
+      {d.demo && <DemoSlot id={d.demo} lang={lang} />}
+
+      <section class="project-page__section" aria-labelledby="notes-title">
+        <h2 id="notes-title">{t('project.notes')}</h2>
+        {
+          hasBody ? (
+            <div class="prose">
+              <Content />
+            </div>
+          ) : (
+            <Todo
+              block
+              text={
+                lang === 'fr'
+                  ? 'description détaillée (architecture, schémas, difficultés, chiffres réels)'
+                  : 'detailed description (architecture, diagrams, challenges, real figures)'
+              }
+            />
+          )
+        }
+      </section>
+
+      {
+        d.links.length > 0 && (
+          <section class="project-page__section" aria-labelledby="links-title">
+            <h2 id="links-title">{t('project.links')}</h2>
+            <ProjectLinks links={d.links} lang={lang} />
+          </section>
+        )
+      }
+
+      {
+        relatedPubs.length > 0 && (
+          <section class="project-page__section" aria-labelledby="pubs-title">
+            <h2 id="pubs-title">{t('project.relatedPubs')}</h2>
+            <ol class="pub-list" role="list">
+              {relatedPubs.map((p) => (
+                <PublicationItem entry={p} lang={lang} showProject={false} />
+              ))}
+            </ol>
+          </section>
+        )
+      }
+    </div>
+  </article>
+</Base>
