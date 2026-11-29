@@ -1195,3 +1195,6 @@ main:focus {
   display: grid;
   gap: var(--space-2);
 }
+.project-page__header h1 {
+  font-size: clamp(1.6rem, 2.2vw + 1rem, 2.4rem);
+}
