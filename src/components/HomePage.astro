@@ -30,14 +30,14 @@ const publications = await getPublications(lang);
   <!-- Hero -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="container">
-      <p class="hero__eyebrow mono">{c.headline}</p>
       <h1 id="hero-title">{person.name}</h1>
-      <p class="hero__subtitle">{c.subtitle} · {person.location}</p>
+      <p class="hero__subtitle">{c.subtitle}</p>
+      <p class="hero__profile">{c.profile}</p>
+      <p class="hero__meta mono">{person.location} · {c.languagesLine}</p>
       <p class="hero__seeking">
         <span class="badge badge--accent">{t('hero.availability')}</span>
         <span>{c.seeking}</span>
       </p>
-      <p class="hero__profile">{c.profile}</p>
       <ul class="hero__actions" role="list">
         <li><a class="button button--primary" href={person.linkedin} rel="noopener" target="_blank">LinkedIn</a></li>
         <li><a class="button" href={person.github} rel="noopener" target="_blank">GitHub</a></li>

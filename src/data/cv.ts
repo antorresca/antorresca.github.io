@@ -48,10 +48,11 @@ interface SkillGroup {
 }
 
 interface CvContent {
-  headline: string;
   subtitle: string;
   seeking: string;
   profile: string;
+  /** Línea corta de idiomas en el hero. */
+  languagesLine: string;
   experience: Experience[];
   education: Education[];
   certifications: Certification[];
@@ -62,12 +63,11 @@ interface CvContent {
 
 export const cv: Record<Lang, CvContent> = {
   fr: {
-    headline: 'Élève-ingénieur · Robotique & automatisation',
-    subtitle: 'Ingénieur Mécatronique — Élève-ingénieur à IMT Atlantique',
-    seeking:
-      'Je recherche un stage de 4 mois en robotique et automatisation industrielle en France, à partir d’avril 2027.',
+    subtitle: 'Élève-ingénieur à IMT Atlantique · Robotique & automatisation',
+    seeking: 'Robotique et automatisation industrielle, en France.',
     profile:
-      'Étudiant en 2e année du diplôme d’ingénieur à IMT Atlantique et membre du groupe de recherche UN-Robot. Passionné par la robotique autonome, l’intelligence artificielle et l’automatisation, avec une solide expérience en développement matériel et logiciel (Python, C++, ROS 2, CoppeliaSim). Compétences avérées en leadership étudiant (IEEE), modélisation cinématique, apprentissage par renforcement et navigation autonome. À la recherche d’un stage de 4 mois axé sur le pilotage robotique et les applications avancées de l’IA.',
+      'Diplômé en ingénierie mécatronique (Universidad Nacional de Colombia), en Master d’automatisation industrielle. Je conçois des robots de la mécanique à la commande sous ROS 2 — dont un hexapode autonome présenté au LACAR et publié chez Springer (co-auteur). Membre du groupe de recherche UN-Robot.',
+    languagesLine: 'Français B1 · anglais B2 · espagnol natif',
     experience: [
       {
         role: 'Analyste Data & Développement',
@@ -211,12 +211,11 @@ export const cv: Record<Lang, CvContent> = {
   },
 
   en: {
-    headline: 'Engineering student · Robotics & automation',
-    subtitle: 'Mechatronics Engineer — Engineering student at IMT Atlantique',
-    seeking:
-      'I am looking for a 4-month internship in robotics and industrial automation in France, starting April 2027.',
+    subtitle: 'Engineering student at IMT Atlantique · Robotics & automation',
+    seeking: 'Robotics and industrial automation, in France.',
     profile:
-      'Second-year student in the engineering degree programme at IMT Atlantique and member of the UN-Robot research group. Passionate about autonomous robotics, artificial intelligence and automation, with solid experience in hardware and software development (Python, C++, ROS 2, CoppeliaSim). Proven skills in student leadership (IEEE), kinematic modelling, reinforcement learning and autonomous navigation. Looking for a 4-month internship focused on robot control and advanced AI applications.',
+      'Graduate in mechatronics engineering (Universidad Nacional de Colombia), currently completing a Master’s in industrial automation. I build robots from mechanics to ROS 2 control — including an autonomous hexapod presented at LACAR and published by Springer (co-author). Member of the UN-Robot research group.',
+    languagesLine: 'French B1 · English B2 · Spanish native',
     experience: [
       {
         role: 'Data Analyst & Developer',
