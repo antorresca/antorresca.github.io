@@ -35,15 +35,20 @@ const projects = defineCollection({
     approach: z.string().optional(),
     tools: z.array(z.string()).default([]),
     result: z.string().optional(),
-    /** Archivo en /public (p. ej. /projects/hexapod.mp4). */
+    /**
+     * Medio principal. image/gif/video: ruta en /public o URL.
+     * youtube: `src` es el id del vídeo (se incrusta sin cookies).
+     */
     media: z
       .object({
-        type: z.enum(['image', 'gif', 'video']),
+        type: z.enum(['image', 'gif', 'video', 'youtube']),
         src: z.string(),
         alt: z.string(),
         poster: z.string().optional(),
       })
       .optional(),
+    /** Imagen de la tarjeta en la portada (si no, se usa `media`). */
+    cover: z.object({ src: z.string(), alt: z.string() }).optional(),
     /** Texto del TODO que se muestra mientras no haya `media`. */
     mediaTodo: z.string().optional(),
     /**

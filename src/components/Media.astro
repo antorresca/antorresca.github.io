@@ -1,18 +1,59 @@
 ---
 import Todo from './Todo.astro';
 
+type MediaItem = {
+  /** `youtube`: `src` es el id del vídeo (lo que va tras `watch?v=`). */
+  type: 'image' | 'gif' | 'video' | 'youtube';
+  src: string;
+  alt: string;
+  poster?: string;
+};
+
 interface Props {
-  media?: { type: 'image' | 'gif' | 'video'; src: string; alt: string; poster?: string };
+  media?: MediaItem;
   todo?: string;
   eager?: boolean;
+  /** Para YouTube: true = reproductor incrustado; false = miniatura que enlaza al vídeo. */
+  embed?: boolean;
+  /** Texto accesible del enlace a YouTube (miniatura). */
+  watchLabel?: string;
 }
-const { media, todo, eager = false } = Astro.props;
+const { media, todo, eager = false, embed = false, watchLabel = 'YouTube' } = Astro.props;
+const yt = media?.type === 'youtube' ? media.src : undefined;
 ---
 
 <figure class="media">
   {
     media ? (
-      media.type === 'video' ? (
+      yt ? (
+        embed ? (
+          <iframe
+            class="media__embed"
+            src={`https://www.youtube-nocookie.com/embed/${yt}?rel=0`}
+            title={media.alt}
+            loading={eager ? 'eager' : 'lazy'}
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          />
+        ) : (
+          <a
+            class="media__yt"
+            href={`https://www.youtube.com/watch?v=${yt}`}
+            rel="noopener"
+            target="_blank"
+          >
+            <img
+              src={`https://i.ytimg.com/vi/${yt}/maxresdefault.jpg`}
+              alt=""
+              loading={eager ? 'eager' : 'lazy'}
+              decoding="async"
+            />
+            <span class="media__play" aria-hidden="true">▶</span>
+            <span class="visually-hidden">{watchLabel}: {media.alt}</span>
+          </a>
+        )
+      ) : media.type === 'video' ? (
         <video
           src={media.src}
           poster={media.poster}
