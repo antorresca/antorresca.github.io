@@ -35,7 +35,7 @@ gallery:
   - type: image
     src: /projects/hexapod-18-dof/ros2-nodes.webp
     alt: "ROS 2 graph of the system: gui_client, cinematica_node, transformation_node, dynamixel_node and sim_ros2_interface nodes, connected by topics, services and actions"
-    caption: ROS 2 architecture — nodes, topics, services and actions (labels in Spanish)
+    caption: ROS 2 architecture — nodes, topics, services and actions
     wide: true
 links:
   - kind: code
