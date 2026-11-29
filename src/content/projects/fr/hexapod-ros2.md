@@ -49,9 +49,6 @@ gallery:
     src: https://github.com/user-attachments/assets/54f73173-ddf9-4020-8434-8e5a4d574110
     alt: Vue de face du robot hexapode, avec la pince souple à trois doigts montée à l'avant
     caption: Vue de face et pince souple
-  - type: image
-    alt: Trajectoires PRM générées vers les objets
-    caption: résultats de navigation (PRM)
 links:
   - kind: paper
     label: Article (Springer)

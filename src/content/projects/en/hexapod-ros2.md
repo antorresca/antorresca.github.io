@@ -49,9 +49,6 @@ gallery:
     src: https://github.com/user-attachments/assets/54f73173-ddf9-4020-8434-8e5a4d574110
     alt: Front view of the hexapod robot, with the three-finger soft gripper mounted at the front
     caption: Front view and soft gripper
-  - type: image
-    alt: PRM trajectories generated towards the objects
-    caption: navigation results (PRM)
 links:
   - kind: paper
     label: Paper (Springer)
