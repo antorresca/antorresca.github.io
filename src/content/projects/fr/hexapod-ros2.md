@@ -15,17 +15,28 @@ tools:
   - Robotique souple
   - Fabrication additive
 result: Système validé en simulation et en conditions réelles — détection des objets, génération de trajectoires, manipulation et transport jusqu'aux zones de dépôt — et publié chez Springer.
-mediaTodo: vidéo de démonstration (cycle complet détection → collecte → dépôt)
+cover:
+  src: https://github.com/user-attachments/assets/54f73173-ddf9-4020-8434-8e5a4d574110
+  alt: Vue de face du robot hexapode avec sa pince souple
+media:
+  type: youtube
+  src: jONKMQObHlg
+  alt: Vidéo de démonstration de l'hexapode présentée au congrès LACAR
 gallery:
   - type: image
+    src: https://github.com/user-attachments/assets/aeed0a47-6ca1-4d43-a6ca-496d6a386036
+    alt: Vue de dessus du robot hexapode à 18 degrés de liberté, avec une flèche rose et un disque jaune collés sur le châssis
+    caption: Vue de dessus du robot
+  - type: image
+    src: https://github.com/user-attachments/assets/54f73173-ddf9-4020-8434-8e5a4d574110
+    alt: Vue de face du robot hexapode, avec la pince souple à trois doigts montée à l'avant
+    caption: Vue de face et pince souple
+  - type: image
     alt: Graphe des nœuds ROS 2 du système
-    caption: Architecture ROS 2 — graphe des nœuds
+    caption: graphe des nœuds ROS 2 (version traduite ; l'actuelle est en espagnol)
   - type: image
     alt: Trajectoires PRM générées vers les objets
-    caption: Résultats de navigation (PRM)
-  - type: image
-    alt: Le robot hexapode avec sa pince souple
-    caption: Le robot hexapode et sa pince souple
+    caption: résultats de navigation (PRM)
 links:
   - kind: paper
     label: Article (Springer)

@@ -15,17 +15,28 @@ tools:
   - Soft robotics
   - Additive manufacturing
 result: System validated in simulation and in real-world experiments — object detection, trajectory generation, manipulation and transport to drop-off zones — and published by Springer.
-mediaTodo: demo video (full cycle detection → collection → drop-off)
+cover:
+  src: https://github.com/user-attachments/assets/54f73173-ddf9-4020-8434-8e5a4d574110
+  alt: Front view of the hexapod robot with its soft gripper
+media:
+  type: youtube
+  src: jONKMQObHlg
+  alt: Demo video of the hexapod presented at the LACAR congress
 gallery:
   - type: image
+    src: https://github.com/user-attachments/assets/aeed0a47-6ca1-4d43-a6ca-496d6a386036
+    alt: Top view of the 18-DoF hexapod robot, with a pink arrow and a yellow dot stuck on the chassis
+    caption: Top view of the robot
+  - type: image
+    src: https://github.com/user-attachments/assets/54f73173-ddf9-4020-8434-8e5a4d574110
+    alt: Front view of the hexapod robot, with the three-finger soft gripper mounted at the front
+    caption: Front view and soft gripper
+  - type: image
     alt: ROS 2 node graph of the system
-    caption: ROS 2 architecture — node graph
+    caption: ROS 2 node graph (translated version; the current one is in Spanish)
   - type: image
     alt: PRM trajectories generated towards the objects
-    caption: Navigation results (PRM)
-  - type: image
-    alt: The hexapod robot with its soft gripper
-    caption: The hexapod robot and its soft gripper
+    caption: navigation results (PRM)
 links:
   - kind: paper
     label: Paper (Springer)
