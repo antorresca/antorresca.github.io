@@ -39,10 +39,7 @@ const publications = await getPublications(lang);
       </p>
       <p class="hero__profile">{c.profile}</p>
       <ul class="hero__actions" role="list">
-        <li>
-          <a class="button button--primary" href={person.cv} download>{t('hero.cv')}</a>
-        </li>
-        <li><a class="button" href={person.linkedin} rel="noopener" target="_blank">LinkedIn</a></li>
+        <li><a class="button button--primary" href={person.linkedin} rel="noopener" target="_blank">LinkedIn</a></li>
         <li><a class="button" href={person.github} rel="noopener" target="_blank">GitHub</a></li>
         <li><a class="button" href={`mailto:${person.email}`}>{t('hero.email')}</a></li>
       </ul>

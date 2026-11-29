@@ -12,7 +12,6 @@ export const person = {
   linkedinLabel: 'linkedin.com/in/antorresca',
   github: 'https://github.com/antorresca',
   githubLabel: 'github.com/antorresca',
-  cv: '/cv.pdf',
   location: 'Nantes, France',
   /** Imagen Open Graph en /public (1200×630). TODO: añadirla y poner aquí la ruta, p. ej. '/og.png'. */
   ogImage: undefined as string | undefined,

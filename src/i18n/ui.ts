@@ -38,7 +38,6 @@ export const ui = {
     'nav.education': 'Formation',
     'nav.skills': 'Compétences',
     'nav.contact': 'Contact',
-    'hero.cv': 'Télécharger le CV (PDF)',
     'hero.email': 'E-mail',
     'hero.availability': 'Stage · 4 mois · dès avril 2027',
     'projects.intro':
@@ -99,7 +98,6 @@ export const ui = {
     'nav.education': 'Education',
     'nav.skills': 'Skills',
     'nav.contact': 'Contact',
-    'hero.cv': 'Download CV (PDF)',
     'hero.email': 'Email',
     'hero.availability': 'Internship · 4 months · from April 2027',
     'projects.intro':

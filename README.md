@@ -22,7 +22,6 @@ npm run preview   # sirve ./dist
 
 ```
 public/
-  cv.pdf                  ← tu CV (lo añades tú; el botón del hero apunta aquí)
   projects/               ← imágenes, GIF y vídeos de los proyectos
   favicon.svg, robots.txt
 src/
@@ -135,4 +134,4 @@ No hace falta rama `gh-pages` ni archivo `.nojekyll`.
 ## Privacidad
 
 El número de teléfono no se publica en ninguna parte del sitio; el contacto es por correo y LinkedIn.
-Si subes `public/cv.pdf`, recuerda que ese PDF sí puede contener el teléfono.
+El sitio no ofrece el CV en PDF para descargar.
