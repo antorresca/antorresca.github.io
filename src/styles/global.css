@@ -1190,3 +1190,8 @@ main:focus {
     margin-top: calc((100% * 10 / 16) / 2 - 0.75rem);
   }
 }
+.prose ol {
+  padding-left: 1.5rem;
+  display: grid;
+  gap: var(--space-2);
+}
