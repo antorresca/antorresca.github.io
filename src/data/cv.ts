@@ -66,7 +66,7 @@ export const cv: Record<Lang, CvContent> = {
     subtitle: 'Élève-ingénieur à IMT Atlantique · Robotique & automatisation',
     seeking: 'Robotique et automatisation industrielle, en France.',
     profile:
-      'Diplômé en ingénierie mécatronique et candidat au Master en automatisation industrielle de l’Universidad Nacional de Colombia (UNAL), je prépare actuellement le diplôme d’ingénieur à IMT Atlantique. Je conçois des robots de la mécanique à la commande sous ROS 2 — dont un hexapode autonome présenté au LACAR et publié chez Springer (co-auteur). Membre du groupe de recherche UN-Robot.',
+      'Élève-ingénieur à IMT Atlantique (diplôme d’ingénieur), diplômé en ingénierie mécatronique et candidat au Master en automatisation industrielle de l’Universidad Nacional de Colombia (UNAL). Je conçois des robots de la mécanique à la commande sous ROS 2 — dont un hexapode autonome présenté au LACAR et publié chez Springer (co-auteur). Membre du groupe de recherche UN-Robot.',
     languagesLine: 'Français B1 · anglais B2 · espagnol natif',
     experience: [
       {
@@ -214,7 +214,7 @@ export const cv: Record<Lang, CvContent> = {
     subtitle: 'Engineering student at IMT Atlantique · Robotics & automation',
     seeking: 'Robotics and industrial automation, in France.',
     profile:
-      'Graduate in mechatronics engineering and Master’s candidate in industrial automation at Universidad Nacional de Colombia (UNAL), currently pursuing the Diplôme d’ingénieur at IMT Atlantique. I build robots from mechanics to ROS 2 control — including an autonomous hexapod presented at LACAR and published by Springer (co-author). Member of the UN-Robot research group.',
+      'Engineering student at IMT Atlantique (Diplôme d’ingénieur), mechatronics engineering graduate and Master’s candidate in industrial automation at Universidad Nacional de Colombia (UNAL). I build robots from mechanics to ROS 2 control — including an autonomous hexapod presented at LACAR and published by Springer (co-author). Member of the UN-Robot research group.',
     languagesLine: 'French B1 · English B2 · Spanish native',
     experience: [
       {
