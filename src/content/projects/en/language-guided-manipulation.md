@@ -1,17 +1,43 @@
 ---
-title: "Master's thesis: from natural language to action for a mobile manipulator"
+title: "Master's thesis: autonomous task execution on a mobile manipulator robot from natural-language instructions and deep reinforcement learning"
 period: 2025 – 2026
 context: Universidad Nacional de Colombia — M.Sc. in Industrial Automation
 status: ongoing
 order: 3
 problem: Enabling a robot that both moves around and grasps objects to understand a request phrased freely by a person, and then carry out on its own the sequence of motions needed to fulfil it.
-approach: Two building blocks joined by a task planner — Transformer language models that pull the intent and spatial cues out of the sentence, and goal-conditioned policies learned with deep reinforcement learning that perform the action in simulation.
+approach: Two building blocks joined by a task planner — Transformer language models that pull the intent and spatial cues out of the sentence, and goal-conditioned policies learned with deep reinforcement learning that drive, in simulation, a Robotino 3 base fitted with a VXSA-300 arm.
 tools:
-  - Deep RL
+  - Python
+  - PyBullet
+  - Gymnasium
+  - Stable-Baselines3
+  - Deep RL (DQN, PPO, SAC)
+  - Transformers (XLM-RoBERTa, mBERT)
   - Goal-conditioned learning
-  - NLP (Transformers)
-  - Simulation
-mediaTodo: screenshot or video of the simulated environment
+cover:
+  src: /projects/language-guided-manipulation/scene.webp
+  alt: The mobile manipulator robot in the simulated scene, between two obstacles and a table
+media:
+  type: gif
+  src: /projects/language-guided-manipulation/mission.gif
+  alt: Animation of a simulated mission — the base drives to the table, then the arm lowers into grasping position
+sequence:
+  caption: How a task unfolds in the PyBullet simulated scene
+  steps:
+    - src: /projects/language-guided-manipulation/step-home.webp
+      alt: The robot at its starting position, arm folded
+      label: Start
+    - src: /projects/language-guided-manipulation/step-navigate.webp
+      alt: The mobile base passes through the gap between the two obstacles
+      label: Navigation
+    - src: /projects/language-guided-manipulation/step-pick.webp
+      alt: The robot arm lowers towards the table to grasp
+      label: Grasping
+gallery:
+  - type: image
+    src: /projects/language-guided-manipulation/scene-zones.webp
+    alt: Top view of the navigation scene, split into difficulty zones around the gap between two obstacles and the target table
+    caption: Navigation scene and difficulty zones used for evaluation (labels in Spanish)
 links:
   - kind: code
     label: code repository link

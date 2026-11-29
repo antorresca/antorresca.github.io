@@ -1,17 +1,43 @@
 ---
-title: "Mémoire de Master : du langage naturel à l'action pour un manipulateur mobile"
+title: "Mémoire de Master : exécution autonome de tâches par un robot manipulateur mobile à partir d'instructions en langage naturel et d'apprentissage par renforcement profond"
 period: 2025 – 2026
 context: Universidad Nacional de Colombia — M.Sc. en Automatisation Industrielle
 status: ongoing
 order: 3
 problem: Permettre à un robot qui se déplace et saisit des objets de comprendre une consigne formulée librement par une personne, puis d'enchaîner seul les gestes nécessaires pour l'accomplir.
-approach: Deux briques reliées par un planificateur de tâches — des modèles de langage Transformer qui dégagent de la phrase l'intention et les repères spatiaux, et des politiques apprises par renforcement profond, guidées par un objectif, qui exécutent l'action en simulation.
+approach: Deux briques reliées par un planificateur de tâches — des modèles de langage Transformer qui dégagent de la phrase l'intention et les repères spatiaux, et des politiques apprises par renforcement profond, guidées par un objectif, qui pilotent en simulation une base Robotino 3 équipée d'un bras VXSA-300.
 tools:
-  - Deep RL
+  - Python
+  - PyBullet
+  - Gymnasium
+  - Stable-Baselines3
+  - Deep RL (DQN, PPO, SAC)
+  - Transformers (XLM-RoBERTa, mBERT)
   - Apprentissage conditionné par objectif
-  - NLP (Transformers)
-  - Simulation
-mediaTodo: capture ou vidéo de l'environnement simulé
+cover:
+  src: /projects/language-guided-manipulation/scene.webp
+  alt: Le robot manipulateur mobile dans la scène simulée, entre deux obstacles et une table
+media:
+  type: gif
+  src: /projects/language-guided-manipulation/mission.gif
+  alt: Animation d'une mission simulée — la base se rend jusqu'à la table puis le bras descend en position de saisie
+sequence:
+  caption: Déroulement d'une tâche dans la scène simulée PyBullet
+  steps:
+    - src: /projects/language-guided-manipulation/step-home.webp
+      alt: Le robot à sa position de départ, bras replié
+      label: Départ
+    - src: /projects/language-guided-manipulation/step-navigate.webp
+      alt: La base mobile franchit le passage entre les deux obstacles
+      label: Navigation
+    - src: /projects/language-guided-manipulation/step-pick.webp
+      alt: Le bras du robot descend vers la table pour saisir
+      label: Saisie
+gallery:
+  - type: image
+    src: /projects/language-guided-manipulation/scene-zones.webp
+    alt: Vue de dessus de la scène de navigation, découpée en zones de difficulté autour du passage entre deux obstacles et de la table cible
+    caption: Scène de navigation et zones de difficulté utilisées pour l'évaluation (libellés en espagnol)
 links:
   - kind: code
     label: lien du dépôt de code
