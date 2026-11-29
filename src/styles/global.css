@@ -597,20 +597,23 @@ main:focus {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   }
+  /* La columna de imagen rellena la altura con el fondo; la imagen conserva
+     su proporción (4:3) y queda arriba, sin estirarse con el texto. */
   .project-card--featured .project-card__media {
     border-right: 1px solid var(--border);
+    background: var(--bg-alt);
   }
   .project-card--featured .media {
-    height: 100%;
-    border-bottom: 0;
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-4));
+    border-bottom: 1px solid var(--border);
   }
   .project-card--featured .media img,
   .project-card--featured .media video {
-    height: 100%;
+    aspect-ratio: 4 / 3;
   }
   .project-card--featured .media__placeholder {
-    aspect-ratio: auto;
-    min-height: 16rem;
+    aspect-ratio: 4 / 3;
   }
 }
 
