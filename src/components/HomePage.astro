@@ -157,40 +157,39 @@ const publications = await getPublications(lang);
   <section id={ids.education} class="section section--alt" aria-labelledby={`${ids.education}-title`}>
     <div class="container">
       <h2 id={`${ids.education}-title`} class="section__title">{t('nav.education')}</h2>
-      <div class="two-col">
-        <div>
-          <h3 class="subsection-title">{t('edu.degrees')}</h3>
-          <ul class="edu-list" role="list">
-            {
-              c.education.map((e) => (
-                <li>
-                  <p class="mono muted">{e.period}</p>
-                  <p class="edu-list__school">{e.school}</p>
-                  <p>{e.degree}</p>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-        <div>
-          <h3 class="subsection-title">{t('edu.certifications')}</h3>
-          <ul class="cert-list" role="list">
-            {
-              c.certifications.map((cert) => (
-                <li>
-                  <p class="cert-list__title">
-                    {cert.title}
-                    {cert.translation && <span class="muted"> ({cert.translation})</span>}
-                  </p>
-                  <p class="muted">
-                    {cert.issuer} · <span class="mono">{cert.date}</span> · {cert.skills}
-                  </p>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-      </div>
+      <h3 class="subsection-title">{t('edu.degrees')}</h3>
+      <ol class="degrees" role="list">
+        {
+          c.education.map((e) => (
+            <li class:list={['degree', { 'degree--current': e.status === 'current' }]}>
+              <div class="degree__top">
+                <span class:list={['badge', { 'badge--accent': e.status === 'current' }]}>
+                  {t(`edu.status.${e.status}`)}
+                </span>
+                <span class="mono muted">{e.period}</span>
+              </div>
+              <p class="degree__school">{e.school}</p>
+              <p class="degree__title">{e.degree}</p>
+              <p class="degree__place muted">{e.place}</p>
+            </li>
+          ))
+        }
+      </ol>
+
+      <h3 class="subsection-title">{t('edu.certifications')}</h3>
+      <ul class="certs" role="list">
+        {
+          c.certifications.map((cert) => (
+            <li class="cert">
+              <span class="cert__date mono">{cert.date}</span>
+              <p class="cert__title">{cert.title}</p>
+              {cert.translation && <p class="cert__translation muted">{cert.translation}</p>}
+              <p class="cert__issuer muted">{cert.issuer}</p>
+              <p class="cert__skills">{cert.skills}</p>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 

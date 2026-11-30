@@ -31,6 +31,9 @@ interface Education {
   school: string;
   degree: string;
   period: string;
+  place: string;
+  /** current = formation actuelle (IMT) ; ongoing = en cours ; completed = obtenu */
+  status: 'current' | 'ongoing' | 'completed';
 }
 
 interface Certification {
@@ -118,16 +121,22 @@ export const cv: Record<Lang, CvContent> = {
         school: 'IMT Atlantique',
         degree: 'Diplôme d’ingénieur (grade de Master)',
         period: 'août 2026 – août 2028 (prévu)',
+        place: 'Nantes, France',
+        status: 'current',
       },
       {
         school: 'Universidad Nacional de Colombia',
         degree: 'Master (M.Sc.) en Automatisation Industrielle — Spécialisation',
         period: 'mars 2025 – nov. 2026 (prévu)',
+        place: 'Bogotá, Colombie',
+        status: 'ongoing',
       },
       {
         school: 'Universidad Nacional de Colombia',
         degree: 'Licence (B.Sc.) en Ingénierie Mécatronique',
         period: 'mars 2020 – nov. 2025',
+        place: 'Bogotá, Colombie',
+        status: 'completed',
       },
     ],
     certifications: [
@@ -271,16 +280,22 @@ export const cv: Record<Lang, CvContent> = {
         school: 'IMT Atlantique',
         degree: 'Diplôme d’ingénieur — Engineering degree (Master’s level)',
         period: 'Aug 2026 – Aug 2028 (expected)',
+        place: 'Nantes, France',
+        status: 'current',
       },
       {
         school: 'Universidad Nacional de Colombia',
         degree: 'Master’s (M.Sc.) in Industrial Automation — Specialisation',
         period: 'Mar 2025 – Nov 2026 (expected)',
+        place: 'Bogotá, Colombia',
+        status: 'ongoing',
       },
       {
         school: 'Universidad Nacional de Colombia',
         degree: 'Bachelor’s (B.Sc.) in Mechatronics Engineering',
         period: 'Mar 2020 – Nov 2025',
+        place: 'Bogotá, Colombia',
+        status: 'completed',
       },
     ],
     certifications: [

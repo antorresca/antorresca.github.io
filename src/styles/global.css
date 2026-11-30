@@ -1426,3 +1426,104 @@ main:focus {
     left: calc(-1 * var(--tl-gap) - 3px);
   }
 }
+
+/* ---------- Formation ---------- */
+
+.degrees {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+@media (min-width: 48rem) {
+  .degrees {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.degree {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-4) var(--space-6);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.degree p {
+  margin: 0;
+}
+.degree--current {
+  border: 2px solid var(--accent);
+  box-shadow: 0 10px 24px -16px rgb(0 0 0 / 0.45);
+}
+.degree__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+.degree__top .mono {
+  font-size: 0.8rem;
+}
+.degree__school {
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.degree__title {
+  line-height: 1.45;
+}
+.degree__place {
+  margin-top: auto !important;
+  padding-top: var(--space-3);
+  font-size: 0.875rem;
+}
+
+.certs {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+@media (min-width: 40rem) {
+  .certs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 64rem) {
+  .certs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.cert {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+}
+.cert p {
+  margin: 0;
+}
+.cert__date {
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+.cert__title {
+  font-weight: 700;
+  line-height: 1.35;
+}
+.cert__translation,
+.cert__issuer {
+  font-size: 0.875rem;
+}
+.cert__skills {
+  margin-top: var(--space-1) !important;
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
