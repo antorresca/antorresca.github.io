@@ -123,7 +123,7 @@ export const cv: Record<Lang, CvContent> = {
       {
         school: 'IMT Atlantique',
         logo: { src: '/img/logos/imt-atlantique.webp', onWhite: true },
-        degree: 'Diplôme d’ingénieur (grade de Master)',
+        degree: 'Diplôme d’ingénieur (grade de Master) — parcours Robotique et Interaction',
         period: 'août 2026 – août 2028 (prévu)',
         place: 'Nantes, France',
         status: 'current',
@@ -131,7 +131,7 @@ export const cv: Record<Lang, CvContent> = {
       {
         school: 'Universidad Nacional de Colombia',
         logo: { src: '/img/logos/unal.webp', mono: true },
-        degree: 'Master (M.Sc.) en Automatisation Industrielle — Spécialisation',
+        degree: 'Master (M.Sc.) en Automatisation Industrielle — Robotique et systèmes autonomes',
         period: 'mars 2025 – nov. 2026 (prévu)',
         place: 'Bogotá, Colombie',
         status: 'ongoing',
@@ -230,7 +230,7 @@ export const cv: Record<Lang, CvContent> = {
       { name: 'Allemand', level: 'A1' },
     ],
     interests:
-      'Robotique, intelligence artificielle, mathématiques, physique, programmation, vulgarisation scientifique et partage de connaissances.',
+      'Robotique mobile et manipulatrice, systèmes de commande, machine learning, intégration logiciel-matériel, et vulgarisation scientifique.',
   },
 
   en: {
@@ -285,7 +285,7 @@ export const cv: Record<Lang, CvContent> = {
       {
         school: 'IMT Atlantique',
         logo: { src: '/img/logos/imt-atlantique.webp', onWhite: true },
-        degree: 'Diplôme d’ingénieur — Engineering degree (Master’s level)',
+        degree: 'Diplôme d’ingénieur — Engineering degree (Master’s level), Robotics and Interaction track',
         period: 'Aug 2026 – Aug 2028 (expected)',
         place: 'Nantes, France',
         status: 'current',
@@ -293,7 +293,7 @@ export const cv: Record<Lang, CvContent> = {
       {
         school: 'Universidad Nacional de Colombia',
         logo: { src: '/img/logos/unal.webp', mono: true },
-        degree: 'Master’s (M.Sc.) in Industrial Automation — Specialisation',
+        degree: 'Master’s (M.Sc.) in Industrial Automation — Robotics and autonomous systems',
         period: 'Mar 2025 – Nov 2026 (expected)',
         place: 'Bogotá, Colombia',
         status: 'ongoing',
@@ -392,6 +392,165 @@ export const cv: Record<Lang, CvContent> = {
       { name: 'German', level: 'A1' },
     ],
     interests:
-      'Robotics, artificial intelligence, mathematics, physics, programming, science outreach and knowledge sharing.',
+      'Mobile and manipulator robotics, control systems, machine learning, hardware-software integration, and science outreach.',
+  },
+  es: {
+    subtitle: 'Estudiante de ingeniería en IMT Atlantique · Robótica y automatización',
+    seeking: 'Robótica y automatización industrial, en Francia.',
+    profile:
+      'Estudiante de ingeniería en IMT Atlantique (Diplôme d’ingénieur), ingeniero mecatrónico y candidato a magíster en Automatización Industrial de la Universidad Nacional de Colombia (UNAL). Diseño robots desde la mecánica hasta el control con ROS 2 — entre ellos un hexápodo autónomo presentado en el LACAR y publicado por Springer (primer autor). Miembro del grupo de investigación UN-Robot.',
+    languagesLine: 'Francés B1 · Inglés B2 · Español nativo',
+    highlights: [
+      { value: 'Springer 2026', label: 'Artículo publicado — primer autor' },
+      { value: 'Hexápodo 18 GDL', label: 'Diseñado, simulado y luego mejorado con ROS 2' },
+      { value: 'M.Sc.', label: 'Automatización industrial (UNAL)' },
+      { value: 'FR · EN · ES', label: 'Francés B1, inglés B2, español nativo' },
+    ],
+    experience: [
+      {
+        role: 'Analista de datos y desarrollo',
+        org: 'Equation Coffee – The Coffee Hub, Bogotá',
+        period: 'nov. 2025 – sept. 2026',
+        context:
+          'Gestión de los datos de la empresa y necesidad de ordenar los flujos de información internos.',
+        action:
+          'Administración del ERP (Odoo 18) y dirección de desarrollos a la medida orientados a estructurar y analizar datos.',
+        result:
+          'Datos operativos centralizados y mejor trazabilidad de los procesos de toma de decisiones.',
+      },
+      {
+        role: 'Estudiante auxiliar — LabFabEx',
+        org: 'Experimental Factory Lab (LabFabEx UN), Universidad Nacional de Colombia, Bogotá',
+        period: 'may. – dic. 2024; jul. – sept. 2025',
+        context:
+          'Proyectos de robótica colaborativa del laboratorio, entre ellos el proyecto 58848 (robótica colaborativa, laboratorios remotos y apoyo entre sedes) y el proyecto de I+D PRIA-UN.',
+        action:
+          'Diseño de prototipos robóticos, redacción de guías para la investigación en el laboratorio (sala «Sala CAM»), documentación técnica, apoyo entre sedes a los laboratorios remotos y gestión del sitio web del proyecto PRIA-UN.',
+        result:
+          'Ciclos de desarrollo de hardware más rápidos y mayor visibilidad de los proyectos en la comunidad universitaria.',
+      },
+      {
+        role: 'Copresidente, coordinador de proyectos y tallerista',
+        org: 'CEIMTUN-RAS (Capítulo estudiantil IEEE Robotics and Automation Society), Universidad Nacional de Colombia',
+        period: 'feb. 2021 – oct. 2025',
+        roles:
+          'Copresidente (ene. – ago. 2023); coordinador de proyectos (ene. 2022 – ene. 2023, ago. 2023 – ene. 2024); tallerista de Arduino (ago. – dic. 2022, ene. – jul. 2023); miembro de los proyectos de robótica (2021 – 2025).',
+        context: 'Promoción de la robótica y divulgación científica entre los estudiantes de la universidad.',
+        action:
+          'Dirección del capítulo, planeación estratégica, coordinación de proyectos de robótica, talleres de Arduino y organización de seminarios y competencias.',
+        result:
+          'Una comunidad de ingeniería más fuerte, mayor participación y mejor formación técnica de los miembros.',
+      },
+    ],
+    education: [
+      {
+        school: 'IMT Atlantique',
+        logo: { src: '/img/logos/imt-atlantique.webp', onWhite: true },
+        degree: 'Diplôme d’ingénieur (nivel máster) — énfasis en Robótica e Interacción',
+        period: 'ago. 2026 – ago. 2028 (previsto)',
+        place: 'Nantes, Francia',
+        status: 'current',
+      },
+      {
+        school: 'Universidad Nacional de Colombia',
+        logo: { src: '/img/logos/unal.webp', mono: true },
+        degree: 'Maestría (M.Sc.) en Automatización Industrial — Robótica y sistemas autónomos',
+        period: 'mar. 2025 – nov. 2026 (previsto)',
+        place: 'Bogotá, Colombia',
+        status: 'ongoing',
+      },
+      {
+        school: 'Universidad Nacional de Colombia',
+        logo: { src: '/img/logos/unal.webp', mono: true },
+        degree: 'Pregrado en Ingeniería Mecatrónica',
+        period: 'mar. 2020 – nov. 2025',
+        place: 'Bogotá, Colombia',
+        status: 'completed',
+      },
+    ],
+    certifications: [
+      {
+        title: 'DELF B1 (Diplôme d’études en langue française)',
+        issuer: 'France Éducation international',
+        date: 'mar. 2026',
+        skills: 'Francés',
+      },
+      {
+        title: 'Automotive Mechatronics',
+        issuer: 'Universidad Nacional de Colombia',
+        date: 'feb. 2024',
+        skills: 'Mecatrónica, sistemas embebidos',
+      },
+      {
+        title: 'Introducción al análisis de sistemas de control con MATLAB',
+        issuer: 'Universidad de los Andes (Colombia)',
+        date: 'jul. 2023',
+        skills: 'Control automático, MATLAB',
+      },
+      {
+        title: 'Transpórtate a futuro con robótica disruptiva',
+        issuer: 'CEIMTUN-RAS (Universidad Nacional de Colombia)',
+        date: 'abr. 2023',
+        skills: 'Robótica',
+      },
+      {
+        title: 'Additive Manufacturing',
+        issuer: 'University of Michigan',
+        date: 'ago. 2022',
+        skills: 'Manufactura aditiva, prototipado',
+      },
+    ],
+    skills: [
+      {
+        domain: 'Programación',
+        skills: ['Python (avanzado)', 'MATLAB (avanzado)', 'C++ (intermedio)'],
+        usedIn: 'Hexápodo, tesis de maestría, Equation Coffee',
+      },
+      {
+        domain: 'Robótica',
+        skills: ['ROS 2', 'CoppeliaSim', 'Navegación autónoma', 'Detección de objetos'],
+        usedIn: 'Hexápodo, UN-Robot',
+      },
+      {
+        domain: 'IA',
+        skills: ['Machine Learning (intermedio)', 'Deep RL', 'PLN (Transformers)'],
+        usedIn: 'Tesis de maestría',
+      },
+      {
+        domain: 'Hardware y control',
+        skills: [
+          'Arduino (intermedio)',
+          'Control automático (sistemas de control)',
+          'Integración de sensores',
+        ],
+        usedIn: 'Hexápodo 18 GDL, LabFabEx',
+      },
+      {
+        domain: 'Datos y herramientas de negocio',
+        skills: ['ERP Odoo 18', 'Gestión y organización de datos'],
+        usedIn: 'Equation Coffee',
+      },
+      {
+        domain: 'Transversales',
+        skills: [
+          'Gestión de proyectos',
+          'Pensamiento crítico',
+          'Trabajo en equipo',
+          'Comunicación',
+          'Liderazgo',
+          'Documentación técnica',
+          'Facilitación de talleres',
+        ],
+        usedIn: 'CEIMTUN-RAS, LabFabEx',
+      },
+    ],
+    languages: [
+      { name: 'Francés', level: 'B1 · DELF' },
+      { name: 'Inglés', level: 'B2 · EF SET' },
+      { name: 'Español', level: 'Nativo' },
+      { name: 'Alemán', level: 'A1' },
+    ],
+    interests:
+      'Robótica móvil y manipuladora, sistemas de control, machine learning, integración hardware-software y divulgación científica.',
   },
 };
