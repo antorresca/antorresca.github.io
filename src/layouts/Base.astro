@@ -24,7 +24,7 @@ const t = useTranslations(lang);
 const site = Astro.site ?? new URL('https://antorresca.github.io');
 const canonical = new URL(Astro.url.pathname, site).href;
 const abs = (path: string) => new URL(path, site).href;
-const ogLocale: Record<Lang, string> = { fr: 'fr_FR', en: 'en_US' };
+const ogLocale: Record<Lang, string> = { fr: 'fr_FR', en: 'en_US', es: 'es_ES' };
 const ogImage = person.ogImage ? abs(person.ogImage) : undefined;
 const home = homePath(lang);
 const navKeys: SectionKey[] = ['experience', 'education', 'skills', 'projects', 'publications', 'contact'];

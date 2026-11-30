@@ -4,6 +4,7 @@ Portfolio personnel d'Andres Torres-Cajamarca — élève-ingénieur à IMT Atla
 
 - Francés (idioma principal): `https://antorresca.github.io/`
 - Inglés: `https://antorresca.github.io/en/`
+- Español: `https://antorresca.github.io/es/`
 
 Sitio estático con [Astro](https://astro.build), CSS propio y solo dos dependencias (`astro` y `@astrojs/sitemap`).
 
@@ -29,6 +30,7 @@ src/
   content/
     projects/fr/*.md      ← un archivo por proyecto (francés)
     projects/en/*.md      ← mismo nombre de archivo, en inglés
+    projects/es/*.md      ← mismo nombre de archivo, en español
     publications/fr/*.md
     publications/en/*.md
   data/cv.ts              ← perfil, experiencia, formación, certificaciones, competencias
@@ -42,8 +44,8 @@ src/
 
 ## Añadir un proyecto
 
-1. Crea `src/content/projects/fr/<slug>.md` **y** `src/content/projects/en/<slug>.md`
-   con el **mismo nombre de archivo** (`<slug>` será la URL: `/projets/<slug>/` y `/en/projects/<slug>/`).
+1. Crea `src/content/projects/fr/<slug>.md`, `src/content/projects/en/<slug>.md`
+   y `src/content/projects/es/<slug>.md`, con el **mismo nombre de archivo** (`<slug>` será la URL: `/projets/<slug>/`, `/en/projects/<slug>/` y `/es/proyectos/<slug>/`).
 2. Rellena el frontmatter:
 
    ```md
@@ -85,7 +87,7 @@ Para ocultar un proyecto sin borrarlo: `draft: true`.
 
 ## Añadir una publicación
 
-Crea `src/content/publications/fr/<slug>.md` y `src/content/publications/en/<slug>.md`:
+Crea `src/content/publications/fr/<slug>.md`, `.../en/<slug>.md` y `.../es/<slug>.md`:
 
 ```md
 ---
@@ -106,7 +108,7 @@ El estado se traduce automáticamente: publié / en relecture / en préparation 
 
 ## Experiencia, formación y competencias
 
-Se editan en `src/data/cv.ts` (bloques `fr` y `en`). Los textos de la interfaz están en `src/i18n/ui.ts`.
+Se editan en `src/data/cv.ts` (bloques `fr`, `en` y `es`). Los textos de la interfaz están en `src/i18n/ui.ts`.
 
 ## Demo interactiva (pendiente)
 

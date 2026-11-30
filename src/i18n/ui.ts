@@ -1,4 +1,4 @@
-export const languages = { fr: 'Français', en: 'English' } as const;
+export const languages = { fr: 'Français', en: 'English', es: 'Español' } as const;
 export type Lang = keyof typeof languages;
 export const defaultLang: Lang = 'fr';
 
@@ -19,6 +19,14 @@ export const sectionIds = {
     education: 'education',
     skills: 'skills',
     contact: 'contact',
+  },
+  es: {
+    projects: 'proyectos',
+    publications: 'publicaciones',
+    experience: 'experiencia',
+    education: 'formacion',
+    skills: 'competencias',
+    contact: 'contacto',
   },
 } as const;
 
@@ -42,6 +50,7 @@ export const ui = {
     'nav.contact': 'Contact',
     'hero.email': 'E-mail',
     'hero.availability': 'Stage · 4 mois · dès avril 2027',
+    'hero.portrait': 'Portrait d’{name}',
     'projects.intro':
       'Une sélection de projets en robotique et automatisation. La page de chaque projet détaille le problème, l’approche, les outils et le résultat.',
     'projects.featured': 'Projets principaux',
@@ -59,6 +68,8 @@ export const ui = {
     'project.ongoing': 'En cours',
     'project.relatedPubs': 'Publications liées',
     'project.notes': 'Description détaillée',
+    'project.notesTodo': 'description détaillée (architecture, schémas, difficultés, chiffres réels)',
+    'project.period': 'période',
     'project.gallery': 'Galerie',
     'media.watch': 'Voir la vidéo sur YouTube',
     'project.links': 'Liens',
@@ -114,6 +125,7 @@ export const ui = {
     'nav.contact': 'Contact',
     'hero.email': 'Email',
     'hero.availability': 'Internship · 4 months · from April 2027',
+    'hero.portrait': 'Portrait of {name}',
     'projects.intro':
       'A selection of robotics and automation projects. Each project page details the problem, approach, tools and result.',
     'projects.featured': 'Main projects',
@@ -131,6 +143,8 @@ export const ui = {
     'project.ongoing': 'Ongoing',
     'project.relatedPubs': 'Related publications',
     'project.notes': 'Detailed description',
+    'project.notesTodo': 'detailed description (architecture, diagrams, challenges, real figures)',
+    'project.period': 'period',
     'project.gallery': 'Gallery',
     'media.watch': 'Watch the video on YouTube',
     'project.links': 'Links',
@@ -169,6 +183,81 @@ export const ui = {
     'footer.source': 'Source code',
     todo: 'TODO',
   },
+  es: {
+    'meta.title': 'Andres Torres-Cajamarca — Estudiante de ingeniería en robótica y automatización',
+    'meta.description':
+      'Portafolio de Andres Torres-Cajamarca, estudiante de ingeniería en IMT Atlantique. Busca una práctica (stage) de 4 meses en robótica y automatización industrial en Francia a partir de abril de 2027.',
+    'a11y.skip': 'Ir al contenido',
+    'a11y.mainNav': 'Navegación principal',
+    'a11y.langNav': 'Idioma',
+    'theme.toDark': 'Activar modo oscuro',
+    'theme.toLight': 'Activar modo claro',
+    'nav.projects': 'Proyectos',
+    'nav.publications': 'Publicaciones',
+    'nav.experience': 'Experiencia',
+    'nav.education': 'Formación',
+    'nav.skills': 'Competencias',
+    'nav.contact': 'Contacto',
+    'hero.email': 'Correo',
+    'hero.availability': 'Práctica · 4 meses · desde abril de 2027',
+    'hero.portrait': 'Retrato de {name}',
+    'projects.intro':
+      'Una selección de proyectos de robótica y automatización. La página de cada proyecto detalla el problema, el enfoque, las herramientas y el resultado.',
+    'projects.featured': 'Proyectos principales',
+    'projects.other': 'Otros proyectos',
+    'projects.academic': 'Proyectos académicos',
+    'highlights.title': 'En resumen',
+    'highlights.projects': 'Proyectos destacados',
+    'highlights.all': 'Todos los proyectos',
+    'project.problem': 'Problema',
+    'project.approach': 'Enfoque',
+    'project.tools': 'Herramientas',
+    'project.result': 'Resultado',
+    'project.details': 'Ver el proyecto',
+    'project.back': 'Volver a los proyectos',
+    'project.ongoing': 'En curso',
+    'project.relatedPubs': 'Publicaciones relacionadas',
+    'project.notes': 'Descripción detallada',
+    'project.notesTodo': 'descripción detallada (arquitectura, esquemas, dificultades, cifras reales)',
+    'project.period': 'periodo',
+    'project.gallery': 'Galería',
+    'media.watch': 'Ver el video en YouTube',
+    'project.links': 'Enlaces',
+    'link.code': 'Código',
+    'link.paper': 'Artículo',
+    'link.video': 'Video',
+    'link.demo': 'Demo',
+    'link.other': 'Enlace',
+    'pub.status.published': 'Publicado',
+    'pub.status.review': 'En revisión',
+    'pub.status.preparation': 'En preparación',
+    'pub.role.first': 'Primer autor',
+    'pub.role.author': 'Autor',
+    'pub.role.coauthor': 'Coautor',
+    'pub.authors': 'lista de autores',
+    'pub.project': 'Proyecto relacionado',
+    'exp.context': 'Contexto',
+    'exp.action': 'Acción',
+    'exp.result': 'Resultado',
+    'exp.roles': 'Roles',
+    'exp.more': 'Contexto y resultado',
+    'edu.degrees': 'Títulos',
+    'edu.certifications': 'Certificaciones',
+    'edu.status.current': 'Formación actual',
+    'edu.status.ongoing': 'En curso',
+    'edu.status.completed': 'Graduado',
+    'skills.usedIn': 'Aplicado en',
+    'skills.languages': 'Idiomas',
+    'skills.interests': 'Intereses',
+    'contact.text':
+      'Para una oferta de práctica o cualquier pregunta, lo más sencillo es escribirme por correo o por LinkedIn.',
+    'contact.location': 'Ubicación',
+    'demo.title': 'Demo interactiva',
+    'demo.todo': 'demo interactiva de «osciladores acoplados» en el navegador (espacio reservado)',
+    'footer.built': 'Sitio estático hecho con Astro.',
+    'footer.source': 'Código fuente',
+    todo: 'TODO',
+  },
 } as const;
 
 export type UiKey = keyof (typeof ui)['fr'];
@@ -177,10 +266,13 @@ export function useTranslations(lang: Lang) {
   return (key: UiKey): string => ui[lang][key];
 }
 
-export const homePath = (lang: Lang) => (lang === 'fr' ? '/' : '/en/');
+export const homePath = (lang: Lang) => (lang === 'fr' ? '/' : `/${lang}/`);
+
+/** Segmento de la ruta de proyectos en cada idioma. */
+const projectsSegment: Record<Lang, string> = { fr: 'projets', en: 'projects', es: 'proyectos' };
 
 export const projectPath = (lang: Lang, slug: string) =>
-  lang === 'fr' ? `/projets/${slug}/` : `/en/projects/${slug}/`;
+  `${lang === 'fr' ? '' : `/${lang}`}/${projectsSegment[lang]}/${slug}/`;
 
 /** `fr/hexapod-ros2` → `hexapod-ros2` */
 export const slugOf = (id: string) => id.split('/').slice(1).join('/');
@@ -188,4 +280,6 @@ export const slugOf = (id: string) => id.split('/').slice(1).join('/');
 /** Dos puntos con la tipografía de cada idioma ("Outils :" / "Tools:"). */
 export const colon = (lang: Lang) => (lang === 'fr' ? ' :' : ':');
 
-export const otherLang =(lang: Lang): Lang => (lang === 'fr' ? 'en' : 'fr');
+
+/** Todos los idiomas, en el orden del selector. */
+export const allLangs = Object.keys(languages) as Lang[];

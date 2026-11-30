@@ -12,7 +12,7 @@ import { person } from '../data/cv';
 import { getProjects, getPublications } from '../lib/content';
 import {
   homePath,
-  otherLang,
+  allLangs,
   projectPath,
   sectionIds,
   slugOf,
@@ -31,13 +31,12 @@ const slug = slugOf(entry.id);
 const { Content } = await render(entry);
 const hasBody = Boolean(entry.body?.trim());
 
-// Ruta equivalente en el otro idioma (si no existe la traducción, va a su portada).
-const other = otherLang(lang);
-const otherExists = (await getProjects(other)).some((p) => slugOf(p.id) === slug);
-const alternates = {
-  [lang]: projectPath(lang, slug),
-  [other]: otherExists ? projectPath(other, slug) : homePath(other),
-} as Record<Lang, string>;
+// Ruta equivalente en cada idioma (si falta la traducción, va a la portada de ese idioma).
+const alternates = {} as Record<Lang, string>;
+for (const l of allLangs) {
+  const exists = (await getProjects(l)).some((p) => slugOf(p.id) === slug);
+  alternates[l] = exists ? projectPath(l, slug) : homePath(l);
+}
 
 const relatedPubs = (await getPublications(lang)).filter((p) => p.data.project === slug);
 const description = d.problem ?? `${d.title} — ${d.context ?? person.name}`;
@@ -60,7 +59,7 @@ const description = d.problem ?? `${d.title} — ${d.context ?? person.name}`;
 
       <header class="project-page__header">
         <p class="meta">
-          {d.period ? <span class="mono">{d.period}</span> : <Todo text={lang === 'fr' ? 'période' : 'period'} />}
+          {d.period ? <span class="mono">{d.period}</span> : <Todo text={t('project.period')} />}
           {d.status === 'ongoing' && <span class="badge">{t('project.ongoing')}</span>}
         </p>
         <h1>{d.title}</h1>
@@ -97,11 +96,7 @@ const description = d.problem ?? `${d.title} — ${d.context ?? person.name}`;
           ) : (
             <Todo
               block
-              text={
-                lang === 'fr'
-                  ? 'description détaillée (architecture, schémas, difficultés, chiffres réels)'
-                  : 'detailed description (architecture, diagrams, challenges, real figures)'
-              }
+              text={t('project.notesTodo')}
             />
           )
         }

@@ -8,7 +8,7 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   i18n: {
-    locales: ['fr', 'en'],
+    locales: ['fr', 'en', 'es'],
     defaultLocale: 'fr',
     routing: { prefixDefaultLocale: false },
   },
@@ -16,7 +16,7 @@ export default defineConfig({
     sitemap({
       i18n: {
         defaultLocale: 'fr',
-        locales: { fr: 'fr-FR', en: 'en-US' },
+        locales: { fr: 'fr-FR', en: 'en-US', es: 'es' },
       },
     }),
   ],

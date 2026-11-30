@@ -1819,3 +1819,21 @@ main:focus {
 .pcard--compact .pcard__body {
   gap: var(--space-2);
 }
+
+/* Cabecera compacta en móviles estrechos (3 idiomas + tema) */
+@media (max-width: 26rem) {
+  .header-tools {
+    gap: var(--space-1);
+  }
+  .lang-nav a {
+    min-width: 2rem;
+    padding-inline: var(--space-1);
+  }
+  .theme-toggle {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  .brand {
+    font-size: 0.875rem;
+  }
+}

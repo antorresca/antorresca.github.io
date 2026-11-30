@@ -4,7 +4,7 @@ import ProjectCard from './ProjectCard.astro';
 import PublicationItem from './PublicationItem.astro';
 import { cv, person } from '../data/cv';
 import { getProjects, getPublications } from '../lib/content';
-import { colon, projectPath, sectionIds, slugOf, useTranslations, type Lang } from '../i18n/ui';
+import { colon, homePath, projectPath, sectionIds, slugOf, useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -36,7 +36,7 @@ const publications = await getPublications(lang);
   lang={lang}
   title={t('meta.title')}
   description={t('meta.description')}
-  alternates={{ fr: '/', en: '/en/' }}
+  alternates={{ fr: homePath('fr'), en: homePath('en'), es: homePath('es') }}
   ogType="profile"
 >
   <!-- Hero -->
@@ -56,7 +56,7 @@ const publications = await getPublications(lang);
           sizes="clamp(16rem, 30vw, 24rem)"
           width="730"
           height="730"
-          alt={lang === 'fr' ? `Portrait d’${person.name}` : `Portrait of ${person.name}`}
+          alt={t('hero.portrait').replace('{name}', person.name)}
           fetchpriority="high"
           decoding="async"
         />
