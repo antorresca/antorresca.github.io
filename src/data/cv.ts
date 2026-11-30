@@ -35,7 +35,8 @@ interface Education {
   /** current = formation actuelle (IMT) ; ongoing = en cours ; completed = obtenu */
   status: 'current' | 'ongoing' | 'completed';
   /** Logo en /public. mono: logo negro que se invierte en modo oscuro. */
-  logo?: { src: string; mono?: boolean };
+  /** onWhite: logo a color con texto negro; lleva fondo blanco en modo oscuro. */
+  logo?: { src: string; mono?: boolean; onWhite?: boolean };
 }
 
 interface Certification {
@@ -121,6 +122,7 @@ export const cv: Record<Lang, CvContent> = {
     education: [
       {
         school: 'IMT Atlantique',
+        logo: { src: '/img/logos/imt-atlantique.webp', onWhite: true },
         degree: 'Diplôme d’ingénieur (grade de Master)',
         period: 'août 2026 – août 2028 (prévu)',
         place: 'Nantes, France',
@@ -282,6 +284,7 @@ export const cv: Record<Lang, CvContent> = {
     education: [
       {
         school: 'IMT Atlantique',
+        logo: { src: '/img/logos/imt-atlantique.webp', onWhite: true },
         degree: 'Diplôme d’ingénieur — Engineering degree (Master’s level)',
         period: 'Aug 2026 – Aug 2028 (expected)',
         place: 'Nantes, France',

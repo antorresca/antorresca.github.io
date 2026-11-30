@@ -1550,3 +1550,8 @@ main:focus {
     filter: invert(1);
   }
 }
+.degree__logo--on-white {
+  padding: 0.25rem;
+  border-radius: 6px;
+  background: #fff;
+}

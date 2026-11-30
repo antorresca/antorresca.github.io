@@ -171,7 +171,7 @@ const publications = await getPublications(lang);
               <div class="degree__head">
                 {e.logo && (
                   <img
-                    class:list={['degree__logo', { 'degree__logo--mono': e.logo.mono }]}
+                    class:list={['degree__logo', { 'degree__logo--mono': e.logo.mono, 'degree__logo--on-white': e.logo.onWhite }]}
                     src={e.logo.src}
                     alt=""
                     loading="lazy"
