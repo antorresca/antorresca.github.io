@@ -26,7 +26,8 @@ const cardMedia = d.cover ? { type: 'image' as const, src: d.cover.src, alt: d.c
   </div>
   )}
   <div class="project-card__body">
-    <header class="project-card__header">
+    <header class:list={['project-card__header', { 'project-card__header--logo': d.academic && d.cover }]}>
+      {d.academic && d.cover && <img class="project-card__logo" src={d.cover.src} alt={d.cover.alt} width="72" height="72" loading="lazy" decoding="async" />}
       <p class="meta">
         {d.period ? <span class="mono">{d.period}</span> : <Todo text={lang === 'fr' ? 'période' : 'period'} />}
         {d.status === 'ongoing' && <span class="badge">{t('project.ongoing')}</span>}

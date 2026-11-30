@@ -1203,3 +1203,24 @@ main:focus {
   aspect-ratio: auto;
   object-fit: contain;
 }
+
+/* Logo pequeño en tarjetas académicas */
+.project-card__header--logo {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: var(--space-4);
+}
+.project-card__header--logo > :not(.project-card__logo) {
+  grid-column: 1;
+}
+.project-card__logo {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  width: 4.5rem;
+  height: 4.5rem;
+  object-fit: contain;
+  border-radius: var(--radius);
+  background: #fff;
+  border: 1px solid var(--border);
+  padding: var(--space-1);
+}

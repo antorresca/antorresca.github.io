@@ -8,5 +8,5 @@ problem: Finding a low-cost way to manage organic waste in shared flats in Bogot
 approach: Led the mechatronic design of a household device for processing organic waste.
 tools:
   - Mechatronic design
-result: Device concept presented at Encuentro Ingenia Futuro for managing organic waste in shared housing.
+result: Device concept presented at Encuentro Ingenia Futuro for managing organic waste in shared housing (design study, no physical prototype).
 ---

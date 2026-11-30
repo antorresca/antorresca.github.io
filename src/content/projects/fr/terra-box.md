@@ -8,5 +8,5 @@ problem: Recherche d'une solution peu coûteuse pour gérer les déchets organiq
 approach: Direction de la conception mécatronique d'un dispositif domestique de traitement des déchets organiques.
 tools:
   - Conception mécatronique
-result: Concept de dispositif présenté à l'Encuentro Ingenia Futuro pour la gestion des déchets organiques en colocation.
+result: Concept de dispositif présenté à l'Encuentro Ingenia Futuro pour la gestion des déchets organiques en colocation (étude de conception, sans prototype physique).
 ---
