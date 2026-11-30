@@ -38,9 +38,6 @@ gallery:
     src: /projects/language-guided-manipulation/scene-zones.webp
     alt: Top view of the navigation scene, split into difficulty zones around the gap between two obstacles and the target table
     caption: Navigation scene and difficulty zones used for evaluation (labels in Spanish)
-links:
-  - kind: code
-    label: code repository link
 ---
 
 ## Aim

@@ -16,9 +16,6 @@ media:
   src: /projects/coupled-oscillators/app.webp
   alt: "Interface de l'application MATLAB : à gauche les paramètres (nombre d'oscillateurs, facteur de couplage, fréquences, conditions initiales, retards), à droite les courbes du courant dans le condensateur et du paramètre d'ordre r(t), et en bas le circuit équivalent des oscillateurs"
 demo: coupled-oscillators
-links:
-  - kind: code
-    label: lien du dépôt de code
 ---
 
 ## L'application

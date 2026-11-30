@@ -38,9 +38,6 @@ gallery:
     src: /projects/language-guided-manipulation/scene-zones.webp
     alt: Vue de dessus de la scène de navigation, découpée en zones de difficulté autour du passage entre deux obstacles et de la table cible
     caption: Scène de navigation et zones de difficulté utilisées pour l'évaluation (libellés en espagnol)
-links:
-  - kind: code
-    label: lien du dépôt de code
 ---
 
 ## Objectif

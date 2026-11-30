@@ -16,9 +16,6 @@ media:
   src: /projects/coupled-oscillators/app.webp
   alt: "Interface of the MATLAB app: parameters on the left (number of oscillators, coupling factor, frequencies, initial conditions, delays), plots of the capacitor current and the order parameter r(t) on the right, and the oscillators' equivalent circuit at the bottom"
 demo: coupled-oscillators
-links:
-  - kind: code
-    label: code repository link
 ---
 
 ## The app
