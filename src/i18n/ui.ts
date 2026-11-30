@@ -43,7 +43,7 @@ export const ui = {
     'hero.email': 'E-mail',
     'hero.availability': 'Stage · 4 mois · dès avril 2027',
     'projects.intro':
-      'Chaque projet est présenté selon le même schéma : problème, approche, outils et résultat.',
+      'Une sélection de projets en robotique et automatisation. La page de chaque projet détaille le problème, l’approche, les outils et le résultat.',
     'projects.featured': 'Projets principaux',
     'projects.other': 'Autres projets',
     'projects.academic': 'Projets académiques',
@@ -115,7 +115,7 @@ export const ui = {
     'hero.email': 'Email',
     'hero.availability': 'Internship · 4 months · from April 2027',
     'projects.intro':
-      'Each project follows the same structure: problem, approach, tools and result.',
+      'A selection of robotics and automation projects. Each project page details the problem, approach, tools and result.',
     'projects.featured': 'Main projects',
     'projects.other': 'Other projects',
     'projects.academic': 'Academic projects',

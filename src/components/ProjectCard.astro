@@ -1,10 +1,12 @@
 ---
+/**
+ * Tarjeta de proyecto para la portada: imagen, título, resumen (el problema),
+ * herramientas y resultado. El detalle completo vive en la página del proyecto.
+ */
 import type { CollectionEntry } from 'astro:content';
 import Media from './Media.astro';
-import ProjectFacts from './ProjectFacts.astro';
 import ProjectLinks from './ProjectLinks.astro';
-import Todo from './Todo.astro';
-import { projectPath, slugOf, useTranslations, type Lang } from '../i18n/ui';
+import { colon, projectPath, slugOf, useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
   entry: CollectionEntry<'projects'>;
@@ -17,39 +19,49 @@ const d = entry.data;
 const href = projectPath(lang, slugOf(entry.id));
 const headingId = `p-${slugOf(entry.id)}`;
 const cardMedia = d.cover ? { type: 'image' as const, src: d.cover.src, alt: d.cover.alt } : d.media;
+const hasPage = !d.academic;
 ---
 
-<article class:list={['card', 'project-card', { 'project-card--featured': featured }]} aria-labelledby={headingId}>
-  {!d.academic && (
-  <div class:list={['project-card__media', { 'project-card__media--contain': d.cover?.fit === 'contain' }]}>
-    <Media media={cardMedia} todo={d.mediaTodo} watchLabel={t('media.watch')} />
-  </div>
-  )}
-  <div class="project-card__body">
-    <header class:list={['project-card__header', { 'project-card__header--logo': d.academic && d.cover }]}>
-      {d.academic && d.cover && <img class="project-card__logo" src={d.cover.src} alt={d.cover.alt} width="72" height="72" loading="lazy" decoding="async" />}
-      <p class="meta">
-        {d.period ? <span class="mono">{d.period}</span> : <Todo text={lang === 'fr' ? 'période' : 'period'} />}
-        {d.status === 'ongoing' && <span class="badge">{t('project.ongoing')}</span>}
-      </p>
-      <h3 id={headingId}>{d.academic ? d.title : <a href={href}>{d.title}</a>}</h3>
-      {d.context && <p class="muted context">{d.context}</p>}
-    </header>
-    <ProjectFacts lang={lang} problem={d.problem} approach={d.approach} tools={d.tools} result={d.result} ongoing={d.status === 'ongoing'} />
+<article
+  class:list={['pcard', { 'pcard--featured': featured, 'pcard--compact': d.academic }]}
+  aria-labelledby={headingId}
+>
+  {
+    hasPage && cardMedia && (
+      <div class:list={['pcard__media', { 'pcard__media--contain': d.cover?.fit === 'contain' }]}>
+        <Media media={cardMedia} watchLabel={t('media.watch')} />
+      </div>
+    )
+  }
+  <div class="pcard__body">
+    <p class="pcard__meta">
+      {d.period && <span class="mono">{d.period}</span>}
+      {d.status === 'ongoing' && <span class="badge">{t('project.ongoing')}</span>}
+    </p>
+    <h3 id={headingId} class="pcard__title">
+      {hasPage ? <a href={href}>{d.title}</a> : d.title}
+    </h3>
+    {d.context && <p class="pcard__context">{d.context}</p>}
+    {d.problem && <p class="pcard__summary">{d.problem}</p>}
     {
-      d.todos.length > 0 && (
-        <ul class="todo-list" role="list">
-          {d.todos.map((x) => (
-            <li>
-              <Todo text={x} />
-            </li>
+      d.tools.length > 0 && (
+        <ul class="tags pcard__tags" role="list">
+          {d.tools.map((tool) => (
+            <li>{tool}</li>
           ))}
         </ul>
       )
     }
     {
+      d.result && (
+        <p class="pcard__result">
+          <span class="pcard__result-label">{t('project.result')}{colon(lang)}</span> {d.result}
+        </p>
+      )
+    }
+    {
       (featured || d.links.length > 0) && (
-        <footer class="project-card__footer">
+        <footer class="pcard__footer">
           <ProjectLinks links={d.links} lang={lang} />
           {featured && (
             <a class="more-link" href={href}>

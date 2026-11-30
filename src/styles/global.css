@@ -1707,3 +1707,115 @@ main:focus {
 .cert-log__title .muted {
   font-weight: 400;
 }
+
+/* ---------- Tarjetas de proyecto (portada) ---------- */
+
+.project-list--featured {
+  grid-template-columns: 1fr;
+}
+@media (min-width: 52rem) {
+  .project-list--featured {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.pcard {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.pcard:hover {
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+  box-shadow: 0 12px 28px -18px rgb(0 0 0 / 0.5);
+}
+.pcard__media .media {
+  border-bottom: 1px solid var(--border);
+}
+.pcard__media .media img,
+.pcard__media .media video,
+.pcard__media .media__yt img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.pcard__media--contain .media,
+.pcard__media--contain .media img {
+  background: #fff;
+}
+.pcard__media--contain .media img {
+  object-fit: contain;
+  padding: var(--space-4);
+}
+.pcard__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  flex: 1;
+  padding: var(--space-4) var(--space-4) var(--space-4);
+}
+@media (min-width: 48rem) {
+  .pcard__body {
+    padding: var(--space-6);
+  }
+}
+.pcard__body > p {
+  margin: 0;
+}
+.pcard__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--muted);
+}
+.pcard__title {
+  font-size: 1.2rem;
+  margin: 0;
+}
+.pcard__title a {
+  color: var(--fg);
+  text-decoration: none;
+}
+.pcard__title a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.pcard__context {
+  margin-top: calc(-1 * var(--space-2)) !important;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.pcard__summary {
+  color: var(--fg);
+}
+.pcard__tags li {
+  font-size: 0.8rem;
+}
+.pcard__result {
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 0.9375rem;
+}
+.pcard__result-label {
+  font-weight: 700;
+  color: var(--accent);
+}
+.pcard__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+.pcard--compact .pcard__body {
+  gap: var(--space-2);
+}
