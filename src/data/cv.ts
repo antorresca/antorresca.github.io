@@ -34,6 +34,8 @@ interface Education {
   place: string;
   /** current = formation actuelle (IMT) ; ongoing = en cours ; completed = obtenu */
   status: 'current' | 'ongoing' | 'completed';
+  /** Logo en /public. mono: logo negro que se invierte en modo oscuro. */
+  logo?: { src: string; mono?: boolean };
 }
 
 interface Certification {
@@ -126,6 +128,7 @@ export const cv: Record<Lang, CvContent> = {
       },
       {
         school: 'Universidad Nacional de Colombia',
+        logo: { src: '/img/logos/unal.webp', mono: true },
         degree: 'Master (M.Sc.) en Automatisation Industrielle — Spécialisation',
         period: 'mars 2025 – nov. 2026 (prévu)',
         place: 'Bogotá, Colombie',
@@ -133,6 +136,7 @@ export const cv: Record<Lang, CvContent> = {
       },
       {
         school: 'Universidad Nacional de Colombia',
+        logo: { src: '/img/logos/unal.webp', mono: true },
         degree: 'Licence (B.Sc.) en Ingénierie Mécatronique',
         period: 'mars 2020 – nov. 2025',
         place: 'Bogotá, Colombie',
@@ -285,6 +289,7 @@ export const cv: Record<Lang, CvContent> = {
       },
       {
         school: 'Universidad Nacional de Colombia',
+        logo: { src: '/img/logos/unal.webp', mono: true },
         degree: 'Master’s (M.Sc.) in Industrial Automation — Specialisation',
         period: 'Mar 2025 – Nov 2026 (expected)',
         place: 'Bogotá, Colombia',
@@ -292,6 +297,7 @@ export const cv: Record<Lang, CvContent> = {
       },
       {
         school: 'Universidad Nacional de Colombia',
+        logo: { src: '/img/logos/unal.webp', mono: true },
         degree: 'Bachelor’s (B.Sc.) in Mechatronics Engineering',
         period: 'Mar 2020 – Nov 2025',
         place: 'Bogotá, Colombia',

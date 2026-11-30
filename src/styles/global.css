@@ -1527,3 +1527,26 @@ main:focus {
   color: var(--muted);
   font-family: var(--font-mono);
 }
+
+/* Logos de universidades */
+.degree__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.degree__logo {
+  flex: none;
+  width: auto;
+  height: 3.5rem;
+  max-width: 6rem;
+  object-fit: contain;
+}
+/* Logo monocromo negro: blanco en modo oscuro */
+:root[data-theme='dark'] .degree__logo--mono {
+  filter: invert(1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .degree__logo--mono {
+    filter: invert(1);
+  }
+}

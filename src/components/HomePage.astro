@@ -168,7 +168,18 @@ const publications = await getPublications(lang);
                 </span>
                 <span class="mono muted">{e.period}</span>
               </div>
-              <p class="degree__school">{e.school}</p>
+              <div class="degree__head">
+                {e.logo && (
+                  <img
+                    class:list={['degree__logo', { 'degree__logo--mono': e.logo.mono }]}
+                    src={e.logo.src}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
+                <p class="degree__school">{e.school}</p>
+              </div>
               <p class="degree__title">{e.degree}</p>
               <p class="degree__place muted">{e.place}</p>
             </li>
