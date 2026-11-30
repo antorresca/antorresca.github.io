@@ -1198,3 +1198,8 @@ main:focus {
 .project-page__header h1 {
   font-size: clamp(1.6rem, 2.2vw + 1rem, 2.4rem);
 }
+/* En la página de proyecto la imagen principal se ve entera (sin recorte). */
+.project-page .media img {
+  aspect-ratio: auto;
+  object-fit: contain;
+}
