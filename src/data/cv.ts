@@ -65,7 +65,7 @@ interface CvContent {
   education: Education[];
   certifications: Certification[];
   skills: SkillGroup[];
-  languages: string[];
+  languages: { name: string; level: string }[];
   interests: string;
 }
 
@@ -75,10 +75,10 @@ export const cv: Record<Lang, CvContent> = {
     seeking: 'Robotique et automatisation industrielle, en France.',
     profile:
       'Élève-ingénieur à IMT Atlantique (diplôme d’ingénieur), diplômé en ingénierie mécatronique et candidat au Master en automatisation industrielle de l’Universidad Nacional de Colombia (UNAL). Je conçois des robots de la mécanique à la commande sous ROS 2 — dont un hexapode autonome présenté au LACAR et publié chez Springer (premier auteur). Membre du groupe de recherche UN-Robot.',
-    languagesLine: 'Français B1 · anglais B2 · espagnol natif',
+    languagesLine: 'Français B1 · Anglais B2 · Espagnol natif',
     highlights: [
       { value: 'Springer 2026', label: 'Article publié — premier auteur' },
-      { value: '2 hexapodes', label: 'Robots marcheurs pilotés sous ROS 2' },
+      { value: 'Hexapode 18 DDL', label: 'Conçu, simulé puis amélioré sous ROS 2' },
       { value: 'M.Sc.', label: 'Automatisation industrielle (UNAL)' },
       { value: 'FR · EN · ES', label: 'Français B1, anglais B2, espagnol natif' },
     ],
@@ -183,12 +183,12 @@ export const cv: Record<Lang, CvContent> = {
       {
         domain: 'Programmation',
         skills: ['Python (avancé)', 'MATLAB (avancé)', 'C++ (intermédiaire)'],
-        usedIn: 'Hexapodes, mémoire, Equation Coffee',
+        usedIn: 'Hexapode, mémoire, Equation Coffee',
       },
       {
         domain: 'Robotique',
         skills: ['ROS 2', 'CoppeliaSim', 'Navigation autonome', 'Détection d’objets'],
-        usedIn: 'Hexapodes, UN-Robot',
+        usedIn: 'Hexapode, UN-Robot',
       },
       {
         domain: 'IA',
@@ -224,10 +224,10 @@ export const cv: Record<Lang, CvContent> = {
       },
     ],
     languages: [
-      'Espagnol (langue maternelle)',
-      'Anglais (B2, EF SET)',
-      'Français (B1, DELF)',
-      'Allemand (A1)',
+      { name: 'Français', level: 'B1 · DELF' },
+      { name: 'Anglais', level: 'B2 · EF SET' },
+      { name: 'Espagnol', level: 'Langue maternelle' },
+      { name: 'Allemand', level: 'A1' },
     ],
     interests:
       'Robotique, intelligence artificielle, mathématiques, physique, programmation, vulgarisation scientifique et partage de connaissances.',
@@ -241,7 +241,7 @@ export const cv: Record<Lang, CvContent> = {
     languagesLine: 'French B1 · English B2 · Spanish native',
     highlights: [
       { value: 'Springer 2026', label: 'Published paper — first author' },
-      { value: '2 hexapods', label: 'Walking robots driven with ROS 2' },
+      { value: '18-DoF hexapod', label: 'Designed, simulated, then upgraded with ROS 2' },
       { value: 'M.Sc.', label: 'Industrial automation (UNAL)' },
       { value: 'FR · EN · ES', label: 'French B1, English B2, Spanish native' },
     ],
@@ -345,12 +345,12 @@ export const cv: Record<Lang, CvContent> = {
       {
         domain: 'Programming',
         skills: ['Python (advanced)', 'MATLAB (advanced)', 'C++ (intermediate)'],
-        usedIn: 'Hexapods, Master’s thesis, Equation Coffee',
+        usedIn: 'Hexapod, Master’s thesis, Equation Coffee',
       },
       {
         domain: 'Robotics',
         skills: ['ROS 2', 'CoppeliaSim', 'Autonomous navigation', 'Object detection'],
-        usedIn: 'Hexapods, UN-Robot',
+        usedIn: 'Hexapod, UN-Robot',
       },
       {
         domain: 'AI',
@@ -386,10 +386,10 @@ export const cv: Record<Lang, CvContent> = {
       },
     ],
     languages: [
-      'Spanish (native)',
-      'English (B2, EF SET)',
-      'French (B1, DELF)',
-      'German (A1)',
+      { name: 'French', level: 'B1 · DELF' },
+      { name: 'English', level: 'B2 · EF SET' },
+      { name: 'Spanish', level: 'Native' },
+      { name: 'German', level: 'A1' },
     ],
     interests:
       'Robotics, artificial intelligence, mathematics, physics, programming, science outreach and knowledge sharing.',
