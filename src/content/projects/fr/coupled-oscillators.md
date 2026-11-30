@@ -15,7 +15,6 @@ media:
   type: image
   src: /projects/coupled-oscillators/app.webp
   alt: "Interface de l'application MATLAB : à gauche les paramètres (nombre d'oscillateurs, facteur de couplage, fréquences, conditions initiales, retards), à droite les courbes du courant dans le condensateur et du paramètre d'ordre r(t), et en bas le circuit équivalent des oscillateurs"
-demo: coupled-oscillators
 ---
 
 ## L'application
@@ -38,4 +37,4 @@ Chaque oscillateur est représenté par un circuit parallèle — une source ind
 
 - Ajouter du bruit aléatoire ou des couplages hétérogènes pour tester la robustesse aux perturbations.
 - Exporter les données pour les analyser dans d'autres outils.
-- Porter l'outil vers Python ou le web pour le rendre plus accessible — c'est l'objet de la démo interactive prévue sur cette page.
+- Porter l'outil vers Python ou le web pour le rendre plus accessible.

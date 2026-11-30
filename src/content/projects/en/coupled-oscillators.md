@@ -15,7 +15,6 @@ media:
   type: image
   src: /projects/coupled-oscillators/app.webp
   alt: "Interface of the MATLAB app: parameters on the left (number of oscillators, coupling factor, frequencies, initial conditions, delays), plots of the capacitor current and the order parameter r(t) on the right, and the oscillators' equivalent circuit at the bottom"
-demo: coupled-oscillators
 ---
 
 ## The app
@@ -38,4 +37,4 @@ Each oscillator is modelled as a parallel circuit — an independent source, a d
 
 - Add random noise or heterogeneous coupling to test robustness to perturbations.
 - Export the data for analysis in other tools.
-- Port the tool to Python or the web to make it more accessible — which is what the interactive demo planned on this page is for.
+- Port the tool to Python or the web to make it more accessible.
