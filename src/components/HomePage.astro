@@ -188,19 +188,25 @@ const publications = await getPublications(lang);
       </ol>
 
       <h3 class="subsection-title">{t('edu.certifications')}</h3>
-      <ul class="certs" role="list">
+      <ol class="cert-log" role="list">
         {
           c.certifications.map((cert) => (
-            <li class="cert">
-              <span class="cert__date mono">{cert.date}</span>
-              <p class="cert__title">{cert.title}</p>
-              {cert.translation && <p class="cert__translation muted">{cert.translation}</p>}
-              <p class="cert__issuer muted">{cert.issuer}</p>
-              <p class="cert__skills">{cert.skills}</p>
+            <li class="cert-log__item">
+              <span class="cert-log__date mono">{cert.date}</span>
+              <div class="cert-log__body">
+                <p class="cert-log__title">
+                  {cert.title}
+                  {cert.translation && <span class="muted"> — {cert.translation}</span>}
+                </p>
+                <p class="cert-log__meta">
+                  {cert.issuer}
+                  <span class="cert-log__skills">{cert.skills}</span>
+                </p>
+              </div>
             </li>
           ))
         }
-      </ul>
+      </ol>
     </div>
   </section>
 
@@ -208,34 +214,48 @@ const publications = await getPublications(lang);
   <section id={ids.skills} class="section" aria-labelledby={`${ids.skills}-title`}>
     <div class="container">
       <h2 id={`${ids.skills}-title`} class="section__title">{t('nav.skills')}</h2>
-      <div class="skill-grid">
-        {
-          c.skills.map((g) => (
-            <section class="skill-group card">
-              <h3>{g.domain}</h3>
-              <ul class="tags" role="list">
-                {g.skills.map((s) => (
-                  <li>{s}</li>
-                ))}
-              </ul>
-              {g.usedIn && (
-                <p class="skill-group__used muted">
-                  {t('skills.usedIn')}{colon(lang)} {g.usedIn}
-                </p>
-              )}
-            </section>
-          ))
-        }
-        <section class="skill-group card">
-          <h3>{t('skills.languages')}</h3>
-          <ul class="tags" role="list">
-            {c.languages.map((l) => <li>{l}</li>)}
-          </ul>
-        </section>
-        <section class="skill-group card">
-          <h3>{t('skills.interests')}</h3>
-          <p>{c.interests}</p>
-        </section>
+      <div class="skills-layout">
+        <dl class="skill-rows">
+          {
+            c.skills.map((g) => (
+              <div class="skill-row">
+                <dt>{g.domain}</dt>
+                <dd>
+                  <ul class="tags" role="list">
+                    {g.skills.map((s) => (
+                      <li>{s}</li>
+                    ))}
+                  </ul>
+                  {g.usedIn && (
+                    <p class="skill-row__used">
+                      {t('skills.usedIn')}{colon(lang)} {g.usedIn}
+                    </p>
+                  )}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+
+        <aside class="skills-side">
+          <section class="side-card" aria-labelledby="langs-title">
+            <h3 id="langs-title">{t('skills.languages')}</h3>
+            <ul class="langs" role="list">
+              {
+                c.languages.map((l) => (
+                  <li>
+                    <span class="langs__name">{l.name}</span>
+                    <span class="langs__level mono">{l.level}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </section>
+          <section class="side-card side-card--quiet" aria-labelledby="interests-title">
+            <h3 id="interests-title">{t('skills.interests')}</h3>
+            <p>{c.interests}</p>
+          </section>
+        </aside>
       </div>
     </div>
   </section>
