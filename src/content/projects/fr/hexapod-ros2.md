@@ -1,5 +1,6 @@
 ---
 title: Hexapode autonome pour la collecte et le tri d'objets
+shortTitle: "Hexapode autonome — collecte et tri"
 period: "2025"
 context: Latin American Congress on Automation and Robotics (LACAR) — publié chez Springer
 featured: true

@@ -1,5 +1,6 @@
 ---
 title: "Robot hexapode à 18 DDL : simulation et matériel synchronisés sous ROS 2"
+shortTitle: "Hexapode 18 DDL — simulation ↔ robot"
 period: "2025"
 context: XII Congreso Internacional de Ingeniería Mecánica, Mecatrónica y Automatización (CIMM) — article en relecture
 featured: true

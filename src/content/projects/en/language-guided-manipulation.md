@@ -1,5 +1,6 @@
 ---
 title: "Master's thesis: autonomous task execution on a mobile manipulator robot from natural-language instructions and deep reinforcement learning"
+shortTitle: "Thesis — from language to action"
 period: 2025 – 2026
 context: Universidad Nacional de Colombia — M.Sc. in Industrial Automation
 status: ongoing

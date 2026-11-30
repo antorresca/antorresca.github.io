@@ -1,5 +1,6 @@
 ---
 title: "Mémoire de Master : exécution autonome de tâches par un robot manipulateur mobile à partir d'instructions en langage naturel et d'apprentissage par renforcement profond"
+shortTitle: "Mémoire — du langage à l'action"
 period: 2025 – 2026
 context: Universidad Nacional de Colombia — M.Sc. en Automatisation Industrielle
 status: ongoing

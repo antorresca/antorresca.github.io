@@ -1,5 +1,6 @@
 ---
 title: Autonomous Hexapod for Object Collection and Sorting
+shortTitle: "Autonomous hexapod — collect & sort"
 period: "2025"
 context: Latin American Congress on Automation and Robotics (LACAR) — published by Springer
 featured: true

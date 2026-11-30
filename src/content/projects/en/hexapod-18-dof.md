@@ -1,5 +1,6 @@
 ---
 title: "18-DoF hexapod robot: simulation and hardware in sync with ROS 2"
+shortTitle: "18-DoF hexapod — simulation ↔ robot"
 period: "2025"
 context: XII Congreso Internacional de Ingeniería Mecánica, Mecatrónica y Automatización (CIMM) — paper under review
 featured: true

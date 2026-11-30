@@ -53,6 +53,8 @@ interface CvContent {
   profile: string;
   /** Línea corta de idiomas en el hero. */
   languagesLine: string;
+  /** Cifras destacadas bajo la entrada. */
+  highlights: { value: string; label: string }[];
   experience: Experience[];
   education: Education[];
   certifications: Certification[];
@@ -68,6 +70,12 @@ export const cv: Record<Lang, CvContent> = {
     profile:
       'Élève-ingénieur à IMT Atlantique (diplôme d’ingénieur), diplômé en ingénierie mécatronique et candidat au Master en automatisation industrielle de l’Universidad Nacional de Colombia (UNAL). Je conçois des robots de la mécanique à la commande sous ROS 2 — dont un hexapode autonome présenté au LACAR et publié chez Springer (premier auteur). Membre du groupe de recherche UN-Robot.',
     languagesLine: 'Français B1 · anglais B2 · espagnol natif',
+    highlights: [
+      { value: 'Springer 2026', label: 'Article publié — premier auteur' },
+      { value: '2 hexapodes', label: 'Robots marcheurs pilotés sous ROS 2' },
+      { value: 'M.Sc.', label: 'Automatisation industrielle (UNAL)' },
+      { value: 'FR · EN · ES', label: 'Français B1, anglais B2, espagnol natif' },
+    ],
     experience: [
       {
         role: 'Analyste Data & Développement',
@@ -216,6 +224,12 @@ export const cv: Record<Lang, CvContent> = {
     profile:
       'Engineering student at IMT Atlantique (Diplôme d’ingénieur), mechatronics engineering graduate and Master’s candidate in industrial automation at Universidad Nacional de Colombia (UNAL). I build robots from mechanics to ROS 2 control — including an autonomous hexapod presented at LACAR and published by Springer (first author). Member of the UN-Robot research group.',
     languagesLine: 'French B1 · English B2 · Spanish native',
+    highlights: [
+      { value: 'Springer 2026', label: 'Published paper — first author' },
+      { value: '2 hexapods', label: 'Walking robots driven with ROS 2' },
+      { value: 'M.Sc.', label: 'Industrial automation (UNAL)' },
+      { value: 'FR · EN · ES', label: 'French B1, English B2, Spanish native' },
+    ],
     experience: [
       {
         role: 'Data Analyst & Developer',

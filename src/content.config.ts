@@ -22,6 +22,8 @@ const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: z.object({
     title: z.string(),
+    /** Título corto para las miniaturas de la portada. */
+    shortTitle: z.string().optional(),
     /** Fecha o periodo tal como aparece en el CV ("2025", "2025 – 2026"). */
     period: z.string().optional(),
     /** Marco: congreso, curso, laboratorio… */
