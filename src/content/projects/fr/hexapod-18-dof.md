@@ -68,3 +68,7 @@ Conception mécanique, simulation sous CoppeliaSim et implémentation du contrô
 - **Mécanique** — la rigidité de la structure limite la marche aux surfaces planes et complique les modifications.
 - **Démarche** — les trajectoires paraboliques des pattes sont limitées sur terrain irrégulier ou dynamique.
 - **Suite** — l'architecture ouverte permet d'ajouter des nœuds de navigation autonome, de perception ou d'apprentissage, avec des actionneurs plus puissants.
+
+## Suite
+
+Ce même robot a ensuite été amélioré dans le projet [hexapode autonome pour la collecte et le tri d'objets](/projets/hexapod-ros2/).

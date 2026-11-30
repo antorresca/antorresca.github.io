@@ -59,6 +59,8 @@ links:
     href: https://github.com/labsir-un/Hexapodo_v2_0
 ---
 
+This project builds on the [18-DoF hexapod robot](/en/projects/hexapod-18-dof/) and upgrades it — vision, trajectory planning and a soft gripper turn it into an autonomous collection robot.
+
 ## My role
 
 Developed the ROS 2 software architecture and integrated the object detection algorithms and autonomous navigation routines.

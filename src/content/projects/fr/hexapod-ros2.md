@@ -59,6 +59,8 @@ links:
     href: https://github.com/labsir-un/Hexapodo_v2_0
 ---
 
+Ce projet reprend le [robot hexapode à 18 DDL](/projets/hexapod-18-dof/) et l'améliore : vision, planification de trajectoire et pince souple pour en faire un robot autonome de collecte.
+
 ## Mon rôle
 
 Développement de l'architecture logicielle sous ROS 2, intégration des algorithmes de détection d'objets et des routines de navigation autonome.

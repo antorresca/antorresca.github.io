@@ -68,3 +68,7 @@ Mechanical design, simulation in CoppeliaSim and implementation of gait control 
 - **Mechanics** — the rigid structure limits walking to flat surfaces and makes modifications harder.
 - **Gait** — parabolic leg trajectories are limited on irregular or dynamic terrain.
 - **Going further** — the open architecture makes it easy to add nodes for autonomous navigation, perception or learning, along with more powerful actuators.
+
+## What came next
+
+The same robot was later upgraded in the [autonomous hexapod for object collection and sorting](/en/projects/hexapod-ros2/) project.
