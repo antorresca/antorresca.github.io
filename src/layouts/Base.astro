@@ -27,7 +27,7 @@ const abs = (path: string) => new URL(path, site).href;
 const ogLocale: Record<Lang, string> = { fr: 'fr_FR', en: 'en_US' };
 const ogImage = person.ogImage ? abs(person.ogImage) : undefined;
 const home = homePath(lang);
-const navKeys: SectionKey[] = ['projects', 'publications', 'experience', 'education', 'skills', 'contact'];
+const navKeys: SectionKey[] = ['experience', 'education', 'skills', 'projects', 'publications', 'contact'];
 const langs = Object.keys(languages) as Lang[];
 ---
 

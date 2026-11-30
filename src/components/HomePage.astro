@@ -68,55 +68,6 @@ const publications = await getPublications(lang);
     </div>
   </section>
 
-  <!-- Projets -->
-  <section id={ids.projects} class="section" aria-labelledby={`${ids.projects}-title`}>
-    <div class="container">
-      <h2 id={`${ids.projects}-title`} class="section__title">{t('nav.projects')}</h2>
-      <p class="section__intro muted">{t('projects.intro')}</p>
-
-      <h3 class="subsection-title">{t('projects.featured')}</h3>
-      <div class="project-list project-list--featured">
-        {featured.map((p) => <ProjectCard entry={p} lang={lang} featured />)}
-      </div>
-
-      {
-        others.length > 0 && (
-          <>
-            <h3 class="subsection-title">{t('projects.other')}</h3>
-            <div class="project-list project-list--grid">
-              {others.map((p) => (
-                <ProjectCard entry={p} lang={lang} />
-              ))}
-            </div>
-          </>
-        )
-      }
-
-      {
-        academic.length > 0 && (
-          <>
-            <h3 class="subsection-title">{t('projects.academic')}</h3>
-            <div class="project-list project-list--grid">
-              {academic.map((p) => (
-                <ProjectCard entry={p} lang={lang} />
-              ))}
-            </div>
-          </>
-        )
-      }
-    </div>
-  </section>
-
-  <!-- Publications -->
-  <section id={ids.publications} class="section section--alt" aria-labelledby={`${ids.publications}-title`}>
-    <div class="container">
-      <h2 id={`${ids.publications}-title`} class="section__title">{t('nav.publications')}</h2>
-      <ol class="pub-list" role="list">
-        {publications.map((p) => <PublicationItem entry={p} lang={lang} />)}
-      </ol>
-    </div>
-  </section>
-
   <!-- Expérience -->
   <section id={ids.experience} class="section" aria-labelledby={`${ids.experience}-title`}>
     <div class="container">
@@ -229,6 +180,55 @@ const publications = await getPublications(lang);
           <p>{c.interests}</p>
         </section>
       </div>
+    </div>
+  </section>
+
+  <!-- Projets -->
+  <section id={ids.projects} class="section section--alt" aria-labelledby={`${ids.projects}-title`}>
+    <div class="container">
+      <h2 id={`${ids.projects}-title`} class="section__title">{t('nav.projects')}</h2>
+      <p class="section__intro muted">{t('projects.intro')}</p>
+
+      <h3 class="subsection-title">{t('projects.featured')}</h3>
+      <div class="project-list project-list--featured">
+        {featured.map((p) => <ProjectCard entry={p} lang={lang} featured />)}
+      </div>
+
+      {
+        others.length > 0 && (
+          <>
+            <h3 class="subsection-title">{t('projects.other')}</h3>
+            <div class="project-list project-list--grid">
+              {others.map((p) => (
+                <ProjectCard entry={p} lang={lang} />
+              ))}
+            </div>
+          </>
+        )
+      }
+
+      {
+        academic.length > 0 && (
+          <>
+            <h3 class="subsection-title">{t('projects.academic')}</h3>
+            <div class="project-list project-list--grid">
+              {academic.map((p) => (
+                <ProjectCard entry={p} lang={lang} />
+              ))}
+            </div>
+          </>
+        )
+      }
+    </div>
+  </section>
+
+  <!-- Publications -->
+  <section id={ids.publications} class="section" aria-labelledby={`${ids.publications}-title`}>
+    <div class="container">
+      <h2 id={`${ids.publications}-title`} class="section__title">{t('nav.publications')}</h2>
+      <ol class="pub-list" role="list">
+        {publications.map((p) => <PublicationItem entry={p} lang={lang} />)}
+      </ol>
     </div>
   </section>
 
