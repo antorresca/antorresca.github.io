@@ -20,16 +20,18 @@ const cardMedia = d.cover ? { type: 'image' as const, src: d.cover.src, alt: d.c
 ---
 
 <article class:list={['card', 'project-card', { 'project-card--featured': featured }]} aria-labelledby={headingId}>
+  {!d.academic && (
   <div class:list={['project-card__media', { 'project-card__media--contain': d.cover?.fit === 'contain' }]}>
     <Media media={cardMedia} todo={d.mediaTodo} watchLabel={t('media.watch')} />
   </div>
+  )}
   <div class="project-card__body">
     <header class="project-card__header">
       <p class="meta">
         {d.period ? <span class="mono">{d.period}</span> : <Todo text={lang === 'fr' ? 'période' : 'period'} />}
         {d.status === 'ongoing' && <span class="badge">{t('project.ongoing')}</span>}
       </p>
-      <h3 id={headingId}><a href={href}>{d.title}</a></h3>
+      <h3 id={headingId}>{d.academic ? d.title : <a href={href}>{d.title}</a>}</h3>
       {d.context && <p class="muted context">{d.context}</p>}
     </header>
     <ProjectFacts lang={lang} problem={d.problem} approach={d.approach} tools={d.tools} result={d.result} ongoing={d.status === 'ongoing'} />

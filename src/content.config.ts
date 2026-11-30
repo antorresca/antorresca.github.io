@@ -29,6 +29,8 @@ const projects = defineCollection({
     status: z.enum(['done', 'ongoing']).default('done'),
     /** Los proyectos destacados salen primero y en tarjeta grande. */
     featured: z.boolean().default(false),
+    /** Proyecto académico: tarjeta compacta sin imagen y sin página propia. */
+    academic: z.boolean().default(false),
     /** Orden de aparición (menor = antes). */
     order: z.number().default(100),
     problem: z.string().optional(),

@@ -6,7 +6,7 @@ import { slugOf } from '../../../i18n/ui';
 
 export const getStaticPaths = (async () => {
   const projects = await getProjects('en');
-  return projects.map((entry) => ({ params: { slug: slugOf(entry.id) }, props: { entry } }));
+  return projects.filter((e) => !e.data.academic).map((entry) => ({ params: { slug: slugOf(entry.id) }, props: { entry } }));
 }) satisfies GetStaticPaths;
 
 const { entry } = Astro.props;

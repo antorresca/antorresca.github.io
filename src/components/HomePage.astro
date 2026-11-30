@@ -16,7 +16,8 @@ const ids = sectionIds[lang];
 
 const projects = await getProjects(lang);
 const featured = projects.filter((p) => p.data.featured);
-const others = projects.filter((p) => !p.data.featured);
+const others = projects.filter((p) => !p.data.featured && !p.data.academic);
+const academic = projects.filter((p) => p.data.academic);
 const publications = await getPublications(lang);
 ---
 
@@ -84,6 +85,19 @@ const publications = await getPublications(lang);
             <h3 class="subsection-title">{t('projects.other')}</h3>
             <div class="project-list project-list--grid">
               {others.map((p) => (
+                <ProjectCard entry={p} lang={lang} />
+              ))}
+            </div>
+          </>
+        )
+      }
+
+      {
+        academic.length > 0 && (
+          <>
+            <h3 class="subsection-title">{t('projects.academic')}</h3>
+            <div class="project-list project-list--grid">
+              {academic.map((p) => (
                 <ProjectCard entry={p} lang={lang} />
               ))}
             </div>
