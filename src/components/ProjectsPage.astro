@@ -1,0 +1,53 @@
+---
+/** Página con todos los proyectos, agrupados por categoría como en el CV. */
+import Base from '../layouts/Base.astro';
+import ProjectCard from './ProjectCard.astro';
+import { getProjects } from '../lib/content';
+import { allLangs, homePath, projectsIndexPath, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const projects = await getProjects(lang);
+const featured = projects.filter((p) => p.data.featured);
+const groups = (['industry', 'research', 'automation', 'design', 'software'] as const).map((c) => ({
+  c,
+  items: projects.filter((p) => !p.data.featured && p.data.category === c),
+}));
+const alternates = Object.fromEntries(allLangs.map((l) => [l, projectsIndexPath(l)])) as Record<Lang, string>;
+---
+
+<Base lang={lang} title={t('projects.metaTitle')} description={t('projects.metaDesc')} alternates={alternates}>
+  <section class="section projects-page" aria-labelledby="projects-page-title">
+    <div class="container">
+      <p>
+        <a class="back-link" href={homePath(lang)}><span aria-hidden="true">← </span>{t('nav.home')}</a>
+      </p>
+      <h1 id="projects-page-title" class="section__title">{t('projects.pageTitle')}</h1>
+      <p class="section__intro muted">{t('projects.pageIntro')}</p>
+
+      <h2 class="subsection-title">{t('projects.featured')}</h2>
+      <div class="project-list project-list--featured">
+        {featured.map((p) => <ProjectCard entry={p} lang={lang} featured />)}
+      </div>
+
+      {
+        groups.map(
+          ({ c, items }) =>
+            items.length > 0 && (
+              <>
+                <h2 class="subsection-title">{t(`projects.cat.${c}`)}</h2>
+                <div class="project-list project-list--grid">
+                  {items.map((p) => (
+                    <ProjectCard entry={p} lang={lang} />
+                  ))}
+                </div>
+              </>
+            ),
+        )
+      }
+    </div>
+  </section>
+</Base>

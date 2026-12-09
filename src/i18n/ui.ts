@@ -56,6 +56,13 @@ export const ui = {
     'projects.featured': 'Projets principaux',
     'projects.other': 'Autres projets',
     'projects.academic': 'Projets académiques',
+    'nav.home': 'Accueil',
+    'projects.all': 'Voir tous les projets ({n})',
+    'projects.pageTitle': 'Tous les projets',
+    'projects.pageIntro': 'Projets de recherche, projets menés avec des industriels et projets académiques, regroupés comme dans mon CV. Les projets principaux ont une page détaillée.',
+    'projects.selection': 'Sélection',
+    'projects.metaTitle': 'Projets — Andres Torres-Cajamarca',
+    'projects.metaDesc': 'Tous les projets d’Andres Torres-Cajamarca : robotique, automatisme industriel, contrôle-commande, vision et IA.',
     'projects.cat.industry': 'Projets avec des industriels',
     'projects.cat.research': 'Autres projets de recherche',
     'projects.cat.automation': 'Automatisme et contrôle-commande',
@@ -139,6 +146,13 @@ export const ui = {
     'projects.featured': 'Main projects',
     'projects.other': 'Other projects',
     'projects.academic': 'Academic projects',
+    'nav.home': 'Home',
+    'projects.all': 'See all projects ({n})',
+    'projects.pageTitle': 'All projects',
+    'projects.pageIntro': 'Research projects, projects carried out with industry and academic projects, grouped as in my CV. The main projects have a detailed page.',
+    'projects.selection': 'Selection',
+    'projects.metaTitle': 'Projects — Andres Torres-Cajamarca',
+    'projects.metaDesc': 'All of Andres Torres-Cajamarca’s projects: robotics, industrial automation, control engineering, vision and AI.',
     'projects.cat.industry': 'Projects with industry',
     'projects.cat.research': 'Other research projects',
     'projects.cat.automation': 'Automation and control',
@@ -222,6 +236,13 @@ export const ui = {
     'projects.featured': 'Proyectos principales',
     'projects.other': 'Otros proyectos',
     'projects.academic': 'Proyectos académicos',
+    'nav.home': 'Inicio',
+    'projects.all': 'Ver todos los proyectos ({n})',
+    'projects.pageTitle': 'Todos los proyectos',
+    'projects.pageIntro': 'Proyectos de investigación, proyectos con la industria y proyectos académicos, agrupados como en mi CV. Los proyectos principales tienen una página detallada.',
+    'projects.selection': 'Selección',
+    'projects.metaTitle': 'Proyectos — Andres Torres-Cajamarca',
+    'projects.metaDesc': 'Todos los proyectos de Andres Torres-Cajamarca: robótica, automatización industrial, control, visión e IA.',
     'projects.cat.industry': 'Proyectos con la industria',
     'projects.cat.research': 'Otros proyectos de investigación',
     'projects.cat.automation': 'Automatización y control',
@@ -297,6 +318,10 @@ const projectsSegment: Record<Lang, string> = { fr: 'projets', en: 'projects', e
 
 export const projectPath = (lang: Lang, slug: string) =>
   `${lang === 'fr' ? '' : `/${lang}`}/${projectsSegment[lang]}/${slug}/`;
+
+/** Página con todos los proyectos. */
+export const projectsIndexPath = (lang: Lang) =>
+  `${lang === 'fr' ? '' : `/${lang}`}/${projectsSegment[lang]}/`;
 
 /** `fr/hexapod-ros2` → `hexapod-ros2` */
 export const slugOf = (id: string) => id.split('/').slice(1).join('/');

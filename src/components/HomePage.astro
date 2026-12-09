@@ -4,7 +4,7 @@ import ProjectCard from './ProjectCard.astro';
 import PublicationItem from './PublicationItem.astro';
 import { cv, person } from '../data/cv';
 import { getProjects, getPublications } from '../lib/content';
-import { colon, homePath, projectPath, sectionIds, slugOf, useTranslations, type Lang } from '../i18n/ui';
+import { colon, homePath, projectsIndexPath, sectionIds, useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -15,23 +15,8 @@ const c = cv[lang];
 const ids = sectionIds[lang];
 
 const projects = await getProjects(lang);
-const featured = projects.filter((p) => p.data.featured);
-/** Proyectos no destacados de una categoría (mismo orden que el CV). */
-const byCategory = (c: string) => projects.filter((p) => !p.data.featured && p.data.category === c);
-const openGroups = (['industry', 'research', 'automation'] as const).map((c) => ({ c, items: byCategory(c) }));
-const foldedGroups = (['design', 'software'] as const).map((c) => ({ c, items: byCategory(c) }));
-const foldedCount = foldedGroups.reduce((n, g) => n + g.items.length, 0);
-// Miniaturas de la portada: proyectos con título corto e imagen.
-const spotlight = projects
-  .filter((p) => p.data.shortTitle && (p.data.cover || p.data.media?.type === 'image'))
-  .slice(0, 3)
-  .map((p) => ({
-    href: projectPath(lang, slugOf(p.id)),
-    title: p.data.shortTitle!,
-    src: p.data.cover?.src ?? p.data.media!.src,
-    alt: p.data.cover?.alt ?? p.data.media!.alt,
-    contain: p.data.cover?.fit === 'contain',
-  }));
+const homeProjects = projects.filter((p) => p.data.home);
+
 const publications = await getPublications(lang);
 ---
 
@@ -97,24 +82,6 @@ const publications = await getPublications(lang);
         }
       </ul>
 
-      <div class="spotlight__head">
-        <h3 class="subsection-title">{t('highlights.projects')}</h3>
-        <a class="more-link" href={`#${ids.projects}`}>{t('highlights.all')}<span aria-hidden="true"> →</span></a>
-      </div>
-      <ul class="spotlight" role="list">
-        {
-          spotlight.map((p) => (
-            <li>
-              <a class="spotlight__card" href={p.href}>
-                <span class:list={['spotlight__img', { 'spotlight__img--contain': p.contain }]}>
-                  <img src={p.src} alt="" loading="lazy" decoding="async" />
-                </span>
-                <span class="spotlight__title">{p.title}</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
     </div>
   </section>
 
@@ -281,47 +248,15 @@ const publications = await getPublications(lang);
       <h2 id={`${ids.projects}-title`} class="section__title">{t('nav.projects')}</h2>
       <p class="section__intro muted">{t('projects.intro')}</p>
 
-      <h3 class="subsection-title">{t('projects.featured')}</h3>
-      <div class="project-list project-list--featured">
-        {featured.map((p) => <ProjectCard entry={p} lang={lang} featured />)}
+      <div class="project-list project-list--grid">
+        {homeProjects.map((p) => <ProjectCard entry={p} lang={lang} featured={!p.data.academic} />)}
       </div>
-
-      {
-        openGroups.map(
-          ({ c, items }) =>
-            items.length > 0 && (
-              <>
-                <h3 class="subsection-title">{t(`projects.cat.${c}`)}</h3>
-                <div class="project-list project-list--grid">
-                  {items.map((p) => (
-                    <ProjectCard entry={p} lang={lang} />
-                  ))}
-                </div>
-              </>
-            ),
-        )
-      }
-
-      {
-        foldedCount > 0 && (
-          <details class="more-projects">
-            <summary>{t('projects.moreAcademic').replace('{n}', String(foldedCount))}</summary>
-            {foldedGroups.map(
-              ({ c, items }) =>
-                items.length > 0 && (
-                  <>
-                    <h3 class="subsection-title">{t(`projects.cat.${c}`)}</h3>
-                    <div class="project-list project-list--grid">
-                      {items.map((p) => (
-                        <ProjectCard entry={p} lang={lang} />
-                      ))}
-                    </div>
-                  </>
-                ),
-            )}
-          </details>
-        )
-      }
+      <p class="projects-more">
+        <a class="button button--primary" href={projectsIndexPath(lang)}>
+          {t('projects.all').replace('{n}', String(projects.length))}
+          <span aria-hidden="true"> →</span>
+        </a>
+      </p>
     </div>
   </section>
 

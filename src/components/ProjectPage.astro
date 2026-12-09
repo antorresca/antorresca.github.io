@@ -12,6 +12,7 @@ import { person } from '../data/cv';
 import { getProjects, getPublications } from '../lib/content';
 import {
   homePath,
+  projectsIndexPath,
   allLangs,
   projectPath,
   sectionIds,
@@ -52,7 +53,7 @@ const description = d.problem ?? `${d.title} — ${d.context ?? person.name}`;
   <article class="project-page">
     <div class="container container--narrow">
       <p>
-        <a class="back-link" href={`${homePath(lang)}#${sectionIds[lang].projects}`}>
+        <a class="back-link" href={projectsIndexPath(lang)}>
           <span aria-hidden="true">← </span>{t('project.back')}
         </a>
       </p>

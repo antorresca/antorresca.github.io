@@ -31,6 +31,8 @@ const projects = defineCollection({
     status: z.enum(['done', 'ongoing']).default('done'),
     /** Los proyectos destacados salen primero y en tarjeta grande. */
     featured: z.boolean().default(false),
+    /** Aparece en la selección de la portada (el resto solo en la página de proyectos). */
+    home: z.boolean().default(false),
     /** Proyecto académico: tarjeta compacta sin imagen y sin página propia. */
     academic: z.boolean().default(false),
     /** Grupo en la portada (mismo orden que el CV). */

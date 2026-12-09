@@ -1884,3 +1884,12 @@ main:focus {
   font-weight: 600;
   color: var(--accent);
 }
+
+/* ---------- Botón "Tous les projets" y página de proyectos ---------- */
+.projects-more {
+  margin-top: var(--space-6);
+  text-align: center;
+}
+.projects-page h1.section__title {
+  font-size: clamp(1.75rem, 2.5vw + 1rem, 2.5rem);
+}
