@@ -5,6 +5,7 @@ period: 2025 – 2026
 context: Universidad Nacional de Colombia — M.Sc. en Automatisation Industrielle
 status: ongoing
 order: 3
+home: true
 problem: Permettre à un robot qui se déplace et saisit des objets de comprendre une consigne formulée librement par une personne, puis d'enchaîner seul les gestes nécessaires pour l'accomplir.
 approach: Deux briques reliées par un planificateur de tâches — des modèles de langage Transformer qui dégagent de la phrase l'intention et les repères spatiaux, et des politiques apprises par renforcement profond, guidées par un objectif, qui pilotent en simulation une base Robotino 3 équipée d'un bras VXSA-300.
 tools:

@@ -5,6 +5,7 @@ period: 2025 – 2026
 context: Universidad Nacional de Colombia — Maestría en Automatización Industrial
 status: ongoing
 order: 3
+home: true
 problem: Que un robot que se desplaza y agarra cosas entienda un pedido dicho con palabras cotidianas y lo cumpla por su cuenta, encadenando los movimientos que hagan falta.
 approach: Dos piezas unidas por un planificador — modelos de lenguaje tipo Transformer que sacan de la frase qué se pide y dónde, y políticas entrenadas con refuerzo profundo, guiadas por un objetivo, que mueven en simulación una base Robotino 3 con un brazo VXSA-300.
 tools:

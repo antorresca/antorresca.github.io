@@ -5,6 +5,7 @@ period: 2025 – 2026
 context: Universidad Nacional de Colombia — M.Sc. in Industrial Automation
 status: ongoing
 order: 3
+home: true
 problem: Enabling a robot that both moves around and grasps objects to understand a request phrased freely by a person, and then carry out on its own the sequence of motions needed to fulfil it.
 approach: Two building blocks joined by a task planner — Transformer language models that pull the intent and spatial cues out of the sentence, and goal-conditioned policies learned with deep reinforcement learning that drive, in simulation, a Robotino 3 base fitted with a VXSA-300 arm.
 tools:
