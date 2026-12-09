@@ -32,6 +32,10 @@ interface Education {
   degree: string;
   period: string;
   place: string;
+  /** Cours ou parcours principaux. */
+  courses?: string;
+  /** Précision (admission, etc.). */
+  note?: string;
   /** current = formation actuelle (IMT) ; ongoing = en cours ; completed = obtenu */
   status: 'current' | 'ongoing' | 'completed';
   /** Logo en /public. mono: logo negro que se invierte en modo oscuro. */
@@ -74,12 +78,12 @@ export const cv: Record<Lang, CvContent> = {
     subtitle: 'Élève-ingénieur à IMT Atlantique · Robotique & automatisation',
     seeking: 'Robotique et automatisation industrielle, en France.',
     profile:
-      'Élève-ingénieur à IMT Atlantique (diplôme d’ingénieur), diplômé en ingénierie mécatronique et candidat au Master en automatisation industrielle de l’Universidad Nacional de Colombia (UNAL). Je conçois des robots de la mécanique à la commande sous ROS 2 — dont un hexapode autonome présenté au LACAR et publié chez Springer (premier auteur). Membre du groupe de recherche UN-Robot.',
+      'Élève-ingénieur en 2e année à IMT Atlantique (TAF ROBIN – Robotique et Interaction), ingénieur en mécatronique de l’Universidad Nacional de Colombia et en fin de Master en Automatisation Industrielle. Compétences en contrôle-commande, automatisme industriel, conception mécatronique, robotique (ROS 2) et intelligence artificielle. Expérience d’un projet mené pour un industriel, de la conception au montage en usine, et de coordination d’équipes (chapitre étudiant IEEE RAS). Premier auteur d’un article publié chez Springer. Membre du groupe de recherche UN-Robot.',
     languagesLine: 'Français B1 · Anglais B2 · Espagnol natif',
     highlights: [
       { value: 'Springer 2026', label: 'Article publié — premier auteur' },
       { value: 'Hexapode 18 DDL', label: 'Conçu, simulé puis amélioré sous ROS 2' },
-      { value: 'M.Sc.', label: 'Automatisation industrielle (UNAL)' },
+      { value: 'Projet industriel', label: 'Machine conçue pour un client et montée en usine' },
       { value: 'FR · EN · ES', label: 'Français B1, anglais B2, espagnol natif' },
     ],
     experience: [
@@ -123,10 +127,11 @@ export const cv: Record<Lang, CvContent> = {
       {
         school: 'IMT Atlantique',
         logo: { src: '/img/logos/imt-atlantique.webp', onWhite: true },
-        degree: 'Diplôme d’ingénieur (grade de Master) — parcours Robotique et Interaction',
+        degree: 'Diplôme d’ingénieur (grade de Master), FISE A2',
         period: 'août 2026 – août 2028 (prévu)',
         place: 'Nantes, France',
         status: 'current',
+        courses: 'TAF ROBIN (Robotique et Interaction), automatique et ingénierie des systèmes.',
       },
       {
         school: 'Universidad Nacional de Colombia',
@@ -135,14 +140,17 @@ export const cv: Record<Lang, CvContent> = {
         period: 'mars 2025 – nov. 2026 (prévu)',
         place: 'Bogotá, Colombie',
         status: 'ongoing',
+        courses: 'Robotique mobile, systèmes non linéaires, algèbre linéaire et systèmes linéaires, vision par ordinateur, réseaux de neurones, traitement automatique du langage, automatisation des procédés industriels.',
+        note: 'Admission anticipée au Master comme option de fin d’études du diplôme d’ingénieur.',
       },
       {
         school: 'Universidad Nacional de Colombia',
         logo: { src: '/img/logos/unal.webp', mono: true },
-        degree: 'Licence (B.Sc.) en Ingénierie Mécatronique',
+        degree: 'Diplôme d’ingénieur colombien en mécatronique (Ingeniero Mecatrónico, cursus de 10 semestres)',
         period: 'mars 2020 – nov. 2025',
         place: 'Bogotá, Colombie',
         status: 'completed',
+        courses: 'Commande et techniques de commande, servomécanismes, capteurs et actionneurs, robotique, automatisation des procédés de fabrication, conception mécatronique, éléments finis, résistance des matériaux, procédés de fabrication, électronique analogique et numérique, microcontrôleurs, circuits électriques, signaux et systèmes, réseaux informatiques, ingénierie économique, finance.',
       },
     ],
     certifications: [
@@ -151,6 +159,12 @@ export const cv: Record<Lang, CvContent> = {
         issuer: 'France Éducation international',
         date: 'mars 2026',
         skills: 'Français',
+      },
+      {
+        title: 'NX Student Day 2024',
+        issuer: 'Siemens Software',
+        date: '2024',
+        skills: 'Siemens NX, CAO',
       },
       {
         title: 'Automotive Mechatronics',
@@ -181,46 +195,105 @@ export const cv: Record<Lang, CvContent> = {
     ],
     skills: [
       {
-        domain: 'Programmation',
-        skills: ['Python (avancé)', 'MATLAB (avancé)', 'C++ (intermédiaire)'],
-        usedIn: 'Hexapode, mémoire, Equation Coffee',
+        domain: 'Automatisme industriel',
+        skills: [
+          'Automates programmables (PLC) — Studio 5000 (projet)',
+          'Factory I/O (projet)',
+          'Plant Simulation (projet)',
+          'FluidSIM et CADe SIMU (projet)',
+          'Notions de SCADA',
+        ],
+      },
+      {
+        domain: 'Contrôle-commande',
+        skills: [
+          'MATLAB / Simulink / Simscape (avancé)',
+          'Commande linéaire et non linéaire (modes glissants, H∞)',
+          'Estimation d’état (filtres de Kalman, observateurs non linéaires)',
+          'Traitement du signal',
+        ],
+      },
+      {
+        domain: 'CAO, calcul et fabrication',
+        skills: [
+          'Autodesk Inventor (5 projets)',
+          'AutoCAD (cours)',
+          'Fusion 360 (cours)',
+          'Siemens NX (cours)',
+          'ANSYS (cours d’éléments finis)',
+          'Mastercam (cours)',
+          'Impression 3D',
+          'Découpe laser',
+        ],
       },
       {
         domain: 'Robotique',
-        skills: ['ROS 2', 'CoppeliaSim', 'Navigation autonome', 'Détection d’objets'],
-        usedIn: 'Hexapode, UN-Robot',
+        skills: [
+          'ROS 2 (projet)',
+          'ROS (cours)',
+          'CoppeliaSim (projet)',
+          'Gazebo (projet)',
+          'PyBullet (projet)',
+          'RoboDK et RobotStudio (cours)',
+          'Modélisation cinématique et dynamique',
+          'Navigation autonome',
+          'SLAM',
+          'Planification de trajectoire (PRM)',
+          'Contrôle de démarche',
+        ],
       },
       {
-        domain: 'IA',
-        skills: ['Machine Learning (intermédiaire)', 'Deep RL', 'NLP (Transformers)'],
-        usedIn: 'Mémoire de Master',
+        domain: 'Vision et intelligence artificielle',
+        skills: [
+          'Vision par ordinateur (caméra stéréo ZED, nuages de points)',
+          'Détection d’objets',
+          'Réseaux convolutifs',
+          'Deep Reinforcement Learning (Stable-Baselines3, Gymnasium)',
+          'NLP (Transformers)',
+        ],
       },
       {
-        domain: 'Matériel et commande',
+        domain: 'Électronique et embarqué',
         skills: [
           'Arduino (intermédiaire)',
-          'Automatique (systèmes de commande)',
-          'Intégration de capteurs',
+          'Raspberry Pi',
+          'Microcontrôleurs PIC',
+          'FPGA',
+          'Servomoteurs Dynamixel',
+          'Intégration de capteurs (IMU, LiDAR, caméras, couleur RGB)',
         ],
-        usedIn: 'Hexapode 18 DDL, LabFabEx',
       },
       {
-        domain: 'Data et outils métier',
-        skills: ['ERP Odoo 18', 'Gestion et organisation des données'],
-        usedIn: 'Equation Coffee',
-      },
-      {
-        domain: 'Transversal',
+        domain: 'Programmation',
         skills: [
-          'Gestion de projet',
-          'Esprit critique',
+          'Python (avancé)',
+          'MATLAB (avancé)',
+          'C++ (intermédiaire)',
+          'Java (projet)',
+          'Git / GitHub',
+        ],
+      },
+      {
+        domain: 'Data, réseaux et outils métier',
+        skills: [
+          'ERP Odoo 18',
+          'Google Cloud (projet)',
+          'Cisco Packet Tracer (cours)',
+          'Gestion et organisation des données',
+        ],
+      },
+      {
+        domain: 'Compétences transversales',
+        skills: [
+          'Gestion et coordination de projet',
+          'Relation avec un client industriel',
+          'Analyse économique de projet',
           'Travail en équipe',
           'Communication',
           'Leadership',
           'Documentation technique',
           'Animation d’ateliers',
         ],
-        usedIn: 'CEIMTUN-RAS, LabFabEx',
       },
     ],
     languages: [
@@ -230,19 +303,19 @@ export const cv: Record<Lang, CvContent> = {
       { name: 'Allemand', level: 'A1' },
     ],
     interests:
-      'Robotique mobile et manipulatrice, systèmes de commande, machine learning, intégration logiciel-matériel, et vulgarisation scientifique.',
+      'Robotique mobile et manipulatrice, systèmes de commande, intelligence artificielle, intégration logiciel-matériel, mathématiques, physique, vulgarisation scientifique.',
   },
 
   en: {
     subtitle: 'Engineering student at IMT Atlantique · Robotics & automation',
     seeking: 'Robotics and industrial automation, in France.',
     profile:
-      'Engineering student at IMT Atlantique (Diplôme d’ingénieur), mechatronics engineering graduate and Master’s candidate in industrial automation at Universidad Nacional de Colombia (UNAL). I build robots from mechanics to ROS 2 control — including an autonomous hexapod presented at LACAR and published by Springer (first author). Member of the UN-Robot research group.',
+      'Second-year engineering student at IMT Atlantique (TAF ROBIN – Robotics and Interaction), mechatronics engineer from Universidad Nacional de Colombia, finishing a Master’s in Industrial Automation. Skills in control engineering, industrial automation, mechatronic design, robotics (ROS 2) and artificial intelligence. Experience of a project for an industrial client, from design to installation in the factory, and of team coordination (IEEE RAS student chapter). First author of a paper published by Springer. Member of the UN-Robot research group.',
     languagesLine: 'French B1 · English B2 · Spanish native',
     highlights: [
       { value: 'Springer 2026', label: 'Published paper — first author' },
       { value: '18-DoF hexapod', label: 'Designed, simulated, then upgraded with ROS 2' },
-      { value: 'M.Sc.', label: 'Industrial automation (UNAL)' },
+      { value: 'Industrial project', label: 'Machine designed for a client and installed in the factory' },
       { value: 'FR · EN · ES', label: 'French B1, English B2, Spanish native' },
     ],
     experience: [
@@ -285,10 +358,11 @@ export const cv: Record<Lang, CvContent> = {
       {
         school: 'IMT Atlantique',
         logo: { src: '/img/logos/imt-atlantique.webp', onWhite: true },
-        degree: 'Diplôme d’ingénieur — Engineering degree (Master’s level), Robotics and Interaction track',
+        degree: 'Diplôme d’ingénieur (Master’s level), FISE A2',
         period: 'Aug 2026 – Aug 2028 (expected)',
         place: 'Nantes, France',
         status: 'current',
+        courses: 'TAF ROBIN (Robotics and Interaction), control engineering and systems engineering.',
       },
       {
         school: 'Universidad Nacional de Colombia',
@@ -297,14 +371,17 @@ export const cv: Record<Lang, CvContent> = {
         period: 'Mar 2025 – Nov 2026 (expected)',
         place: 'Bogotá, Colombia',
         status: 'ongoing',
+        courses: 'Mobile robotics, nonlinear systems, linear algebra and linear systems, computer vision, neural networks, natural language processing, industrial process automation.',
+        note: 'Early admission to the Master’s as the final-year option of the engineering degree.',
       },
       {
         school: 'Universidad Nacional de Colombia',
         logo: { src: '/img/logos/unal.webp', mono: true },
-        degree: 'Bachelor’s (B.Sc.) in Mechatronics Engineering',
+        degree: 'Colombian engineering degree in mechatronics (Ingeniero Mecatrónico, 10-semester programme)',
         period: 'Mar 2020 – Nov 2025',
         place: 'Bogotá, Colombia',
         status: 'completed',
+        courses: 'Control and control techniques, servomechanisms, sensors and actuators, robotics, manufacturing process automation, mechatronic design, finite elements, strength of materials, manufacturing processes, analogue and digital electronics, microcontrollers, electric circuits, signals and systems, computer networks, engineering economics, finance.',
       },
     ],
     certifications: [
@@ -313,6 +390,12 @@ export const cv: Record<Lang, CvContent> = {
         issuer: 'France Éducation international',
         date: 'Mar 2026',
         skills: 'French',
+      },
+      {
+        title: 'NX Student Day 2024',
+        issuer: 'Siemens Software',
+        date: '2024',
+        skills: 'Siemens NX, CAD',
       },
       {
         title: 'Automotive Mechatronics',
@@ -343,46 +426,105 @@ export const cv: Record<Lang, CvContent> = {
     ],
     skills: [
       {
-        domain: 'Programming',
-        skills: ['Python (advanced)', 'MATLAB (advanced)', 'C++ (intermediate)'],
-        usedIn: 'Hexapod, Master’s thesis, Equation Coffee',
+        domain: 'Industrial automation',
+        skills: [
+          'PLCs — Studio 5000 (project)',
+          'Factory I/O (project)',
+          'Plant Simulation (project)',
+          'FluidSIM and CADe SIMU (project)',
+          'SCADA basics',
+        ],
+      },
+      {
+        domain: 'Control engineering',
+        skills: [
+          'MATLAB / Simulink / Simscape (advanced)',
+          'Linear and nonlinear control (sliding modes, H∞)',
+          'State estimation (Kalman filters, nonlinear observers)',
+          'Signal processing',
+        ],
+      },
+      {
+        domain: 'CAD, analysis and manufacturing',
+        skills: [
+          'Autodesk Inventor (5 projects)',
+          'AutoCAD (course)',
+          'Fusion 360 (course)',
+          'Siemens NX (course)',
+          'ANSYS (finite-element course)',
+          'Mastercam (course)',
+          '3D printing',
+          'Laser cutting',
+        ],
       },
       {
         domain: 'Robotics',
-        skills: ['ROS 2', 'CoppeliaSim', 'Autonomous navigation', 'Object detection'],
-        usedIn: 'Hexapod, UN-Robot',
+        skills: [
+          'ROS 2 (project)',
+          'ROS (course)',
+          'CoppeliaSim (project)',
+          'Gazebo (project)',
+          'PyBullet (project)',
+          'RoboDK and RobotStudio (course)',
+          'Kinematic and dynamic modelling',
+          'Autonomous navigation',
+          'SLAM',
+          'Trajectory planning (PRM)',
+          'Gait control',
+        ],
       },
       {
-        domain: 'AI',
-        skills: ['Machine Learning (intermediate)', 'Deep RL', 'NLP (Transformers)'],
-        usedIn: 'Master’s thesis',
+        domain: 'Vision and artificial intelligence',
+        skills: [
+          'Computer vision (ZED stereo camera, point clouds)',
+          'Object detection',
+          'Convolutional networks',
+          'Deep Reinforcement Learning (Stable-Baselines3, Gymnasium)',
+          'NLP (Transformers)',
+        ],
       },
       {
-        domain: 'Hardware & control',
+        domain: 'Electronics and embedded',
         skills: [
           'Arduino (intermediate)',
-          'Control engineering (control systems)',
-          'Sensor integration',
+          'Raspberry Pi',
+          'PIC microcontrollers',
+          'FPGA',
+          'Dynamixel servomotors',
+          'Sensor integration (IMU, LiDAR, cameras, RGB colour)',
         ],
-        usedIn: '18-DoF hexapod, LabFabEx',
       },
       {
-        domain: 'Data & business tools',
-        skills: ['Odoo 18 ERP', 'Data management and organisation'],
-        usedIn: 'Equation Coffee',
+        domain: 'Programming',
+        skills: [
+          'Python (advanced)',
+          'MATLAB (advanced)',
+          'C++ (intermediate)',
+          'Java (project)',
+          'Git / GitHub',
+        ],
+      },
+      {
+        domain: 'Data, networks and business tools',
+        skills: [
+          'Odoo 18 ERP',
+          'Google Cloud (project)',
+          'Cisco Packet Tracer (course)',
+          'Data management and organisation',
+        ],
       },
       {
         domain: 'Transferable skills',
         skills: [
-          'Project management',
-          'Critical thinking',
+          'Project management and coordination',
+          'Working with an industrial client',
+          'Project economic analysis',
           'Teamwork',
           'Communication',
           'Leadership',
           'Technical documentation',
           'Workshop facilitation',
         ],
-        usedIn: 'CEIMTUN-RAS, LabFabEx',
       },
     ],
     languages: [
@@ -392,18 +534,18 @@ export const cv: Record<Lang, CvContent> = {
       { name: 'German', level: 'A1' },
     ],
     interests:
-      'Mobile and manipulator robotics, control systems, machine learning, hardware-software integration, and science outreach.',
+      'Mobile and manipulator robotics, control systems, artificial intelligence, hardware-software integration, mathematics, physics, science outreach.',
   },
   es: {
     subtitle: 'Estudiante de ingeniería en IMT Atlantique · Robótica y automatización',
     seeking: 'Robótica y automatización industrial, en Francia.',
     profile:
-      'Estudiante de ingeniería en IMT Atlantique (Diplôme d’ingénieur), ingeniero mecatrónico y candidato a magíster en Automatización Industrial de la Universidad Nacional de Colombia (UNAL). Diseño robots desde la mecánica hasta el control con ROS 2 — entre ellos un hexápodo autónomo presentado en el LACAR y publicado por Springer (primer autor). Miembro del grupo de investigación UN-Robot.',
+      'Estudiante de segundo año de ingeniería en IMT Atlantique (TAF ROBIN – Robótica e Interacción), ingeniero mecatrónico de la Universidad Nacional de Colombia y terminando la Maestría en Automatización Industrial. Competencias en control, automatización industrial, diseño mecatrónico, robótica (ROS 2) e inteligencia artificial. Experiencia en un proyecto para un cliente industrial, del diseño al montaje en planta, y en coordinación de equipos (capítulo estudiantil IEEE RAS). Primer autor de un artículo publicado por Springer. Miembro del grupo de investigación UN-Robot.',
     languagesLine: 'Francés B1 · Inglés B2 · Español nativo',
     highlights: [
       { value: 'Springer 2026', label: 'Artículo publicado — primer autor' },
       { value: 'Hexápodo 18 GDL', label: 'Diseñado, simulado y luego mejorado con ROS 2' },
-      { value: 'M.Sc.', label: 'Automatización industrial (UNAL)' },
+      { value: 'Proyecto industrial', label: 'Máquina diseñada para un cliente y montada en planta' },
       { value: 'FR · EN · ES', label: 'Francés B1, inglés B2, español nativo' },
     ],
     experience: [
@@ -446,10 +588,11 @@ export const cv: Record<Lang, CvContent> = {
       {
         school: 'IMT Atlantique',
         logo: { src: '/img/logos/imt-atlantique.webp', onWhite: true },
-        degree: 'Diplôme d’ingénieur (nivel máster) — énfasis en Robótica e Interacción',
+        degree: 'Diplôme d’ingénieur (nivel máster), FISE A2',
         period: 'ago. 2026 – ago. 2028 (previsto)',
         place: 'Nantes, Francia',
         status: 'current',
+        courses: 'TAF ROBIN (Robótica e Interacción), control automático e ingeniería de sistemas.',
       },
       {
         school: 'Universidad Nacional de Colombia',
@@ -458,14 +601,17 @@ export const cv: Record<Lang, CvContent> = {
         period: 'mar. 2025 – nov. 2026 (previsto)',
         place: 'Bogotá, Colombia',
         status: 'ongoing',
+        courses: 'Robótica móvil, sistemas no lineales, álgebra lineal y sistemas lineales, visión por computador, redes neuronales, procesamiento de lenguaje natural, automatización de procesos industriales.',
+        note: 'Admisión anticipada a la maestría como opción de grado del pregrado.',
       },
       {
         school: 'Universidad Nacional de Colombia',
         logo: { src: '/img/logos/unal.webp', mono: true },
-        degree: 'Pregrado en Ingeniería Mecatrónica',
+        degree: 'Ingeniería Mecatrónica (pregrado de 10 semestres)',
         period: 'mar. 2020 – nov. 2025',
         place: 'Bogotá, Colombia',
         status: 'completed',
+        courses: 'Control y técnicas de control, servomecanismos, sensores y actuadores, robótica, automatización de procesos de manufactura, diseño mecatrónico, elementos finitos, resistencia de materiales, procesos de manufactura, electrónica análoga y digital, microcontroladores, circuitos eléctricos, señales y sistemas, redes de computadores, ingeniería económica, finanzas.',
       },
     ],
     certifications: [
@@ -474,6 +620,12 @@ export const cv: Record<Lang, CvContent> = {
         issuer: 'France Éducation international',
         date: 'mar. 2026',
         skills: 'Francés',
+      },
+      {
+        title: 'NX Student Day 2024',
+        issuer: 'Siemens Software',
+        date: '2024',
+        skills: 'Siemens NX, CAD',
       },
       {
         title: 'Automotive Mechatronics',
@@ -502,46 +654,105 @@ export const cv: Record<Lang, CvContent> = {
     ],
     skills: [
       {
-        domain: 'Programación',
-        skills: ['Python (avanzado)', 'MATLAB (avanzado)', 'C++ (intermedio)'],
-        usedIn: 'Hexápodo, tesis de maestría, Equation Coffee',
+        domain: 'Automatización industrial',
+        skills: [
+          'Autómatas programables (PLC) — Studio 5000 (proyecto)',
+          'Factory I/O (proyecto)',
+          'Plant Simulation (proyecto)',
+          'FluidSIM y CADe SIMU (proyecto)',
+          'Nociones de SCADA',
+        ],
+      },
+      {
+        domain: 'Control',
+        skills: [
+          'MATLAB / Simulink / Simscape (avanzado)',
+          'Control lineal y no lineal (modos deslizantes, H∞)',
+          'Estimación de estado (filtros de Kalman, observadores no lineales)',
+          'Procesamiento de señales',
+        ],
+      },
+      {
+        domain: 'CAD, cálculo y fabricación',
+        skills: [
+          'Autodesk Inventor (5 proyectos)',
+          'AutoCAD (curso)',
+          'Fusion 360 (curso)',
+          'Siemens NX (curso)',
+          'ANSYS (curso de elementos finitos)',
+          'Mastercam (curso)',
+          'Impresión 3D',
+          'Corte láser',
+        ],
       },
       {
         domain: 'Robótica',
-        skills: ['ROS 2', 'CoppeliaSim', 'Navegación autónoma', 'Detección de objetos'],
-        usedIn: 'Hexápodo, UN-Robot',
+        skills: [
+          'ROS 2 (proyecto)',
+          'ROS (curso)',
+          'CoppeliaSim (proyecto)',
+          'Gazebo (proyecto)',
+          'PyBullet (proyecto)',
+          'RoboDK y RobotStudio (curso)',
+          'Modelado cinemático y dinámico',
+          'Navegación autónoma',
+          'SLAM',
+          'Planificación de trayectorias (PRM)',
+          'Control de marcha',
+        ],
       },
       {
-        domain: 'IA',
-        skills: ['Machine Learning (intermedio)', 'Deep RL', 'PLN (Transformers)'],
-        usedIn: 'Tesis de maestría',
+        domain: 'Visión e inteligencia artificial',
+        skills: [
+          'Visión por computador (cámara estéreo ZED, nubes de puntos)',
+          'Detección de objetos',
+          'Redes convolucionales',
+          'Deep Reinforcement Learning (Stable-Baselines3, Gymnasium)',
+          'PLN (Transformers)',
+        ],
       },
       {
-        domain: 'Hardware y control',
+        domain: 'Electrónica y sistemas embebidos',
         skills: [
           'Arduino (intermedio)',
-          'Control automático (sistemas de control)',
-          'Integración de sensores',
+          'Raspberry Pi',
+          'Microcontroladores PIC',
+          'FPGA',
+          'Servomotores Dynamixel',
+          'Integración de sensores (IMU, LiDAR, cámaras, color RGB)',
         ],
-        usedIn: 'Hexápodo 18 GDL, LabFabEx',
       },
       {
-        domain: 'Datos y herramientas de negocio',
-        skills: ['ERP Odoo 18', 'Gestión y organización de datos'],
-        usedIn: 'Equation Coffee',
+        domain: 'Programación',
+        skills: [
+          'Python (avanzado)',
+          'MATLAB (avanzado)',
+          'C++ (intermedio)',
+          'Java (proyecto)',
+          'Git / GitHub',
+        ],
+      },
+      {
+        domain: 'Datos, redes y herramientas de negocio',
+        skills: [
+          'ERP Odoo 18',
+          'Google Cloud (proyecto)',
+          'Cisco Packet Tracer (curso)',
+          'Gestión y organización de datos',
+        ],
       },
       {
         domain: 'Transversales',
         skills: [
-          'Gestión de proyectos',
-          'Pensamiento crítico',
+          'Gestión y coordinación de proyectos',
+          'Relación con un cliente industrial',
+          'Análisis económico de proyectos',
           'Trabajo en equipo',
           'Comunicación',
           'Liderazgo',
           'Documentación técnica',
           'Facilitación de talleres',
         ],
-        usedIn: 'CEIMTUN-RAS, LabFabEx',
       },
     ],
     languages: [
@@ -551,6 +762,6 @@ export const cv: Record<Lang, CvContent> = {
       { name: 'Alemán', level: 'A1' },
     ],
     interests:
-      'Robótica móvil y manipuladora, sistemas de control, machine learning, integración hardware-software y divulgación científica.',
+      'Robótica móvil y manipuladora, sistemas de control, inteligencia artificial, integración hardware-software, matemáticas, física y divulgación científica.',
   },
 };
