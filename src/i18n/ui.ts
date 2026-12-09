@@ -114,6 +114,13 @@ export const ui = {
     'skills.usedIn': 'Mis en œuvre dans',
     'skills.languages': 'Langues',
     'skills.interests': 'Centres d’intérêt',
+    'skills.all': 'Voir toutes les compétences',
+    'skills.pageTitle': 'Compétences',
+    'skills.pageIntro': 'Compétences techniques et transversales, regroupées comme dans mon CV.',
+    'skills.legendProject': 'Utilisé en projet',
+    'skills.legendCourse': 'Vu en cours',
+    'skills.metaTitle': 'Compétences — Andres Torres-Cajamarca',
+    'skills.metaDesc': 'Compétences d’Andres Torres-Cajamarca : automatisme industriel, contrôle-commande, robotique (ROS 2), CAO, vision et IA, électronique et programmation.',
     'contact.text':
       'Pour une proposition de stage ou toute question, le plus simple est de m’écrire par e-mail ou sur LinkedIn.',
     'contact.location': 'Localisation',
@@ -204,6 +211,13 @@ export const ui = {
     'skills.usedIn': 'Applied in',
     'skills.languages': 'Languages',
     'skills.interests': 'Interests',
+    'skills.all': 'See all skills',
+    'skills.pageTitle': 'Skills',
+    'skills.pageIntro': 'Technical and transferable skills, grouped as in my CV.',
+    'skills.legendProject': 'Used in a project',
+    'skills.legendCourse': 'Studied in a course',
+    'skills.metaTitle': 'Skills — Andres Torres-Cajamarca',
+    'skills.metaDesc': 'Andres Torres-Cajamarca’s skills: industrial automation, control engineering, robotics (ROS 2), CAD, vision and AI, electronics and programming.',
     'contact.text':
       'For an internship offer or any question, the easiest way to reach me is by email or on LinkedIn.',
     'contact.location': 'Location',
@@ -294,6 +308,13 @@ export const ui = {
     'skills.usedIn': 'Aplicado en',
     'skills.languages': 'Idiomas',
     'skills.interests': 'Intereses',
+    'skills.all': 'Ver todas las competencias',
+    'skills.pageTitle': 'Competencias',
+    'skills.pageIntro': 'Competencias técnicas y transversales, agrupadas como en mi CV.',
+    'skills.legendProject': 'Usado en un proyecto',
+    'skills.legendCourse': 'Visto en un curso',
+    'skills.metaTitle': 'Competencias — Andres Torres-Cajamarca',
+    'skills.metaDesc': 'Competencias de Andres Torres-Cajamarca: automatización industrial, control, robótica (ROS 2), CAD, visión e IA, electrónica y programación.',
     'contact.text':
       'Para una oferta de práctica o cualquier pregunta, lo más sencillo es escribirme por correo o por LinkedIn.',
     'contact.location': 'Ubicación',
@@ -318,6 +339,10 @@ const projectsSegment: Record<Lang, string> = { fr: 'projets', en: 'projects', e
 
 export const projectPath = (lang: Lang, slug: string) =>
   `${lang === 'fr' ? '' : `/${lang}`}/${projectsSegment[lang]}/${slug}/`;
+
+/** Página de competencias. */
+const skillsSegment: Record<Lang, string> = { fr: 'competences', en: 'skills', es: 'competencias' };
+export const skillsPath = (lang: Lang) => `${lang === 'fr' ? '' : `/${lang}`}/${skillsSegment[lang]}/`;
 
 /** Página con todos los proyectos. */
 export const projectsIndexPath = (lang: Lang) =>

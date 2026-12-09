@@ -1,10 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectCard from './ProjectCard.astro';
+import SkillsBlock from './SkillsBlock.astro';
 import PublicationItem from './PublicationItem.astro';
 import { cv, person } from '../data/cv';
 import { getProjects, getPublications } from '../lib/content';
-import { colon, homePath, projectsIndexPath, sectionIds, useTranslations, type Lang } from '../i18n/ui';
+import { colon, homePath, projectsIndexPath, sectionIds, skillsPath, useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -196,49 +197,12 @@ const publications = await getPublications(lang);
   <section id={ids.skills} class="section" aria-labelledby={`${ids.skills}-title`}>
     <div class="container">
       <h2 id={`${ids.skills}-title`} class="section__title">{t('nav.skills')}</h2>
-      <div class="skills-layout">
-        <dl class="skill-rows">
-          {
-            c.skills.map((g) => (
-              <div class="skill-row">
-                <dt>{g.domain}</dt>
-                <dd>
-                  <ul class="tags" role="list">
-                    {g.skills.map((s) => (
-                      <li>{s}</li>
-                    ))}
-                  </ul>
-                  {g.usedIn && (
-                    <p class="skill-row__used">
-                      {t('skills.usedIn')}{colon(lang)} {g.usedIn}
-                    </p>
-                  )}
-                </dd>
-              </div>
-            ))
-          }
-        </dl>
-
-        <aside class="skills-side">
-          <section class="side-card" aria-labelledby="langs-title">
-            <h3 id="langs-title">{t('skills.languages')}</h3>
-            <ul class="langs" role="list">
-              {
-                c.languages.map((l) => (
-                  <li>
-                    <span class="langs__name">{l.name}</span>
-                    <span class="langs__level mono">{l.level}</span>
-                  </li>
-                ))
-              }
-            </ul>
-          </section>
-          <section class="side-card side-card--quiet" aria-labelledby="interests-title">
-            <h3 id="interests-title">{t('skills.interests')}</h3>
-            <p>{c.interests}</p>
-          </section>
-        </aside>
-      </div>
+      <SkillsBlock lang={lang} homeOnly />
+      <p class="projects-more">
+        <a class="button" href={skillsPath(lang)}>
+          {t('skills.all')}<span aria-hidden="true"> →</span>
+        </a>
+      </p>
     </div>
   </section>
 

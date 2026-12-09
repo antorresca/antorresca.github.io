@@ -55,6 +55,8 @@ interface SkillGroup {
   domain: string;
   skills: string[];
   usedIn?: string;
+  /** Aparece en la portada (el resto solo en la página de competencias). */
+  home?: boolean;
 }
 
 interface CvContent {
@@ -196,6 +198,7 @@ export const cv: Record<Lang, CvContent> = {
     skills: [
       {
         domain: 'Automatisme industriel',
+        home: true,
         skills: [
           'Automates programmables (PLC) — Studio 5000 (projet)',
           'Factory I/O (projet)',
@@ -206,6 +209,7 @@ export const cv: Record<Lang, CvContent> = {
       },
       {
         domain: 'Contrôle-commande',
+        home: true,
         skills: [
           'MATLAB / Simulink / Simscape (avancé)',
           'Commande linéaire et non linéaire (modes glissants, H∞)',
@@ -228,6 +232,7 @@ export const cv: Record<Lang, CvContent> = {
       },
       {
         domain: 'Robotique',
+        home: true,
         skills: [
           'ROS 2 (projet)',
           'ROS (cours)',
@@ -265,6 +270,7 @@ export const cv: Record<Lang, CvContent> = {
       },
       {
         domain: 'Programmation',
+        home: true,
         skills: [
           'Python (avancé)',
           'MATLAB (avancé)',
@@ -427,6 +433,7 @@ export const cv: Record<Lang, CvContent> = {
     skills: [
       {
         domain: 'Industrial automation',
+        home: true,
         skills: [
           'PLCs — Studio 5000 (project)',
           'Factory I/O (project)',
@@ -437,6 +444,7 @@ export const cv: Record<Lang, CvContent> = {
       },
       {
         domain: 'Control engineering',
+        home: true,
         skills: [
           'MATLAB / Simulink / Simscape (advanced)',
           'Linear and nonlinear control (sliding modes, H∞)',
@@ -459,6 +467,7 @@ export const cv: Record<Lang, CvContent> = {
       },
       {
         domain: 'Robotics',
+        home: true,
         skills: [
           'ROS 2 (project)',
           'ROS (course)',
@@ -496,6 +505,7 @@ export const cv: Record<Lang, CvContent> = {
       },
       {
         domain: 'Programming',
+        home: true,
         skills: [
           'Python (advanced)',
           'MATLAB (advanced)',
@@ -655,6 +665,7 @@ export const cv: Record<Lang, CvContent> = {
     skills: [
       {
         domain: 'Automatización industrial',
+        home: true,
         skills: [
           'Autómatas programables (PLC) — Studio 5000 (proyecto)',
           'Factory I/O (proyecto)',
@@ -665,6 +676,7 @@ export const cv: Record<Lang, CvContent> = {
       },
       {
         domain: 'Control',
+        home: true,
         skills: [
           'MATLAB / Simulink / Simscape (avanzado)',
           'Control lineal y no lineal (modos deslizantes, H∞)',
@@ -687,6 +699,7 @@ export const cv: Record<Lang, CvContent> = {
       },
       {
         domain: 'Robótica',
+        home: true,
         skills: [
           'ROS 2 (proyecto)',
           'ROS (curso)',
@@ -724,6 +737,7 @@ export const cv: Record<Lang, CvContent> = {
       },
       {
         domain: 'Programación',
+        home: true,
         skills: [
           'Python (avanzado)',
           'MATLAB (avanzado)',

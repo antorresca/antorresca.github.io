@@ -1,0 +1,93 @@
+---
+/**
+ * Competencias en filas + panel de idiomas e intereses.
+ * Las anotaciones del CV entre paréntesis al final de cada competencia se
+ * convierten en código visual:
+ *   (projet / project / proyecto)        → etiqueta llena   = usado en proyecto
+ *   (cours / course / curso …)           → etiqueta punteada = visto en curso
+ *   (avancé / intermédiaire / …)         → nivel en pequeño
+ */
+import { cv } from '../data/cv';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  /** true: solo los grupos marcados con `home` en cv.ts. */
+  homeOnly?: boolean;
+}
+const { lang, homeOnly = false } = Astro.props;
+const t = useTranslations(lang);
+const c = cv[lang];
+const groups = homeOnly ? c.skills.filter((g) => g.home) : c.skills;
+
+type Skill = { name: string; kind?: 'project' | 'course'; extra?: string };
+const PROJECT = /^(\d+\s+)?(projets?|projects?|proyectos?)$/i;
+const COURSE = /^(cours|course|curso)\b/i;
+const LEVEL = /^(avancé|intermédiaire|advanced|intermediate|avanzado|intermedio)$/i;
+
+function parse(raw: string): Skill {
+  const m = raw.match(/^(.*?)\s*\(([^()]*)\)\s*$/);
+  if (!m) return { name: raw };
+  const [, name, inner] = m;
+  const note = inner.trim();
+  if (PROJECT.test(note)) return { name, kind: 'project', extra: /\d/.test(note) ? note : undefined };
+  if (COURSE.test(note)) {
+    const rest = note.replace(COURSE, '').replace(/^\s*(d[’']|de\s+)/i, '').trim();
+    return { name, kind: 'course', extra: rest || undefined };
+  }
+  if (LEVEL.test(note)) return { name, extra: note };
+  return { name: raw };
+}
+---
+
+<div class="skills-legend" aria-hidden="true">
+  <span class="skill skill--project">{t('skills.legendProject')}</span>
+  <span class="skill skill--course">{t('skills.legendCourse')}</span>
+</div>
+
+<div class="skills-layout">
+  <dl class="skill-rows">
+    {
+      groups.map((g) => (
+        <div class="skill-row">
+          <dt>{g.domain}</dt>
+          <dd>
+            <ul class="tags skill-tags" role="list">
+              {g.skills.map((raw) => {
+                const s = parse(raw);
+                const label = s.kind === 'project' ? t('skills.legendProject') : s.kind === 'course' ? t('skills.legendCourse') : '';
+                return (
+                  <li class:list={['skill', s.kind && `skill--${s.kind}`]}>
+                    {s.name}
+                    {s.extra && <span class="skill__extra">{s.extra}</span>}
+                    {label && <span class="visually-hidden"> ({label})</span>}
+                  </li>
+                );
+              })}
+            </ul>
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <aside class="skills-side">
+    <section class="side-card" aria-labelledby={`langs-title-${homeOnly ? 'h' : 'p'}`}>
+      <h3 id={`langs-title-${homeOnly ? 'h' : 'p'}`}>{t('skills.languages')}</h3>
+      <ul class="langs" role="list">
+        {
+          c.languages.map((l) => (
+            <li>
+              <span class="langs__name">{l.name}</span>
+              <span class="langs__level mono">{l.level}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+    <section class="side-card side-card--quiet" aria-labelledby={`interests-title-${homeOnly ? 'h' : 'p'}`}>
+      <h3 id={`interests-title-${homeOnly ? 'h' : 'p'}`}>{t('skills.interests')}</h3>
+      <p>{c.interests}</p>
+    </section>
+  </aside>
+</div>

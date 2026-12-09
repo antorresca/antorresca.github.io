@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import SkillsBlock from './SkillsBlock.astro';
+import { allLangs, homePath, skillsPath, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const alternates = Object.fromEntries(allLangs.map((l) => [l, skillsPath(l)])) as Record<Lang, string>;
+---
+
+<Base lang={lang} title={t('skills.metaTitle')} description={t('skills.metaDesc')} alternates={alternates}>
+  <section class="section projects-page" aria-labelledby="skills-page-title">
+    <div class="container">
+      <p>
+        <a class="back-link" href={homePath(lang)}><span aria-hidden="true">← </span>{t('nav.home')}</a>
+      </p>
+      <h1 id="skills-page-title" class="section__title">{t('skills.pageTitle')}</h1>
+      <p class="section__intro muted">{t('skills.pageIntro')}</p>
+      <SkillsBlock lang={lang} />
+    </div>
+  </section>
+</Base>
