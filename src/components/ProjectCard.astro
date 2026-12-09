@@ -44,6 +44,13 @@ const hasPage = !d.academic;
     {d.context && <p class="pcard__context">{d.context}</p>}
     {d.problem && <p class="pcard__summary">{d.problem}</p>}
     {
+      d.role && (
+        <p class="pcard__role">
+          <span class="pcard__role-label">{t('project.role')}{colon(lang)}</span> {d.role}
+        </p>
+      )
+    }
+    {
       d.tools.length > 0 && (
         <ul class="tags pcard__tags" role="list">
           {d.tools.map((tool) => (
@@ -59,6 +66,7 @@ const hasPage = !d.academic;
         </p>
       )
     }
+    {d.note && <p class="pcard__note">{d.note}</p>}
     {
       (featured || d.links.length > 0) && (
         <footer class="pcard__footer">

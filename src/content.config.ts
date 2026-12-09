@@ -33,6 +33,12 @@ const projects = defineCollection({
     featured: z.boolean().default(false),
     /** Proyecto académico: tarjeta compacta sin imagen y sin página propia. */
     academic: z.boolean().default(false),
+    /** Grupo en la portada (mismo orden que el CV). */
+    category: z.enum(['research', 'industry', 'automation', 'design', 'software']).default('research'),
+    /** Mi papel en el proyecto (se muestra en la tarjeta). */
+    role: z.string().optional(),
+    /** Precisión o límite (p. ej. « étude virtuelle »), en pequeño en la tarjeta. */
+    note: z.string().optional(),
     /** Orden de aparición (menor = antes). */
     order: z.number().default(100),
     problem: z.string().optional(),

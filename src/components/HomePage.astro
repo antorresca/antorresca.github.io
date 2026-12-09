@@ -16,8 +16,11 @@ const ids = sectionIds[lang];
 
 const projects = await getProjects(lang);
 const featured = projects.filter((p) => p.data.featured);
-const others = projects.filter((p) => !p.data.featured && !p.data.academic);
-const academic = projects.filter((p) => p.data.academic);
+/** Proyectos no destacados de una categoría (mismo orden que el CV). */
+const byCategory = (c: string) => projects.filter((p) => !p.data.featured && p.data.category === c);
+const openGroups = (['industry', 'research', 'automation'] as const).map((c) => ({ c, items: byCategory(c) }));
+const foldedGroups = (['design', 'software'] as const).map((c) => ({ c, items: byCategory(c) }));
+const foldedCount = foldedGroups.reduce((n, g) => n + g.items.length, 0);
 // Miniaturas de la portada: proyectos con título corto e imagen.
 const spotlight = projects
   .filter((p) => p.data.shortTitle && (p.data.cover || p.data.media?.type === 'image'))
@@ -181,6 +184,18 @@ const publications = await getPublications(lang);
                 <p class="degree__school">{e.school}</p>
               </div>
               <p class="degree__title">{e.degree}</p>
+              {
+                e.courses &&
+                  (e.courses.length < 100 ? (
+                    <p class="degree__courses">{e.courses}</p>
+                  ) : (
+                    <details class="degree__more">
+                      <summary>{t('edu.courses')}</summary>
+                      <p class="degree__courses">{e.courses}</p>
+                    </details>
+                  ))
+              }
+              {e.note && <p class="degree__note">{e.note}</p>}
               <p class="degree__place muted">{e.place}</p>
             </li>
           ))
@@ -272,28 +287,39 @@ const publications = await getPublications(lang);
       </div>
 
       {
-        others.length > 0 && (
-          <>
-            <h3 class="subsection-title">{t('projects.other')}</h3>
-            <div class="project-list project-list--grid">
-              {others.map((p) => (
-                <ProjectCard entry={p} lang={lang} />
-              ))}
-            </div>
-          </>
+        openGroups.map(
+          ({ c, items }) =>
+            items.length > 0 && (
+              <>
+                <h3 class="subsection-title">{t(`projects.cat.${c}`)}</h3>
+                <div class="project-list project-list--grid">
+                  {items.map((p) => (
+                    <ProjectCard entry={p} lang={lang} />
+                  ))}
+                </div>
+              </>
+            ),
         )
       }
 
       {
-        academic.length > 0 && (
-          <>
-            <h3 class="subsection-title">{t('projects.academic')}</h3>
-            <div class="project-list project-list--grid">
-              {academic.map((p) => (
-                <ProjectCard entry={p} lang={lang} />
-              ))}
-            </div>
-          </>
+        foldedCount > 0 && (
+          <details class="more-projects">
+            <summary>{t('projects.moreAcademic').replace('{n}', String(foldedCount))}</summary>
+            {foldedGroups.map(
+              ({ c, items }) =>
+                items.length > 0 && (
+                  <>
+                    <h3 class="subsection-title">{t(`projects.cat.${c}`)}</h3>
+                    <div class="project-list project-list--grid">
+                      {items.map((p) => (
+                        <ProjectCard entry={p} lang={lang} />
+                      ))}
+                    </div>
+                  </>
+                ),
+            )}
+          </details>
         )
       }
     </div>

@@ -1837,3 +1837,50 @@ main:focus {
     font-size: 0.875rem;
   }
 }
+
+/* ---------- Rol y notas en tarjetas de proyecto ---------- */
+.pcard__role {
+  font-size: 0.9375rem;
+}
+.pcard__role-label {
+  font-weight: 700;
+}
+.pcard__note {
+  font-size: 0.8125rem;
+  font-style: italic;
+  color: var(--muted);
+}
+
+/* ---------- Más proyectos académicos (plegable) ---------- */
+.more-projects {
+  margin-top: var(--space-8);
+  border-top: 1px solid var(--border);
+  padding-top: var(--space-4);
+}
+.more-projects > summary {
+  cursor: pointer;
+  width: fit-content;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* ---------- Cursos en las tarjetas de formación ---------- */
+.degree__courses,
+.degree__note {
+  margin: var(--space-2) 0 0 !important;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.degree__note {
+  font-style: italic;
+}
+.degree__more {
+  margin-top: var(--space-2);
+}
+.degree__more > summary {
+  cursor: pointer;
+  width: fit-content;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent);
+}
