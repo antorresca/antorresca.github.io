@@ -9,8 +9,5 @@ problem: "Full team business project: market analysis, budget, plant layout, eco
 role: "Plant flow simulation in Plant Simulation to evaluate KPIs."
 tools:
   - "Plant Simulation"
-  - "Siemens NX"
-  - "Studio 5000"
-  - "Factory I/O"
-note: "Virtual study; the SCADA was not functional."
+note: "Virtual study."
 ---

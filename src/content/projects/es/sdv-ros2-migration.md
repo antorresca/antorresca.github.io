@@ -14,5 +14,4 @@ tools:
   - "Gazebo"
   - "SLAM"
   - "LiDAR"
-note: "Limitación: simulación restringida por el modelo de Gazebo existente (obsoleto) y por la capacidad de cómputo disponible."
 ---

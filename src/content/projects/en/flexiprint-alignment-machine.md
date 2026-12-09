@@ -13,5 +13,4 @@ tools:
   - "Raspberry Pi"
   - "Java"
   - "GitHub"
-  - "ANSYS"
 ---

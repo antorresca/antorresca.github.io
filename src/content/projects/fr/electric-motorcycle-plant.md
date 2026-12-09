@@ -9,8 +9,5 @@ problem: "Projet d’entreprise complet en équipe : analyse de marché, budget,
 role: "Simulation de flux de l’usine sous Plant Simulation pour l’évaluation des KPI."
 tools:
   - "Plant Simulation"
-  - "Siemens NX"
-  - "Studio 5000"
-  - "Factory I/O"
-note: "Étude virtuelle, SCADA non fonctionnel."
+note: "Étude virtuelle."
 ---
