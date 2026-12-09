@@ -117,8 +117,7 @@ export const ui = {
     'skills.all': 'Voir toutes les compétences',
     'skills.pageTitle': 'Compétences',
     'skills.pageIntro': 'Compétences techniques et transversales, regroupées comme dans mon CV.',
-    'skills.legendProject': 'Utilisé en projet',
-    'skills.legendCourse': 'Vu en cours',
+    'skills.notions': 'Notions :',
     'skills.metaTitle': 'Compétences — Andres Torres-Cajamarca',
     'skills.metaDesc': 'Compétences d’Andres Torres-Cajamarca : automatisme industriel, contrôle-commande, robotique (ROS 2), CAO, vision et IA, électronique et programmation.',
     'contact.text':
@@ -214,8 +213,7 @@ export const ui = {
     'skills.all': 'See all skills',
     'skills.pageTitle': 'Skills',
     'skills.pageIntro': 'Technical and transferable skills, grouped as in my CV.',
-    'skills.legendProject': 'Used in a project',
-    'skills.legendCourse': 'Studied in a course',
+    'skills.notions': 'Familiar with:',
     'skills.metaTitle': 'Skills — Andres Torres-Cajamarca',
     'skills.metaDesc': 'Andres Torres-Cajamarca’s skills: industrial automation, control engineering, robotics (ROS 2), CAD, vision and AI, electronics and programming.',
     'contact.text':
@@ -311,8 +309,7 @@ export const ui = {
     'skills.all': 'Ver todas las competencias',
     'skills.pageTitle': 'Competencias',
     'skills.pageIntro': 'Competencias técnicas y transversales, agrupadas como en mi CV.',
-    'skills.legendProject': 'Usado en un proyecto',
-    'skills.legendCourse': 'Visto en un curso',
+    'skills.notions': 'Nociones:',
     'skills.metaTitle': 'Competencias — Andres Torres-Cajamarca',
     'skills.metaDesc': 'Competencias de Andres Torres-Cajamarca: automatización industrial, control, robótica (ROS 2), CAD, visión e IA, electrónica y programación.',
     'contact.text':

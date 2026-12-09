@@ -1,11 +1,9 @@
 ---
 /**
  * Competencias en filas + panel de idiomas e intereses.
- * Las anotaciones del CV entre paréntesis al final de cada competencia se
- * convierten en código visual:
- *   (projet / project / proyecto)        → etiqueta llena   = usado en proyecto
- *   (cours / course / curso …)           → etiqueta punteada = visto en curso
- *   (avancé / intermédiaire / …)         → nivel en pequeño
+ * Un nivel entre paréntesis al final (avancé, intermédiaire…) se muestra en pequeño.
+ * Las herramientas vistas solo en cursos van en `notions` y salen en una última
+ * línea « Notions : ».
  */
 import { cv } from '../data/cv';
 import { useTranslations, type Lang } from '../i18n/ui';
@@ -19,31 +17,14 @@ const { lang, homeOnly = false } = Astro.props;
 const t = useTranslations(lang);
 const c = cv[lang];
 const groups = homeOnly ? c.skills.filter((g) => g.home) : c.skills;
+const id = homeOnly ? 'h' : 'p';
 
-type Skill = { name: string; kind?: 'project' | 'course'; extra?: string };
-const PROJECT = /^(\d+\s+)?(projets?|projects?|proyectos?)$/i;
-const COURSE = /^(cours|course|curso)\b/i;
-const LEVEL = /^(avancé|intermédiaire|advanced|intermediate|avanzado|intermedio)$/i;
-
-function parse(raw: string): Skill {
-  const m = raw.match(/^(.*?)\s*\(([^()]*)\)\s*$/);
-  if (!m) return { name: raw };
-  const [, name, inner] = m;
-  const note = inner.trim();
-  if (PROJECT.test(note)) return { name, kind: 'project', extra: /\d/.test(note) ? note : undefined };
-  if (COURSE.test(note)) {
-    const rest = note.replace(COURSE, '').replace(/^\s*(d[’']|de\s+)/i, '').trim();
-    return { name, kind: 'course', extra: rest || undefined };
-  }
-  if (LEVEL.test(note)) return { name, extra: note };
-  return { name: raw };
+const LEVEL = /^(.*?)\s*\((avancé|intermédiaire|advanced|intermediate|avanzado|intermedio)\)\s*$/i;
+function parse(raw: string) {
+  const m = raw.match(LEVEL);
+  return m ? { name: m[1], level: m[2] } : { name: raw, level: undefined };
 }
 ---
-
-<div class="skills-legend" aria-hidden="true">
-  <span class="skill skill--project">{t('skills.legendProject')}</span>
-  <span class="skill skill--course">{t('skills.legendCourse')}</span>
-</div>
 
 <div class="skills-layout">
   <dl class="skill-rows">
@@ -55,16 +36,19 @@ function parse(raw: string): Skill {
             <ul class="tags skill-tags" role="list">
               {g.skills.map((raw) => {
                 const s = parse(raw);
-                const label = s.kind === 'project' ? t('skills.legendProject') : s.kind === 'course' ? t('skills.legendCourse') : '';
                 return (
-                  <li class:list={['skill', s.kind && `skill--${s.kind}`]}>
+                  <li>
                     {s.name}
-                    {s.extra && <span class="skill__extra">{s.extra}</span>}
-                    {label && <span class="visually-hidden"> ({label})</span>}
+                    {s.level && <span class="skill__extra">{s.level}</span>}
                   </li>
                 );
               })}
             </ul>
+            {g.notions && g.notions.length > 0 && (
+              <p class="skill-row__notions">
+                <span class="skill-row__notions-label">{t('skills.notions')}</span> {g.notions.join(', ')}
+              </p>
+            )}
           </dd>
         </div>
       ))
@@ -72,8 +56,8 @@ function parse(raw: string): Skill {
   </dl>
 
   <aside class="skills-side">
-    <section class="side-card" aria-labelledby={`langs-title-${homeOnly ? 'h' : 'p'}`}>
-      <h3 id={`langs-title-${homeOnly ? 'h' : 'p'}`}>{t('skills.languages')}</h3>
+    <section class="side-card" aria-labelledby={`langs-title-${id}`}>
+      <h3 id={`langs-title-${id}`}>{t('skills.languages')}</h3>
       <ul class="langs" role="list">
         {
           c.languages.map((l) => (
@@ -85,8 +69,8 @@ function parse(raw: string): Skill {
         }
       </ul>
     </section>
-    <section class="side-card side-card--quiet" aria-labelledby={`interests-title-${homeOnly ? 'h' : 'p'}`}>
-      <h3 id={`interests-title-${homeOnly ? 'h' : 'p'}`}>{t('skills.interests')}</h3>
+    <section class="side-card side-card--quiet" aria-labelledby={`interests-title-${id}`}>
+      <h3 id={`interests-title-${id}`}>{t('skills.interests')}</h3>
       <p>{c.interests}</p>
     </section>
   </aside>

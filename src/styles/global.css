@@ -1894,33 +1894,11 @@ main:focus {
   font-size: clamp(1.75rem, 2.5vw + 1rem, 2.5rem);
 }
 
-/* ---------- Competencias: código visual proyecto / curso ---------- */
-.skills-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-top: var(--space-4);
-  font-size: 0.8125rem;
-}
-.skill-tags li,
-.skills-legend .skill {
+/* ---------- Competencias: etiquetas, nivel y línea « Notions » ---------- */
+.skill-tags li {
   display: inline-flex;
   align-items: baseline;
   gap: 0.35rem;
-  padding: 0.15rem 0.65rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--bg-alt);
-  font-size: 0.875rem;
-}
-.skill--project {
-  background: var(--accent-soft) !important;
-  border-color: color-mix(in srgb, var(--accent) 45%, transparent) !important;
-}
-.skill--course {
-  background: transparent !important;
-  border-style: dashed !important;
-  color: var(--muted);
 }
 .skill__extra {
   font-size: 0.75rem;
@@ -1928,4 +1906,13 @@ main:focus {
 }
 .skill__extra::before {
   content: '· ';
+}
+.skill-row__notions {
+  margin: var(--space-2) 0 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.skill-row__notions-label {
+  font-weight: 700;
+  color: var(--fg);
 }
