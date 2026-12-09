@@ -1,19 +1,19 @@
 ---
 title: "18-DoF hexapod robot: simulation and hardware in sync with ROS 2"
 shortTitle: "18-DoF hexapod — simulation ↔ robot"
-period: "2025"
-context: XII Congreso Internacional de Ingeniería Mecánica, Mecatrónica y Automatización (CIMM) — paper under review
+period: "2024 – 2025"
+context: "LabSIR, UNAL — CIMM 2025 (Montería, Colombia), paper under review"
 featured: true
 order: 2
 problem: Safely validating the locomotion of an 18-degree-of-freedom hexapod while keeping the simulation and the real robot consistent with each other.
-approach: Kinematic and dynamic modelling in MATLAB/Simscape, a digital twin in CoppeliaSim and a modular ROS 2 architecture that drives the simulation and the robot at the same time (Raspberry Pi 4B, Dynamixel XC430 servomotors).
+approach: "An open-source chassis adapted to Dynamixel XC430 servomotors, kinematic and dynamic modelling in MATLAB/Simscape, a digital twin in CoppeliaSim and a modular ROS 2 architecture that drives the simulation and the robot at the same time (Raspberry Pi 4B)."
+role: "Simulation and ROS architecture — kinematic and dynamic modelling in MATLAB/Simscape, CoppeliaSim digital twin and distributed ROS 2 control on a Raspberry Pi 4B."
 tools:
   - ROS 2
   - MATLAB / Simscape
   - CoppeliaSim
   - Raspberry Pi 4B
   - Dynamixel XC430
-  - Mechanical design
 result: Stable, coordinated locomotion (forward, backward, turning, standby), with an average delay of about 1 ms between the simulation and the physical robot.
 cover:
   src: /projects/hexapod-18-dof/robot-800.webp
@@ -46,14 +46,14 @@ links:
 
 ## My role
 
-Mechanical design, simulation in CoppeliaSim and implementation of gait control in ROS 2.
+Simulation and ROS architecture — kinematic and dynamic modelling in MATLAB/Simscape, CoppeliaSim digital twin and distributed ROS 2 control on a Raspberry Pi 4B.
 
 ## System architecture
 
 - **Modelling** — kinematic and dynamic models of the robot in MATLAB/Simscape.
 - **Digital twin** — a model of the hexapod in CoppeliaSim, connected to the ROS 2 nodes over the network and running in sync with the prototype.
 - **Control** — a modular ROS 2 architecture of distributed nodes (user interface, kinematics, transformation, motor driver, simulation interface) communicating through topics, services and actions.
-- **Hardware** — a Raspberry Pi 4B and Dynamixel XC430 servomotors.
+- **Hardware** — an open-source chassis adapted to Dynamixel XC430 servomotors, controlled by a Raspberry Pi 4B.
 
 ## Results
 

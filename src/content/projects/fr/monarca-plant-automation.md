@@ -1,0 +1,11 @@
+---
+title: "Étude d’automatisation d’une usine de plasturgie"
+period: "2024"
+context: "Plásticos Monarca (industriel), Colombie — cours « Ingeniería de Manufactura »"
+category: industry
+academic: true
+order: 11
+problem: "Analyse des problèmes de production de l’usine et conception d’une solution d’automatisation visant l’amélioration des indicateurs de performance (KPI)."
+tools: []
+note: "Mission de conseil : propositions d’amélioration remises à l’entreprise, sans mise en œuvre."
+---

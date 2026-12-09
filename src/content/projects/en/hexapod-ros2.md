@@ -2,10 +2,11 @@
 title: Autonomous Hexapod for Object Collection and Sorting
 shortTitle: "Autonomous hexapod — collect & sort"
 period: "2025"
-context: Latin American Congress on Automation and Robotics (LACAR) — published by Springer
+context: "LabSIR, UNAL — LACAR 2025 (Cusco, Peru), published by Springer"
 featured: true
 order: 1
-problem: Autonomously collecting and sorting waste-like objects in a controlled environment with an 18-degree-of-freedom hexapod robot.
+problem: "Upgrading hexapod v1 — a protective shell, a 3D-printed TPU–PLA soft gripper and an overhead camera — to collect and sort cans by colour in a controlled environment."
+role: "Simulation and ROS 2 Humble software architecture — overhead-camera vision (Python), PRM trajectory planning, decision-based locomotion."
 approach: Overhead-camera vision to locate the robot and objects in real time, PRM trajectory planning in Python integrated into ROS 2 Humble, locomotion driven by a decision algorithm and walking routines, and a 3D-printed soft gripper.
 tools:
   - ROS 2 Humble
@@ -15,7 +16,7 @@ tools:
   - CoppeliaSim
   - Soft robotics
   - Additive manufacturing
-result: Validated in simulation and on the real robot — the hexapod consistently reached the drop-off zones and sorted cylindrical objects by colour, with a stable grasp thanks to the soft gripper. Published by Springer (first author).
+result: Validated in simulation and on the real robot — the hexapod consistently reached the drop-off zones and sorted cans by colour, with a stable grasp thanks to the soft gripper. Published by Springer (first author).
 cover:
   src: https://github.com/user-attachments/assets/54f73173-ddf9-4020-8434-8e5a4d574110
   alt: Front view of the hexapod robot with its soft gripper
@@ -59,11 +60,11 @@ links:
     href: https://github.com/labsir-un/Hexapodo_v2_0
 ---
 
-This project builds on the [18-DoF hexapod robot](/en/projects/hexapod-18-dof/) and upgrades it — vision, trajectory planning and a soft gripper turn it into an autonomous collection robot.
+This project is version 2 of the [18-DoF hexapod robot](/en/projects/hexapod-18-dof/): a protective shell, a 3D-printed soft gripper and an overhead camera turn it into an autonomous collecting and sorting robot.
 
 ## My role
 
-Developed the ROS 2 software architecture and integrated the object detection algorithms and autonomous navigation routines.
+Simulation and ROS 2 Humble software architecture — overhead-camera vision (Python), PRM trajectory planning, decision-based locomotion.
 
 ## System architecture
 
@@ -76,7 +77,7 @@ Developed the ROS 2 software architecture and integrated the object detection al
 
 The system was validated in simulation (CoppeliaSim) and then in real experiments. The vision system detects the robot's pose and the objects in real time, the PRM planner generates the trajectory, and the decision-making algorithm executes it in small successive steps — turning towards the target, then moving forward — which progressively corrects the robot's orientation and position.
 
-In the trials, the hexapod consistently reached the drop-off zones and sorted the cylindrical objects by colour, while the soft gripper ensured a stable grasp and release.
+In the trials, the hexapod consistently reached the drop-off zones and sorted the cans by colour, while the soft gripper ensured a stable grasp and release.
 
 ## Limitations and next steps
 

@@ -1,12 +1,13 @@
 ---
-title: TERRA BOX — organic waste management device
+title: "TERRA BOX — organic waste management device"
 period: "2023"
-context: Encuentro Ingenia Futuro, Bogotá
-order: 5
+context: "Course “Taller de Proyectos Interdisciplinarios”"
+category: design
 academic: true
-problem: Finding a low-cost way to manage organic waste in shared flats in Bogotá while producing energy.
-approach: Led the mechatronic design of a household device for processing organic waste.
+order: 41
+problem: "Start-up proposal for a low-cost device that processes compostable waste from homes in Bogotá while producing energy."
 tools:
-  - Mechatronic design
-result: Device concept presented at Encuentro Ingenia Futuro for managing organic waste in shared housing (design study, no physical prototype).
+  - "Inventor"
+result: "Ranked among the best projects at Encuentro Ingenia Futuro 2023-2."
+note: "Designed in Inventor, no physical prototype."
 ---

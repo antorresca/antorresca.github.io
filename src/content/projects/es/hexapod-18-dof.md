@@ -1,19 +1,19 @@
 ---
 title: "Robot hexápodo de 18 GDL: simulación y hardware sincronizados con ROS 2"
 shortTitle: "Hexápodo 18 GDL — simulación ↔ robot"
-period: "2025"
-context: XII Congreso Internacional de Ingeniería Mecánica, Mecatrónica y Automatización (CIMM) — artículo en revisión
+period: "2024 – 2025"
+context: "LabSIR, UNAL — CIMM 2025 (Montería, Colombia), artículo en revisión"
 featured: true
 order: 2
 problem: Validar sin riesgos la locomoción de un hexápodo de 18 grados de libertad, asegurando que la simulación y el robot real se comporten igual.
-approach: Modelos cinemático y dinámico en MATLAB/Simscape, un gemelo digital en CoppeliaSim y una arquitectura ROS 2 modular que maneja a la vez la simulación y el robot (Raspberry Pi 4B, servomotores Dynamixel XC430).
+approach: "Chasis open source adaptado a servomotores Dynamixel XC430, modelos cinemático y dinámico en MATLAB/Simscape, un gemelo digital en CoppeliaSim y una arquitectura ROS 2 modular que maneja a la vez la simulación y el robot (Raspberry Pi 4B)."
+role: "Simulación y arquitectura ROS — modelado cinemático y dinámico en MATLAB/Simscape, gemelo digital en CoppeliaSim y control ROS 2 distribuido en una Raspberry Pi 4B."
 tools:
   - ROS 2
   - MATLAB / Simscape
   - CoppeliaSim
   - Raspberry Pi 4B
   - Dynamixel XC430
-  - Diseño mecánico
 result: Locomoción estable y coordinada (avance, retroceso, giros y espera), con un retardo medio de cerca de 1 ms entre la simulación y el robot físico.
 cover:
   src: /projects/hexapod-18-dof/robot-800.webp
@@ -46,14 +46,14 @@ links:
 
 ## Mi rol
 
-Diseño mecánico, simulación en CoppeliaSim e implementación del control de marcha en ROS 2.
+Simulación y arquitectura ROS — modelado cinemático y dinámico en MATLAB/Simscape, gemelo digital en CoppeliaSim y control ROS 2 distribuido en una Raspberry Pi 4B.
 
 ## Arquitectura del sistema
 
 - **Modelado** — modelos cinemático y dinámico del robot en MATLAB/Simscape.
 - **Gemelo digital** — un modelo del hexápodo en CoppeliaSim, conectado a los nodos ROS 2 por red y funcionando en sincronía con el prototipo.
 - **Control** — arquitectura ROS 2 modular de nodos distribuidos (interfaz de usuario, cinemática, transformación, manejo de motores, interfaz de simulación) que se comunican por tópicos, servicios y acciones.
-- **Hardware** — una Raspberry Pi 4B y servomotores Dynamixel XC430.
+- **Hardware** — chasis open source adaptado a servomotores Dynamixel XC430, controlado por una Raspberry Pi 4B.
 
 ## Resultados
 

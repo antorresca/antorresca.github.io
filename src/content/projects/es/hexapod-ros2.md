@@ -2,10 +2,11 @@
 title: Hexápodo autónomo para recoger y clasificar objetos
 shortTitle: "Hexápodo autónomo — recoger y clasificar"
 period: "2025"
-context: Latin American Congress on Automation and Robotics (LACAR) — publicado por Springer
+context: "LabSIR, UNAL — LACAR 2025 (Cusco, Perú), publicado por Springer"
 featured: true
 order: 1
-problem: Recoger y clasificar de forma autónoma objetos similares a residuos, en un entorno controlado, con un robot hexápodo de 18 grados de libertad.
+problem: "Mejorar el hexápodo v1 — carcasa de protección, pinza blanda TPU–PLA impresa en 3D y cámara cenital — para recoger y clasificar latas por color en un entorno controlado."
+role: "Simulación y arquitectura de software en ROS 2 Humble — visión con cámara cenital (Python), planificación de trayectorias PRM, locomoción con algoritmo de decisión."
 approach: Visión con una cámara cenital para ubicar al robot y los objetos en tiempo real, planificación de trayectorias PRM en Python integrada en ROS 2 Humble, locomoción guiada por un algoritmo de decisión y rutinas de marcha, y una pinza blanda impresa en 3D.
 tools:
   - ROS 2 Humble
@@ -15,7 +16,7 @@ tools:
   - CoppeliaSim
   - Robótica blanda
   - Manufactura aditiva
-result: Validado en simulación y en el robot real — el hexápodo llegó una y otra vez a las zonas de depósito y clasificó los cilindros por color, con un agarre estable gracias a la pinza blanda. Publicado por Springer (primer autor).
+result: Validado en simulación y en el robot real — el hexápodo llegó una y otra vez a las zonas de depósito y clasificó las latas por color, con un agarre estable gracias a la pinza blanda. Publicado por Springer (primer autor).
 cover:
   src: https://github.com/user-attachments/assets/54f73173-ddf9-4020-8434-8e5a4d574110
   alt: Vista frontal del robot hexápodo con su pinza blanda
@@ -59,11 +60,11 @@ links:
     href: https://github.com/labsir-un/Hexapodo_v2_0
 ---
 
-Este proyecto parte del [robot hexápodo de 18 GDL](/es/proyectos/hexapod-18-dof/) y lo mejora: la visión, la planificación de trayectorias y una pinza blanda lo convierten en un robot autónomo de recolección.
+Este proyecto es la versión 2 del [robot hexápodo de 18 GDL](/es/proyectos/hexapod-18-dof/): una carcasa de protección, una pinza blanda impresa en 3D y una cámara cenital lo convierten en un robot autónomo de recolección y clasificación.
 
 ## Mi rol
 
-Desarrollo de la arquitectura de software en ROS 2 e integración de los algoritmos de detección de objetos y de las rutinas de navegación autónoma.
+Simulación y arquitectura de software en ROS 2 Humble — visión con cámara cenital (Python), planificación de trayectorias PRM, locomoción con algoritmo de decisión.
 
 ## Arquitectura del sistema
 
@@ -76,7 +77,7 @@ Desarrollo de la arquitectura de software en ROS 2 e integración de los algorit
 
 El sistema se probó primero en simulación (CoppeliaSim) y luego en experimentos reales. La visión detecta en tiempo real la pose del robot y los objetos, el planificador PRM genera la trayectoria y el algoritmo de decisión la ejecuta en pequeños pasos sucesivos — girar hacia el objetivo y luego avanzar —, lo que corrige poco a poco la orientación y la posición del robot.
 
-En las pruebas, el hexápodo llegó una y otra vez a las zonas de depósito y clasificó los cilindros por color, mientras la pinza blanda aseguraba un agarre y una liberación estables.
+En las pruebas, el hexápodo llegó una y otra vez a las zonas de depósito y clasificó las latas por color, mientras la pinza blanda aseguraba un agarre y una liberación estables.
 
 ## Limitaciones y siguientes pasos
 

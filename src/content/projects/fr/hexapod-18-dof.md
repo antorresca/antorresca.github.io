@@ -1,19 +1,19 @@
 ---
 title: "Robot hexapode à 18 DDL : simulation et matériel synchronisés sous ROS 2"
 shortTitle: "Hexapode 18 DDL — simulation ↔ robot"
-period: "2025"
-context: XII Congreso Internacional de Ingeniería Mecánica, Mecatrónica y Automatización (CIMM) — article en relecture
+period: "2024 – 2025"
+context: "LabSIR, UNAL — CIMM 2025 (Montería, Colombie), article en relecture"
 featured: true
 order: 2
 problem: Valider en toute sécurité la locomotion d'un hexapode à 18 degrés de liberté, en garantissant un comportement cohérent entre la simulation et le robot réel.
-approach: Modélisation cinématique et dynamique sous MATLAB/Simscape, jumeau numérique dans CoppeliaSim et architecture ROS 2 modulaire qui pilote en même temps la simulation et le robot (Raspberry Pi 4B, servomoteurs Dynamixel XC430).
+approach: "Châssis open source adapté aux servomoteurs Dynamixel XC430, modélisation cinématique et dynamique sous MATLAB/Simscape, jumeau numérique dans CoppeliaSim et architecture ROS 2 modulaire qui pilote en même temps la simulation et le robot (Raspberry Pi 4B)."
+role: "Simulation et architecture ROS — modélisation cinématique et dynamique sous MATLAB/Simscape, jumeau numérique CoppeliaSim et commande ROS 2 distribuée sur Raspberry Pi 4B."
 tools:
   - ROS 2
   - MATLAB / Simscape
   - CoppeliaSim
   - Raspberry Pi 4B
   - Dynamixel XC430
-  - Conception mécanique
 result: Locomotion stable et coordonnée (avance, recul, virages, attente), avec un retard moyen d'environ 1 ms entre la simulation et le robot physique.
 cover:
   src: /projects/hexapod-18-dof/robot-800.webp
@@ -46,14 +46,14 @@ links:
 
 ## Mon rôle
 
-Conception mécanique, simulation sous CoppeliaSim et implémentation du contrôle de démarche via ROS 2.
+Simulation et architecture ROS — modélisation cinématique et dynamique sous MATLAB/Simscape, jumeau numérique CoppeliaSim et commande ROS 2 distribuée sur Raspberry Pi 4B.
 
 ## Architecture du système
 
 - **Modélisation** — modèles cinématique et dynamique du robot sous MATLAB/Simscape.
 - **Jumeau numérique** — modèle de l'hexapode dans CoppeliaSim, relié aux nœuds ROS 2 par le réseau et exécuté en synchronisation avec le prototype.
 - **Commande** — architecture ROS 2 modulaire à nœuds distribués (interface utilisateur, cinématique, transformation, pilotage des moteurs, interface de simulation), communiquant par topics, services et actions.
-- **Matériel** — une Raspberry Pi 4B et des servomoteurs Dynamixel XC430.
+- **Matériel** — châssis open source adapté aux servomoteurs Dynamixel XC430, piloté par une Raspberry Pi 4B.
 
 ## Résultats
 

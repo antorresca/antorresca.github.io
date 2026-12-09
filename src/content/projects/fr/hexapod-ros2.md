@@ -2,10 +2,11 @@
 title: Hexapode autonome pour la collecte et le tri d'objets
 shortTitle: "Hexapode autonome — collecte et tri"
 period: "2025"
-context: Latin American Congress on Automation and Robotics (LACAR) — publié chez Springer
+context: "LabSIR, UNAL — LACAR 2025 (Cusco, Pérou), publié chez Springer"
 featured: true
 order: 1
-problem: Collecter et trier de façon autonome des objets assimilables à des déchets, dans un environnement contrôlé, avec un robot hexapode à 18 degrés de liberté.
+problem: "Améliorer l’hexapode v1 — carter de protection, pince souple TPU–PLA imprimée en 3D et caméra zénithale — pour collecter et trier des canettes par couleur dans un environnement contrôlé."
+role: "Simulation et architecture logicielle ROS 2 Humble — vision par caméra zénithale (Python), planification de trajectoire PRM, locomotion par algorithme de décision."
 approach: Vision par caméra zénithale pour localiser le robot et les objets en temps réel, planification de trajectoire PRM en Python intégrée à ROS 2 Humble, locomotion par algorithme de décision et routines de marche, et pince souple fabriquée en impression 3D.
 tools:
   - ROS 2 Humble
@@ -15,7 +16,7 @@ tools:
   - CoppeliaSim
   - Robotique souple
   - Fabrication additive
-result: Validé en simulation et sur le robot réel — l'hexapode atteint de façon répétée les zones de dépôt et trie des objets cylindriques par couleur, avec une prise stable grâce à la pince souple. Publié chez Springer (premier auteur).
+result: Validé en simulation et sur le robot réel — l'hexapode atteint de façon répétée les zones de dépôt et trie des canettes par couleur, avec une prise stable grâce à la pince souple. Publié chez Springer (premier auteur).
 cover:
   src: https://github.com/user-attachments/assets/54f73173-ddf9-4020-8434-8e5a4d574110
   alt: Vue de face du robot hexapode avec sa pince souple
@@ -59,11 +60,11 @@ links:
     href: https://github.com/labsir-un/Hexapodo_v2_0
 ---
 
-Ce projet reprend le [robot hexapode à 18 DDL](/projets/hexapod-18-dof/) et l'améliore : vision, planification de trajectoire et pince souple pour en faire un robot autonome de collecte.
+Ce projet est la version 2 du [robot hexapode à 18 DDL](/projets/hexapod-18-dof/) : un carter de protection, une pince souple imprimée en 3D et une caméra zénithale en font un robot autonome de collecte et de tri.
 
 ## Mon rôle
 
-Développement de l'architecture logicielle sous ROS 2, intégration des algorithmes de détection d'objets et des routines de navigation autonome.
+Simulation et architecture logicielle ROS 2 Humble — vision par caméra zénithale (Python), planification de trajectoire PRM, locomotion par algorithme de décision.
 
 ## Architecture du système
 
@@ -76,7 +77,7 @@ Développement de l'architecture logicielle sous ROS 2, intégration des algorit
 
 Le système a été validé en simulation (CoppeliaSim) puis lors d'expériences réelles. La vision détecte en temps réel la pose du robot et les objets, le planificateur PRM génère la trajectoire, et l'algorithme de décision l'exécute par petits pas successifs — rotation vers la cible, puis avancée — ce qui corrige progressivement l'orientation et la position du robot.
 
-Lors des essais, l'hexapode a atteint de façon répétée les zones de dépôt et trié les objets cylindriques par couleur ; la pince souple a assuré une prise et un relâchement stables.
+Lors des essais, l'hexapode a atteint de façon répétée les zones de dépôt et trié les canettes par couleur ; la pince souple a assuré une prise et un relâchement stables.
 
 ## Limites et pistes d'amélioration
 

@@ -1,12 +1,13 @@
 ---
-title: TERRA BOX — dispositif de gestion des déchets organiques
+title: "TERRA BOX — dispositif de gestion des déchets organiques"
 period: "2023"
-context: Encuentro Ingenia Futuro, Bogotá
-order: 5
+context: "Cours « Taller de Proyectos Interdisciplinarios »"
+category: design
 academic: true
-problem: Recherche d'une solution peu coûteuse pour gérer les déchets organiques des colocations à Bogotá tout en produisant de l'énergie.
-approach: Direction de la conception mécatronique d'un dispositif domestique de traitement des déchets organiques.
+order: 41
+problem: "Proposition de start-up pour un dispositif peu coûteux de traitement des déchets compostables des résidences de Bogotá, tout en produisant de l’énergie."
 tools:
-  - Conception mécatronique
-result: Concept de dispositif présenté à l'Encuentro Ingenia Futuro pour la gestion des déchets organiques en colocation (étude de conception, sans prototype physique).
+  - "Inventor"
+result: "Classé parmi les meilleurs projets de l’Encuentro Ingenia Futuro 2023-2."
+note: "Conception sous Inventor, sans prototype physique."
 ---

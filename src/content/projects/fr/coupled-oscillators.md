@@ -1,13 +1,15 @@
 ---
 title: Oscillateurs couplés de Kuramoto — application de simulation interactive
 period: "2025"
-context: Cours « Fondements des systèmes non linéaires » — Universidad Nacional de Colombia
+context: "Master, cours « Fundamentos de Sistemas No Lineales » — article en préparation"
 order: 4
 problem: Rendre visibles et intuitifs les phénomènes de synchronisation qui apparaissent dans un réseau d'oscillateurs couplés.
 approach: Une application MATLAB qui simule le modèle de Kuramoto (forme de base et forme généralisée, avec retards), évalue la stabilité à l'aide d'une fonction de Lyapunov et représente chaque oscillateur par un circuit électrique équivalent.
+role: "Conception de l’interface et intégration."
 tools:
   - MATLAB
   - App Designer
+  - Simulink
   - Modèle de Kuramoto
   - Fonctions de Lyapunov
 result: Simulations de la littérature reproduites avec un écart inférieur à 2 %, et suivi quantitatif de la convergence du paramètre d'ordre r(t).
@@ -19,7 +21,7 @@ media:
 
 ## L'application
 
-Développée avec MATLAB App Designer, elle permet de choisir le nombre d'oscillateurs, le facteur de couplage, les fréquences propres, les conditions initiales et les retards, puis d'observer en direct l'évolution du système et du paramètre d'ordre r(t), qui mesure le degré de synchronisation.
+Développée avec MATLAB App Designer et Simulink, elle permet de choisir le nombre d'oscillateurs, le facteur de couplage, les fréquences propres, les conditions initiales et les retards, puis d'observer en direct l'évolution du système et du paramètre d'ordre r(t), qui mesure le degré de synchronisation.
 
 ## Validation
 

@@ -1,13 +1,15 @@
 ---
 title: Kuramoto coupled oscillators — an interactive simulation app
 period: "2025"
-context: Course “Fundamentals of Nonlinear Systems” — Universidad Nacional de Colombia
+context: "Master’s, course “Fundamentos de Sistemas No Lineales” — paper in preparation"
 order: 4
 problem: Making the synchronisation phenomena that emerge in networks of coupled oscillators visible and intuitive.
 approach: A MATLAB application that simulates the Kuramoto model (basic and generalised forms, with time delays), assesses stability with a Lyapunov function and represents each oscillator as an equivalent electrical circuit.
+role: "Interface design and integration."
 tools:
   - MATLAB
   - App Designer
+  - Simulink
   - Kuramoto model
   - Lyapunov functions
 result: Simulations from the literature reproduced with less than 2% deviation, plus quantitative tracking of how the order parameter r(t) converges.
@@ -19,7 +21,7 @@ media:
 
 ## The app
 
-Built with MATLAB App Designer, it lets the user set the number of oscillators, the coupling factor, the natural frequencies, the initial conditions and the delays, then watch the system evolve live along with the order parameter r(t), which measures how synchronised the network is.
+Built with MATLAB App Designer and Simulink, it lets the user set the number of oscillators, the coupling factor, the natural frequencies, the initial conditions and the delays, then watch the system evolve live along with the order parameter r(t), which measures how synchronised the network is.
 
 ## Validation
 
