@@ -7,7 +7,7 @@ featured: true
 order: 2
 problem: Safely validating the locomotion of an 18-degree-of-freedom hexapod while keeping the simulation and the real robot consistent with each other.
 approach: "An open-source chassis adapted to Dynamixel XC430 servomotors, kinematic and dynamic modelling in MATLAB/Simscape, a digital twin in CoppeliaSim and a modular ROS 2 architecture that drives the simulation and the robot at the same time (Raspberry Pi 4B)."
-role: "Simulation and ROS architecture — kinematic and dynamic modelling in MATLAB/Simscape, CoppeliaSim digital twin and distributed ROS 2 control on a Raspberry Pi 4B."
+role: "Simulation and ROS architecture — CoppeliaSim digital twin and distributed ROS 2 control on a Raspberry Pi 4B."
 tools:
   - ROS 2
   - MATLAB / Simscape
@@ -46,7 +46,7 @@ links:
 
 ## My role
 
-Simulation and ROS architecture — kinematic and dynamic modelling in MATLAB/Simscape, CoppeliaSim digital twin and distributed ROS 2 control on a Raspberry Pi 4B.
+Simulation and ROS architecture — CoppeliaSim digital twin and distributed ROS 2 control on a Raspberry Pi 4B.
 
 ## System architecture
 

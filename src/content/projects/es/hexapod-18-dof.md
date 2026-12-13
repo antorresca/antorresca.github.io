@@ -7,7 +7,7 @@ featured: true
 order: 2
 problem: Validar sin riesgos la locomoción de un hexápodo de 18 grados de libertad, asegurando que la simulación y el robot real se comporten igual.
 approach: "Chasis open source adaptado a servomotores Dynamixel XC430, modelos cinemático y dinámico en MATLAB/Simscape, un gemelo digital en CoppeliaSim y una arquitectura ROS 2 modular que maneja a la vez la simulación y el robot (Raspberry Pi 4B)."
-role: "Simulación y arquitectura ROS — modelado cinemático y dinámico en MATLAB/Simscape, gemelo digital en CoppeliaSim y control ROS 2 distribuido en una Raspberry Pi 4B."
+role: "Simulación y arquitectura ROS — gemelo digital en CoppeliaSim y control ROS 2 distribuido en una Raspberry Pi 4B."
 tools:
   - ROS 2
   - MATLAB / Simscape
@@ -46,7 +46,7 @@ links:
 
 ## Mi rol
 
-Simulación y arquitectura ROS — modelado cinemático y dinámico en MATLAB/Simscape, gemelo digital en CoppeliaSim y control ROS 2 distribuido en una Raspberry Pi 4B.
+Simulación y arquitectura ROS — gemelo digital en CoppeliaSim y control ROS 2 distribuido en una Raspberry Pi 4B.
 
 ## Arquitectura del sistema
 
