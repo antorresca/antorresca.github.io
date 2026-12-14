@@ -107,9 +107,9 @@ export const cv: Record<Lang, CvContent> = {
         org: 'Experimental Factory Lab (LabFabEx UN), Universidad Nacional de Colombia, Bogotá',
         period: 'mai – déc. 2024 ; juil. – sept. 2025',
         context:
-          'Projets de robotique collaborative du laboratoire, dont le projet 58848 (robotique collaborative, laboratoires à distance et appui inter-sites) et le projet R&D PRIA-UN.',
+          'Projet 58848 du laboratoire (robotique collaborative, laboratoires à distance et appui inter-sites), dont fait partie le volet R&D PRIA-UN.',
         action:
-          'Conception de prototypes robotiques, rédaction de guides pour la recherche en laboratoire (salle « Sala CAM »), documentation technique, appui inter-sites aux laboratoires à distance et gestion de la plateforme web du projet PRIA-UN.',
+          'Conception de prototypes robotiques, rédaction de guides pour la recherche en laboratoire (salle « Sala CAM »), documentation technique, appui inter-sites aux laboratoires à distance et gestion de la plateforme web du volet PRIA-UN.',
         result:
           'Accélération des cycles de développement matériel et augmentation de la visibilité des projets auprès de la communauté universitaire.',
       },
@@ -337,9 +337,9 @@ export const cv: Record<Lang, CvContent> = {
         org: 'Experimental Factory Lab (LabFabEx UN), Universidad Nacional de Colombia, Bogotá',
         period: 'May – Dec 2024; Jul – Sep 2025',
         context:
-          'The lab’s collaborative robotics projects, including project 58848 (collaborative robotics, remote laboratories and inter-campus support) and the PRIA-UN R&D project.',
+          'The lab’s project 58848 (collaborative robotics, remote laboratories and inter-campus support), which includes the PRIA-UN R&D strand.',
         action:
-          'Designed robotic prototypes, wrote research guides for the lab (“Sala CAM” room), produced technical documentation, provided inter-campus support to remote labs and managed the PRIA-UN project website.',
+          'Designed robotic prototypes, wrote research guides for the lab (“Sala CAM” room), produced technical documentation, provided inter-campus support to remote labs and managed the web platform of the PRIA-UN strand.',
         result:
           'Faster hardware development cycles and greater visibility of the projects within the university community.',
       },
@@ -565,9 +565,9 @@ export const cv: Record<Lang, CvContent> = {
         org: 'Experimental Factory Lab (LabFabEx UN), Universidad Nacional de Colombia, Bogotá',
         period: 'may. – dic. 2024; jul. – sept. 2025',
         context:
-          'Proyectos de robótica colaborativa del laboratorio, entre ellos el proyecto 58848 (robótica colaborativa, laboratorios remotos y apoyo entre sedes) y el proyecto de I+D PRIA-UN.',
+          'Proyecto 58848 del laboratorio (robótica colaborativa, laboratorios remotos y apoyo entre sedes), del que forma parte el componente de I+D PRIA-UN.',
         action:
-          'Diseño de prototipos robóticos, redacción de guías para la investigación en el laboratorio (sala «Sala CAM»), documentación técnica, apoyo entre sedes a los laboratorios remotos y gestión del sitio web del proyecto PRIA-UN.',
+          'Diseño de prototipos robóticos, redacción de guías para la investigación en el laboratorio (sala «Sala CAM»), documentación técnica, apoyo entre sedes a los laboratorios remotos y gestión de la plataforma web del componente PRIA-UN.',
         result:
           'Ciclos de desarrollo de hardware más rápidos y mayor visibilidad de los proyectos en la comunidad universitaria.',
       },
