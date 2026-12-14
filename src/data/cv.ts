@@ -82,7 +82,7 @@ export const cv: Record<Lang, CvContent> = {
     subtitle: 'Élève-ingénieur à IMT Atlantique · Robotique & automatisation',
     seeking: 'Robotique et automatisation industrielle, en France.',
     profile:
-      'Élève-ingénieur en 2e année à IMT Atlantique (TAF ROBIN – Robotique et Interaction), ingénieur en mécatronique de l’Universidad Nacional de Colombia et en fin de Master en Automatisation Industrielle. Compétences en contrôle-commande, automatisme industriel, conception mécatronique, robotique (ROS 2) et intelligence artificielle. Expérience d’un projet mené pour un industriel, de la conception au montage en usine, et de coordination d’équipes (chapitre étudiant IEEE RAS). Premier auteur d’un article publié chez Springer. Membre du groupe de recherche UN-Robot.',
+      'Élève-ingénieur en 2e année à IMT Atlantique (TAF ROBIN – Robotique et Interaction), ingénieur en mécatronique de l’Universidad Nacional de Colombia et en fin de Master en Automatisation Industrielle. Compétences en contrôle-commande, automatisme industriel, conception mécatronique, robotique (ROS 2) et intelligence artificielle. Expérience d’un projet mené pour un industriel, de la conception au montage en usine, et de coordination d’équipes (chapitre étudiant IEEE RAS). Premier auteur d’un article publié chez Springer. Membre du groupe de recherche UN-Robot depuis 2024.',
     languagesLine: 'Français B1 · Anglais B2 · Espagnol natif',
     highlights: [
       { value: 'Springer 2026', label: 'Article publié — premier auteur' },
@@ -314,7 +314,7 @@ export const cv: Record<Lang, CvContent> = {
     subtitle: 'Engineering student at IMT Atlantique · Robotics & automation',
     seeking: 'Robotics and industrial automation, in France.',
     profile:
-      'Second-year engineering student at IMT Atlantique (TAF ROBIN – Robotics and Interaction), mechatronics engineer from Universidad Nacional de Colombia, finishing a Master’s in Industrial Automation. Skills in control engineering, industrial automation, mechatronic design, robotics (ROS 2) and artificial intelligence. Experience of a project for an industrial client, from design to installation in the factory, and of team coordination (IEEE RAS student chapter). First author of a paper published by Springer. Member of the UN-Robot research group.',
+      'Second-year engineering student at IMT Atlantique (TAF ROBIN – Robotics and Interaction), mechatronics engineer from Universidad Nacional de Colombia, finishing a Master’s in Industrial Automation. Skills in control engineering, industrial automation, mechatronic design, robotics (ROS 2) and artificial intelligence. Experience of a project for an industrial client, from design to installation in the factory, and of team coordination (IEEE RAS student chapter). First author of a paper published by Springer. Member of the UN-Robot research group since 2024.',
     languagesLine: 'French B1 · English B2 · Spanish native',
     highlights: [
       { value: 'Springer 2026', label: 'Published paper — first author' },
@@ -544,7 +544,7 @@ export const cv: Record<Lang, CvContent> = {
     subtitle: 'Estudiante de ingeniería en IMT Atlantique · Robótica y automatización',
     seeking: 'Robótica y automatización industrial, en Francia.',
     profile:
-      'Estudiante de segundo año de ingeniería en IMT Atlantique (TAF ROBIN – Robótica e Interacción), ingeniero mecatrónico de la Universidad Nacional de Colombia y terminando la Maestría en Automatización Industrial. Competencias en control, automatización industrial, diseño mecatrónico, robótica (ROS 2) e inteligencia artificial. Experiencia en un proyecto para un cliente industrial, del diseño al montaje en planta, y en coordinación de equipos (capítulo estudiantil IEEE RAS). Primer autor de un artículo publicado por Springer. Miembro del grupo de investigación UN-Robot.',
+      'Estudiante de segundo año de ingeniería en IMT Atlantique (TAF ROBIN – Robótica e Interacción), ingeniero mecatrónico de la Universidad Nacional de Colombia y terminando la Maestría en Automatización Industrial. Competencias en control, automatización industrial, diseño mecatrónico, robótica (ROS 2) e inteligencia artificial. Experiencia en un proyecto para un cliente industrial, del diseño al montaje en planta, y en coordinación de equipos (capítulo estudiantil IEEE RAS). Primer autor de un artículo publicado por Springer. Miembro del grupo de investigación UN-Robot desde 2024.',
     languagesLine: 'Francés B1 · Inglés B2 · Español nativo',
     highlights: [
       { value: 'Springer 2026', label: 'Artículo publicado — primer autor' },
