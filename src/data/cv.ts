@@ -1,6 +1,6 @@
 /**
  * Datos del CV que no son proyectos ni publicaciones.
- * Fuente: CV_Bucket.pdf. El francés es literal del CV; el inglés es traducción.
+ * Fuente: CV_bucket.tex (CV maestro). El francés es la referencia; el inglés y el español son traducciones fieles.
  * Privacidad: el número de teléfono NO se publica a propósito.
  */
 import type { Lang } from '../i18n/ui';
