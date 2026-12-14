@@ -135,7 +135,8 @@ export const cv: Record<Lang, CvContent> = {
         period: 'août 2026 – août 2028 (prévu)',
         place: 'Nantes, France',
         status: 'current',
-        courses: 'TAF ROBIN (Robotique et Interaction), automatique et ingénierie des systèmes.',
+        courses: 'TAF ROBIN (Robotique et Interaction), automatique et ingénierie des systèmes. Cours suivis : fondements de la robotique (cinématique, dynamique).',
+        note: 'Boursier COLFUTURO.',
       },
       {
         school: 'Universidad Nacional de Colombia',
@@ -155,6 +156,7 @@ export const cv: Record<Lang, CvContent> = {
         place: 'Bogotá, Colombie',
         status: 'completed',
         courses: 'Commande et techniques de commande, servomécanismes, capteurs et actionneurs, robotique, automatisation des procédés de fabrication, conception mécatronique, éléments finis, résistance des matériaux, procédés de fabrication, électronique analogique et numérique, microcontrôleurs, circuits électriques, signaux et systèmes, réseaux informatiques, ingénierie économique, finance.',
+        note: 'Major de promotion (premier de sa cohorte), moyenne générale 4,4/5,0.',
       },
     ],
     certifications: [
@@ -364,7 +366,8 @@ export const cv: Record<Lang, CvContent> = {
         period: 'Aug 2026 – Aug 2028 (expected)',
         place: 'Nantes, France',
         status: 'current',
-        courses: 'TAF ROBIN (Robotics and Interaction), control engineering and systems engineering.',
+        courses: 'TAF ROBIN (Robotics and Interaction), control engineering and systems engineering. Courses taken: foundations of robotics (kinematics, dynamics).',
+        note: 'COLFUTURO scholarship holder.',
       },
       {
         school: 'Universidad Nacional de Colombia',
@@ -384,6 +387,7 @@ export const cv: Record<Lang, CvContent> = {
         place: 'Bogotá, Colombia',
         status: 'completed',
         courses: 'Control and control techniques, servomechanisms, sensors and actuators, robotics, manufacturing process automation, mechatronic design, finite elements, strength of materials, manufacturing processes, analogue and digital electronics, microcontrollers, electric circuits, signals and systems, computer networks, engineering economics, finance.',
+        note: 'Top of the class (first in the cohort), overall GPA 4.4/5.0.',
       },
     ],
     certifications: [
@@ -592,7 +596,8 @@ export const cv: Record<Lang, CvContent> = {
         period: 'ago. 2026 – ago. 2028 (previsto)',
         place: 'Nantes, Francia',
         status: 'current',
-        courses: 'TAF ROBIN (Robótica e Interacción), control automático e ingeniería de sistemas.',
+        courses: 'TAF ROBIN (Robótica e Interacción), control automático e ingeniería de sistemas. Cursos vistos: fundamentos de robótica (cinemática, dinámica).',
+        note: 'Becario COLFUTURO.',
       },
       {
         school: 'Universidad Nacional de Colombia',
@@ -612,6 +617,7 @@ export const cv: Record<Lang, CvContent> = {
         place: 'Bogotá, Colombia',
         status: 'completed',
         courses: 'Control y técnicas de control, servomecanismos, sensores y actuadores, robótica, automatización de procesos de manufactura, diseño mecatrónico, elementos finitos, resistencia de materiales, procesos de manufactura, electrónica análoga y digital, microcontroladores, circuitos eléctricos, señales y sistemas, redes de computadores, ingeniería económica, finanzas.',
+        note: 'Primer puesto de la promoción (primero de su cohorte), promedio general 4,4/5,0.',
       },
     ],
     certifications: [
