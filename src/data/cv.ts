@@ -261,7 +261,7 @@ export const cv: Record<Lang, CvContent> = {
           'Microcontrôleurs PIC',
           'FPGA',
           'Servomoteurs Dynamixel',
-          'Intégration de capteurs (IMU, LiDAR, caméras, couleur RGB)',
+          'Intégration de capteurs (LiDAR, caméras, couleur RGB)',
         ],
       },
       {
@@ -490,7 +490,7 @@ export const cv: Record<Lang, CvContent> = {
           'PIC microcontrollers',
           'FPGA',
           'Dynamixel servomotors',
-          'Sensor integration (IMU, LiDAR, cameras, RGB colour)',
+          'Sensor integration (LiDAR, cameras, RGB colour)',
         ],
       },
       {
@@ -716,7 +716,7 @@ export const cv: Record<Lang, CvContent> = {
           'Microcontroladores PIC',
           'FPGA',
           'Servomotores Dynamixel',
-          'Integración de sensores (IMU, LiDAR, cámaras, color RGB)',
+          'Integración de sensores (LiDAR, cámaras, color RGB)',
         ],
       },
       {
