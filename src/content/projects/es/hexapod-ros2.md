@@ -7,7 +7,7 @@ featured: true
 order: 1
 home: true
 problem: "Mejorar el hexápodo v1 — carcasa de protección, pinza blanda TPU–PLA impresa en 3D y cámara cenital — para recoger y clasificar latas por color en un entorno controlado."
-role: "Simulación y arquitectura de software en ROS 2 Humble — visión con cámara cenital (Python), planificación de trayectorias PRM, locomoción con algoritmo de decisión."
+role: "Simulación y arquitectura de software en ROS 2 Humble — integración de la visión con cámara cenital (procesamiento de imagen hecho por un compañero), planificación de trayectorias PRM (Python), locomoción con algoritmo de decisión."
 approach: Visión con una cámara cenital para ubicar al robot y los objetos en tiempo real, planificación de trayectorias PRM en Python integrada en ROS 2 Humble, locomoción guiada por un algoritmo de decisión y rutinas de marcha, y una pinza blanda impresa en 3D.
 tools:
   - ROS 2 Humble

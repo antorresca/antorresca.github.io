@@ -7,7 +7,7 @@ featured: true
 order: 1
 home: true
 problem: "Améliorer l’hexapode v1 — carter de protection, pince souple TPU–PLA imprimée en 3D et caméra zénithale — pour collecter et trier des canettes par couleur dans un environnement contrôlé."
-role: "Simulation et architecture logicielle ROS 2 Humble — vision par caméra zénithale (Python), planification de trajectoire PRM, locomotion par algorithme de décision."
+role: "Simulation et architecture logicielle ROS 2 Humble — intégration de la vision par caméra zénithale (traitement d’image réalisé par un coéquipier), planification de trajectoire PRM (Python), locomotion par algorithme de décision."
 approach: Vision par caméra zénithale pour localiser le robot et les objets en temps réel, planification de trajectoire PRM en Python intégrée à ROS 2 Humble, locomotion par algorithme de décision et routines de marche, et pince souple fabriquée en impression 3D.
 tools:
   - ROS 2 Humble

@@ -7,7 +7,7 @@ featured: true
 order: 1
 home: true
 problem: "Upgrading hexapod v1 — a protective shell, a 3D-printed TPU–PLA soft gripper and an overhead camera — to collect and sort cans by colour in a controlled environment."
-role: "Simulation and ROS 2 Humble software architecture — overhead-camera vision (Python), PRM trajectory planning, decision-based locomotion."
+role: "Simulation and ROS 2 Humble software architecture — integration of overhead-camera vision (image processing done by a teammate), PRM trajectory planning (Python), decision-based locomotion."
 approach: Overhead-camera vision to locate the robot and objects in real time, PRM trajectory planning in Python integrated into ROS 2 Humble, locomotion driven by a decision algorithm and walking routines, and a 3D-printed soft gripper.
 tools:
   - ROS 2 Humble
