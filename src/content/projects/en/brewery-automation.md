@@ -7,6 +7,7 @@ academic: true
 order: 31
 problem: "Automation engineering, in a team of three, for a 400 hL/year microbrewery with 8 stages (from water to maturation): instrumentation, control and supervision."
 approach: "P&ID to ISA S5.1, 10 PID temperature loops and sequential logic in GRAFCET translated into Ladder, PLC selection and HMI/SCADA screens."
+role: "Design basis and batch volume, centralised PLC architecture, list of loops and I/O, selection of instruments and steam valves, PLC selection, loop diagrams, and modelling, linearisation and PI tuning (SIMC) of the TIC-201 mashing loop in Simulink."
 tools:
   - "S7-1200 PLC"
   - "Ladder / GRAFCET"

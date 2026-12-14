@@ -7,6 +7,7 @@ academic: true
 order: 31
 problem: "Ingeniería de automatización, entre tres, de una microcervecería de 400 hL/año con 8 etapas (del agua a la maduración): instrumentación, control y supervisión."
 approach: "P&ID según ISA S5.1, 10 lazos PID de temperatura y lógica secuencial en GRAFCET traducida a Ladder, selección del PLC y pantallas HMI/SCADA."
+role: "Bases de diseño y volumen por lote, arquitectura PLC centralizada, lista de lazos y de E/S, selección de instrumentos y válvulas de vapor, selección del PLC, diagramas de lazo, y modelado, linealización y sintonía PI (SIMC) del lazo de maceración TIC-201 en Simulink."
 tools:
   - "PLC S7-1200"
   - "Ladder / GRAFCET"
