@@ -7,7 +7,7 @@ academic: true
 order: 31
 problem: "Ingénierie d’automatisation, à trois, d’une microbrasserie de 400 hL/an en 8 étapes (de l’eau à la maturation) : instrumentation, contrôle-commande et supervision."
 approach: "P&ID selon ISA S5.1, 10 boucles PID de température et logique séquentielle en GRAFCET traduite en Ladder, choix de l’automate et écrans HMI/SCADA."
-role: "Bases de conception et volume par lot, architecture PLC centralisée, liste des boucles et des E/S, sélection des instruments et des vannes vapeur, choix de l’automate, diagrammes de boucle, et modélisation, linéarisation et réglage PI (SIMC) de la boucle de brassage TIC-201 sous Simulink."
+role: "Bases de conception et volume par lot, architecture PLC centralisée, liste des boucles et des E/S, sélection des instruments et des vannes vapeur, choix de l’automate, diagrammes de boucle, participation partielle à la logique GRAFCET/Ladder, et modélisation, linéarisation et réglage PI (SIMC) de la boucle de brassage TIC-201 sous Simulink."
 tools:
   - "Automate S7-1200"
   - "Ladder / GRAFCET"
