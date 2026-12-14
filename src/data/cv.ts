@@ -96,11 +96,11 @@ export const cv: Record<Lang, CvContent> = {
         org: 'Equation Coffee – The Coffee Hub, Bogotá',
         period: 'nov. 2025 – sept. 2026',
         context:
-          'Gestion des données d’entreprise et besoin d’optimisation des flux d’information internes.',
+          'Données opérationnelles dispersées et besoin d’optimisation des flux d’information internes.',
         action:
-          'Administration du système ERP (Odoo 18) et pilotage de projets de développement sur mesure centrés sur la structuration et l’analyse de données.',
+          'Administration de l’ERP Odoo 18 et développement de modules sur mesure en Python et SQL (PostgreSQL), avec un peu de XML pour les vues.',
         result:
-          'Centralisation efficace des données opérationnelles et amélioration de la traçabilité des processus décisionnels.',
+          'Module de gestion des échantillons commerciaux (inventaire par projet et par région, réservations par lot, notifications automatiques, historique) ; module de marges pour 3 sociétés, actualisé toutes les heures ; automatisations n8n en production (Odoo vers Postgres pour Grafana, export quotidien vers Google Sheets) ; intégration Odoo–n8n par webhook, sans écriture directe en base.',
       },
       {
         role: 'Assistant étudiant — LabFabEx',
@@ -326,11 +326,11 @@ export const cv: Record<Lang, CvContent> = {
         org: 'Equation Coffee – The Coffee Hub, Bogotá',
         period: 'Nov 2025 – Sep 2026',
         context:
-          'Managing company data, with a need to streamline internal information flows.',
+          'Scattered operational data and a need to streamline internal information flows.',
         action:
-          'Administered the ERP system (Odoo 18) and led custom development projects focused on structuring and analysing data.',
+          'Administered the Odoo 18 ERP and developed custom modules in Python and SQL (PostgreSQL), with some XML for the views.',
         result:
-          'Effective centralisation of operational data and improved traceability of decision-making processes.',
+          'Commercial samples management module (inventory by project and region, batch reservations, automatic notifications, history); margins module for 3 companies, updated every hour; n8n automations in production (Odoo to Postgres for Grafana, daily export to Google Sheets); Odoo–n8n integration via webhook, without writing directly to the database.',
       },
       {
         role: 'Student Assistant — LabFabEx',
@@ -554,11 +554,11 @@ export const cv: Record<Lang, CvContent> = {
         org: 'Equation Coffee – The Coffee Hub, Bogotá',
         period: 'nov. 2025 – sept. 2026',
         context:
-          'Gestión de los datos de la empresa y necesidad de ordenar los flujos de información internos.',
+          'Datos operativos dispersos y necesidad de optimizar los flujos de información internos.',
         action:
-          'Administración del ERP (Odoo 18) y dirección de desarrollos a la medida orientados a estructurar y analizar datos.',
+          'Administración del ERP Odoo 18 y desarrollo de módulos a la medida en Python y SQL (PostgreSQL), con algo de XML para las vistas.',
         result:
-          'Datos operativos centralizados y mejor trazabilidad de los procesos de toma de decisiones.',
+          'Módulo de gestión de muestras comerciales (inventario por proyecto y por región, reservas por lote, notificaciones automáticas, historial); módulo de márgenes para 3 sociedades, actualizado cada hora; automatizaciones n8n en producción (de Odoo a Postgres para Grafana, exportación diaria a Google Sheets); integración Odoo–n8n por webhook, sin escribir directamente en la base de datos.',
       },
       {
         role: 'Estudiante auxiliar — LabFabEx',
