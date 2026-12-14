@@ -6,7 +6,7 @@ category: industry
 academic: true
 order: 10
 home: true
-problem: "Pour faciliter l’alignement des clichés d’impression sur films plastiques, développement en équipe d’une machine complète pour le client : conception mécanique, électronique et logicielle, fabrication, puis montage final dans l’usine."
+problem: "Pour faciliter l’alignement des clichés d’impression sur films plastiques, développement, au sein d’une équipe de 4 personnes, d’une machine complète pour le client : conception mécanique, électronique et logicielle, fabrication, puis montage final dans l’usine."
 role: "Conception électronique et logicielle — axes asservis par servomoteurs, caméras et commande sur Raspberry Pi."
 tools:
   - "Inventor"

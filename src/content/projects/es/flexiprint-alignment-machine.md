@@ -6,7 +6,7 @@ category: industry
 academic: true
 order: 10
 home: true
-problem: "Para facilitar la alineación de los clichés de impresión sobre película plástica, desarrollamos en equipo una máquina completa para el cliente: diseño mecánico, electrónico y de software, fabricación y montaje final en la planta."
+problem: "Para facilitar la alineación de los clichés de impresión sobre película plástica, desarrollamos en un equipo de 4 personas una máquina completa para el cliente: diseño mecánico, electrónico y de software, fabricación y montaje final en la planta."
 role: "Diseño electrónico y de software — ejes servocontrolados, cámaras y control con Raspberry Pi."
 tools:
   - "Inventor"
