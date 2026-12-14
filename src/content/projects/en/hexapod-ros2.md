@@ -65,7 +65,7 @@ This project is version 2 of the [18-DoF hexapod robot](/en/projects/hexapod-18-
 
 ## My role
 
-Simulation and ROS 2 Humble software architecture — overhead-camera vision (Python), PRM trajectory planning, decision-based locomotion.
+Simulation and ROS 2 Humble software architecture — integration of overhead-camera vision (image processing done by a teammate), PRM trajectory planning (Python), decision-based locomotion.
 
 ## System architecture
 

@@ -65,7 +65,7 @@ Ce projet est la version 2 du [robot hexapode à 18 DDL](/projets/hexapod-18-dof
 
 ## Mon rôle
 
-Simulation et architecture logicielle ROS 2 Humble — vision par caméra zénithale (Python), planification de trajectoire PRM, locomotion par algorithme de décision.
+Simulation et architecture logicielle ROS 2 Humble — intégration de la vision par caméra zénithale (traitement d’image réalisé par un coéquipier), planification de trajectoire PRM (Python), locomotion par algorithme de décision.
 
 ## Architecture du système
 

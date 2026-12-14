@@ -65,7 +65,7 @@ Este proyecto es la versión 2 del [robot hexápodo de 18 GDL](/es/proyectos/hex
 
 ## Mi rol
 
-Simulación y arquitectura de software en ROS 2 Humble — visión con cámara cenital (Python), planificación de trayectorias PRM, locomoción con algoritmo de decisión.
+Simulación y arquitectura de software en ROS 2 Humble — integración de la visión con cámara cenital (procesamiento de imagen hecho por un compañero), planificación de trayectorias PRM (Python), locomoción con algoritmo de decisión.
 
 ## Arquitectura del sistema
 
