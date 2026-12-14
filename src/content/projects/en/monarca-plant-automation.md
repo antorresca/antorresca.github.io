@@ -6,7 +6,8 @@ category: industry
 academic: true
 order: 11
 problem: "Analysed the plant’s production problems and designed an automation solution aimed at improving its key performance indicators (KPIs)."
-tools: []
+tools:
+  - "Plant Simulation"
 note: "Consulting assignment: improvement proposals handed to the company, not implemented."
 cover:
   src: /projects/monarca-plant-automation/planta-3d.webp

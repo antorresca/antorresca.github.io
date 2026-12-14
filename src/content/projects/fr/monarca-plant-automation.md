@@ -6,7 +6,8 @@ category: industry
 academic: true
 order: 11
 problem: "Analyse des problèmes de production de l’usine et conception d’une solution d’automatisation visant l’amélioration des indicateurs de performance (KPI)."
-tools: []
+tools:
+  - "Plant Simulation"
 note: "Mission de conseil : propositions d’amélioration remises à l’entreprise, sans mise en œuvre."
 cover:
   src: /projects/monarca-plant-automation/planta-3d.webp
