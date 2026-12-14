@@ -1,5 +1,5 @@
 ---
-title: "Printing-plate alignment machine for a plastic bag manufacturer"
+title: "SmartAligner — printing-plate alignment machine for a plastic bag manufacturer"
 period: "2024"
 context: "Flexiprint SAS (industrial client), Colombia — course “Proyecto Aplicado a Ingeniería”"
 category: industry
@@ -13,4 +13,12 @@ tools:
   - "Raspberry Pi"
   - "Java"
   - "GitHub"
+cover:
+  src: /projects/flexiprint-alignment-machine/machine.webp
+  alt: "The SmartAligner machine: a metal frame with a rail and cameras above a printing cylinder carrying a green plate"
+media:
+  type: video
+  src: /projects/flexiprint-alignment-machine/demo.mp4
+  poster: /projects/flexiprint-alignment-machine/demo-poster.webp
+  alt: "Silent video of the machine running: the SmartAligner interface shows the images from both cameras with green guide lines while the machine positions the plate on the cylinder"
 ---

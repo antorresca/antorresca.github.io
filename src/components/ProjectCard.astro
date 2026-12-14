@@ -27,7 +27,7 @@ const hasPage = !d.academic;
   aria-labelledby={headingId}
 >
   {
-    hasPage && cardMedia && (
+    cardMedia && (
       <div class:list={['pcard__media', { 'pcard__media--contain': d.cover?.fit === 'contain' }]}>
         <Media media={cardMedia} watchLabel={t('media.watch')} />
       </div>
